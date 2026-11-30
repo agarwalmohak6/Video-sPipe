@@ -1,0 +1,10 @@
+google-genai
+groq
+edge-tts
+faster-whisper
+soundfile
+Pillow
+numpy
+kaggle
+kaggle-benchmarks
+openai

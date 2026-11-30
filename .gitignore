@@ -1,0 +1,23 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Generated media & heavy binaries
+*.mp4
+*.wav
+*.mp3
+*.pt
+*.safetensors
+whatif-shorts/output/
+whatif-shorts/logs/
+
+# Secrets & credentials
+.env
+*.pem
+*.key
+kaggle.json
+access_token
+secrets.yaml
