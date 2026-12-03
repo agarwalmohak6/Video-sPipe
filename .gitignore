@@ -1,18 +1,24 @@
 # Virtual environments & caches
 .venv/
+.venv_mps/
 __pycache__/
 *.pyc
 *.pyo
 .DS_Store
 
-# Generated media & heavy binaries
+# Generated media, caches & heavy binaries (keep daily_runs/*.mp4 tracked)
 *.mp4
+!daily_runs/**/*.mp4
 *.wav
 *.mp3
 *.pt
 *.safetensors
+*.zip
+*.log
 whatif-shorts/output/
 whatif-shorts/logs/
+whatif-shorts/cache/
+whatifshorts-studio/outputs/
 
 # Secrets & credentials
 .env

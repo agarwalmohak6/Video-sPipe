@@ -1,0 +1,23 @@
+{
+  "topic": "What if there was no gravity for one minute?",
+  "title": "What If Gravity Disappeared for One Minute?",
+  "spec_sig": "572a47de2cae_r1",
+  "aspect": "9:16",
+  "seed": 12411,
+  "thumb_prompt": "2D flat cel-shaded cartoon, surprised man floating inside a kitchen, plates and food drifting upward, zero gravity, clean outlines.",
+  "thumb_sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon, surprised man floating inside a kitchen, plates and food drifting upward, zero gravity, clean outlines, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "scenes": [
+    {
+      "narration": "Outside, cars and city buses drift upward like giant metal balloons into the bright blue sky.",
+      "visual_prompt": "2D flat cel-shaded cartoon. Multiple cars and city buses float high in blue sky above empty roads. No ground contact.",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon. Multiple cars and city buses float high in blue sky above empty roads. No ground contact, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "When the minute ends, gravity slams back, pulling everything toward the soil at terminal velocity.",
+      "visual_prompt": "2D flat cel-shaded cartoon. Boy falling fast toward grass. Speed lines and leaves flying. Flat colors. Bold black outlines.",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon. Boy falling fast toward grass. Speed lines and leaves flying. Flat colors. Bold black outlines, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "skip_hero": false
+}

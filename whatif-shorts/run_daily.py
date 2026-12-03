@@ -1,72 +1,57 @@
 """
-Autonomous Daily "What If" & Science Explainer Video Factory.
-Generates unique, non-repeating 2D cartoon explainer shorts using Kaggle's
-Model Proxy ($10/day free quota) -> Edge-TTS -> faster-whisper -> 30fps Vector
-Renderer -> FFmpeg, saving sequentially as V2.mp4, V3.mp4, ... in:
-    /Users/apple/Desktop/Video'sPipeOutput
+Autonomous Daily "What If" Cartoon Explainer Studio (60-90s Clean 2D Cartoon + 2.5D Animation)
+Architecture:
+  1. Unique unused topic from 30-topic pool (or custom --topic)
+  2. Story-first script + literal scene compiler via Kaggle Model Proxy (gemini-3-flash-preview)
+  3. Narrative-to-Visual pre-audit ensuring ZERO abstract or senseless scenes
+  4. Dual-GPU Kaggle Keyframe & CLIP Farm (DreamShaper-XL-Turbo @ 768x1344, 2 candidates/scene)
+  5. Multimodal Vision-LLM Best-of-2 Audit (gemini-3-flash-preview inspects every image vs narration; auto-retries bad scenes)
+  6. Edge-TTS + faster-whisper alignment -> 2.5D animated 30fps compositing + 4s Hero Intro + WhatIfShorts HUD -> V<N>.mp4
 
 Usage:
-    .venv/bin/python run_daily.py            # generates 1 new video (next Vn.mp4)
-    .venv/bin/python run_daily.py --count 2  # generates 2 new videos (daily target)
+    .venv/bin/python run_daily.py                      # 1 random unused topic -> V<N>.mp4
+    .venv/bin/python run_daily.py --count 2            # 2 daily videos
+    .venv/bin/python run_daily.py --topic "What if..." # specific topic override
+    .venv/bin/python run_daily.py --no-gpu             # offline crisp vector fallback mode
 """
 import argparse
+import base64
+import concurrent.futures
 import datetime
+import fcntl
+import hashlib
+import io
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
 import sys
+import time
+import zipfile
+
+from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(BASE_DIR)
+DAILY_RUNS_DIR = os.path.join(REPO_ROOT, "daily_runs")
 CELLS_DIR = os.path.join(BASE_DIR, "cells")
 DATA_DIR = os.path.join(BASE_DIR, "data")
+CACHE_DIR = os.path.join(BASE_DIR, "cache")
+DATASET_DIR = os.path.join(BASE_DIR, "kaggle_dataset")
+KERNEL_DIR = os.path.join(BASE_DIR, "kaggle_keyframes")
 HISTORY_PATH = os.path.join(DATA_DIR, "history.json")
 CATALOG_MD = os.path.join(BASE_DIR, "generated_videos.md")
 DESKTOP_OUTPUT_DIR = "/Users/apple/Desktop/Video'sPipeOutput"
 WORK_DIR = "/tmp/video_work"
 KB_AUTH_DIR = "/tmp/kb_daily_auth"
 
-os.makedirs(DATA_DIR, exist_ok=True)
-os.makedirs(DESKTOP_OUTPUT_DIR, exist_ok=True)
-os.makedirs(WORK_DIR, exist_ok=True)
-os.makedirs(KB_AUTH_DIR, exist_ok=True)
+for d in (DATA_DIR, CACHE_DIR, DATASET_DIR, KERNEL_DIR, DESKTOP_OUTPUT_DIR, WORK_DIR, KB_AUTH_DIR):
+    os.makedirs(d, exist_ok=True)
 
-# Import schema constants & flagship scripts from cell2_script
-ALLOWED_BGS = {
-    "sky_sand", "sky_grass", "sky_ocean", "soil_layers",
-    "night_city", "space_void", "body_interior", "lab_clean",
-}
-ALLOWED_PROPS = {
-    "mascot", "sun", "earth", "moon", "black_hole", "cloud",
-    "mountain", "trees", "water_pool", "wavy_rise", "tsunami_wave", "house",
-    "brain", "heart", "lungs", "eye", "clock", "coffee",
-    "magnet", "rocket", "volcano", "fire", "ice", "shield", "lightning", "atom",
-    "bacteria", "loop_arrow", "arrow_flow",
-}
-ALLOWED_MOODS = {"happy", "shocked", "worried", "tired", "shiver", "sleeping", "angry", "storm", "dizzy"}
-ALLOWED_MOTIONS = {"bob", "shake", "float", "rotate", "pulse", "fly_right", "tilt", "none"}
-
-TOPIC_POOL = [
-    "What if you never slept again?",
-    "What if oxygen doubled on Earth for one day?",
-    "What if you fell into a black hole?",
-    "What if you swallowed a powerful magnet?",
-    "What if the Sun vanished for eight minutes?",
-    "What if gravity doubled on Earth?",
-    "What if you stopped drinking water for seven days?",
-    "What if all volcanoes erupted at the same time?",
-    "What if you lived at the bottom of the ocean?",
-    "What if Earth lost its moon forever?",
-    "What if you froze your body for one hundred years?",
-    "What if lightning struck you right now?",
-    "What if you only ate sugar for thirty days?",
-    "What if Earth had two suns instead of one?",
-    "What if all bees disappeared tomorrow?",
-    "What if you jumped straight through the center of Earth?",
-    "What if the Amazon rainforest vanished overnight?",
-    "What if you never blinked again?",
-]
+sys.path.insert(0, CELLS_DIR)
+import cell2_script as c2  # noqa: E402
 
 
 def load_history():
@@ -98,12 +83,23 @@ def next_video_number():
     return max_n + 1
 
 
-def refresh_kaggle_proxy_env():
-    token_file = os.path.expanduser("~/.kaggle/access_token")
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", (text or "episode").lower()).strip("-")[:48] or "episode"
+
+
+def resolve_kaggle_env():
     env = dict(os.environ)
+    token_file = os.path.expanduser("~/.kaggle/access_token")
     if os.path.exists(token_file) and not env.get("KAGGLE_API_TOKEN"):
         with open(token_file) as f:
-            env["KAGGLE_API_TOKEN"] = f.read().strip()
+            tok = f.read().strip()
+        if tok:
+            env["KAGGLE_API_TOKEN"] = tok
+    return env
+
+
+def refresh_kaggle_proxy_env():
+    env = resolve_kaggle_env()
     env_file = os.path.join(KB_AUTH_DIR, ".env")
     if os.path.exists(env_file):
         os.remove(env_file)
@@ -127,10 +123,9 @@ def refresh_kaggle_proxy_env():
 
 def pick_unique_topic(used_topics, proxy_cfg):
     used_lower = {t.lower().strip("? .") for t in used_topics}
-    for cand in TOPIC_POOL:
-        if cand.lower().strip("? .") not in used_lower:
-            return cand
-    # Pool exhausted -> ask Kaggle AI Model to invent a brand-new viral topic!
+    unused = [cand for cand in c2.TOPIC_POOL if cand.lower().strip("? .") not in used_lower]
+    if unused:
+        return random.choice(unused)
     if proxy_cfg.get("MODEL_PROXY_API_KEY"):
         import openai
         client = openai.OpenAI(
@@ -138,8 +133,8 @@ def pick_unique_topic(used_topics, proxy_cfg):
             base_url=proxy_cfg["MODEL_PROXY_URL"].rstrip("/") + "/openapi",
         )
         prompt = (
-            "Invent ONE brand-new, super visual viral 'What If' science YouTube Shorts question "
-            "(under 12 words) that is NOT in this list:\n" + "\n".join(used_topics[-25:])
+            "Invent ONE brand-new, visually vivid 'What If' science YouTube Shorts question "
+            "(under 12 words) that is NOT in this list:\n" + "\n".join(used_topics[-30:])
             + "\nReturn ONLY the question line, nothing else."
         )
         for m in ["google/gemini-3-flash-preview", "anthropic/claude-sonnet-5@default"]:
@@ -152,53 +147,20 @@ def pick_unique_topic(used_topics, proxy_cfg):
                     return q
             except Exception:
                 pass
-    return f"What if Earth had a secret twin planet? ({len(used_topics) + 1})"
+    return random.choice(c2.TOPIC_POOL)
 
 
-def generate_script_via_proxy(topic, proxy_cfg):
+def _proxy_client(proxy_cfg):
     import openai
-    client = openai.OpenAI(
+    return openai.OpenAI(
         api_key=proxy_cfg["MODEL_PROXY_API_KEY"],
         base_url=proxy_cfg["MODEL_PROXY_URL"].rstrip("/") + "/openapi",
     )
-    sys_msg = (
-        "You are a viral 2D cartoon science explainer director (like Knowledge Toon and Kurzgesagt-lite). "
-        "Every visual prop and pill label MUST directly match what the narrator is saying at that moment so the story makes 100% logical sense. "
-        "Write all spoken numbers as plain English words for text-to-speech (e.g., 'eight minutes', 'two hundred percent')."
-    )
-    usr_msg = f"""Create an 8-scene animated 2D explainer video script on: {topic!r}
 
-STORY RULES:
-- Exactly 8 purposeful scenes (12 to 18 words per narration sentence, ~50 seconds total).
-- Scene 1 hooks immediately with zero greeting.
-- Each scene explains the real science logically step-by-step.
-- Scene 8 concludes crisply or loops cleanly.
 
-VISUAL CHOREOGRAPHY RULES (ONLY use these exact names):
-- bg: one of {sorted(ALLOWED_BGS)}
-- header_badge: short uppercase pill (2 words max, e.g., "MINUTE 1", "DAY 3", "STAGE 2", "FACT")
-- props: 2 to 4 minimal props from {sorted(ALLOWED_PROPS)}, each an object:
-    {{
-      "type": "...",
-      "pos": "left" | "center" | "right" | "top_left" | "top_mid" | "top_right" | "bottom",
-      "mood": "happy" | "shocked" | "worried" | "tired" | "shiver" | "sleeping" | "angry" | "storm" | "dizzy",
-      "motion": "bob" | "shake" | "float" | "rotate" | "pulse" | "fly_right" | "tilt" | "none",
-      "enter_word": null (use null for base scene objects so screen is populated from second 0; use a single spoken lowercase word ONLY for reactive arrows/effects),
-      "extra": optional ("rain", "snow", "snowmelt", "steam", "right", "left", "up", "down", "fast")
-    }}
-  IMPORTANT: Never put two large props in the exact same "pos"! Spread them cleanly across "left", "center", "right", "top_left", "top_right".
-- pills: 1 or 2 crisp short pill callouts (1-2 uppercase words):
-    {{"text": "SHORT LABEL", "color": "white" | "yellow" | "red" | "blue", "pos": "top_left" | "top_right", "enter_word": "lowercase_spoken_word"}}
-- meter: optional animated stat bar {{"label": "OXYGEN LEVEL", "from": 21, "to": 42, "suffix": "%", "enter_word": "lowercase_spoken_word"}} or null (use on 2-3 scenes max)
-- sfx: "boom" | "chime" | "whoosh"
-
-Return ONLY valid raw JSON (no markdown fences):
-{{
-  "title": "Short Viral Title under 55 chars",
-  "description": "2 punchy sentences + 5 hashtags",
-  "scenes": [ ... ]
-}}"""
-
+def generate_script_via_proxy(topic, proxy_cfg):
+    client = _proxy_client(proxy_cfg)
+    usr_msg = c2.build_user_prompt(topic)
     for model in [
         "google/gemini-3-flash-preview",
         "anthropic/claude-sonnet-5@default",
@@ -207,60 +169,453 @@ Return ONLY valid raw JSON (no markdown fences):
         try:
             resp = client.chat.completions.create(
                 model=model,
-                messages=[{"role": "system", "content": sys_msg}, {"role": "user", "content": usr_msg}],
-                max_tokens=4096,
+                messages=[{"role": "system", "content": c2.SYSTEM_MSG}, {"role": "user", "content": usr_msg}],
+                max_tokens=16384,
             )
-            raw = (resp.choices[0].message.content or "").strip()
-            m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+            choice = resp.choices[0]
+            raw = (choice.message.content or "").strip()
+            raw_clean = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE | re.DOTALL).strip()
+            m = re.search(r"\{.*\}", raw_clean, flags=re.DOTALL)
             if not m:
+                print(f"  Proxy {model} skipped: no JSON object (len={len(raw)}, finish={choice.finish_reason})")
                 continue
             data = json.loads(m.group(0))
-            if data.get("scenes") and len(data["scenes"]) >= 6:
+            scenes = data.get("scenes") or []
+            if len(scenes) >= 8:
                 return data, f"kaggle-proxy/{model}"
+            print(f"  Proxy {model} skipped: only {len(scenes)} scenes (finish={choice.finish_reason})")
         except Exception as e:
-            print(f"  Proxy {model} skipped: {str(e)[:120]}")
+            print(f"  Proxy {model} skipped: {str(e)[:140]}")
     return None, None
 
 
-def sanitize_script(data, topic):
-    scenes = data["scenes"][:9]
-    for s in scenes:
-        if s.get("narration"):
-            s["narration"] = re.sub(r"(\d+)\s*%", r"\1 percent", s["narration"]).replace("%", " percent")
-        if s.get("bg") not in ALLOWED_BGS:
-            s["bg"] = "sky_grass"
-        used_pos = set()
-        clean_props = []
-        for p in s.get("props", [])[:4]:
-            if p.get("type") not in ALLOWED_PROPS:
-                continue
-            pos = p.get("pos", "center")
-            if pos in used_pos and p["type"] != "loop_arrow":
-                for alt in ["left", "right", "top_left", "top_right", "center", "top_mid", "bottom"]:
-                    if alt not in used_pos:
-                        pos = alt
-                        break
-            used_pos.add(pos)
-            p["pos"] = pos
-            if p.get("mood") not in ALLOWED_MOODS:
-                p["mood"] = "happy"
-            if p.get("motion") not in ALLOWED_MOTIONS:
-                p["motion"] = "bob"
-            if len(clean_props) < 2:
-                p["enter_word"] = None
-            clean_props.append(p)
-        if not clean_props:
-            clean_props = [{"type": "mascot", "pos": "center", "mood": "happy", "motion": "bob", "enter_word": None}]
-        s["props"] = clean_props
-        s["pills"] = s.get("pills", [])[:2]
-    data["scenes"] = scenes
-    data["topic"] = topic
-    data["aspect"] = "9:16"
-    data["out_dir"] = os.path.join(BASE_DIR, "output")
-    return data
+def audit_prompts_via_proxy(script_data, proxy_cfg):
+    """Pre-GPU check: rewrite any vague, abstract, duplicate, or off-topic visual_prompt."""
+    if not proxy_cfg.get("MODEL_PROXY_API_KEY"):
+        return script_data
+    try:
+        client = _proxy_client(proxy_cfg)
+        pairs = [
+            {"idx": i, "narration": s["narration"], "visual_prompt": s["visual_prompt"]}
+            for i, s in enumerate(script_data["scenes"])
+        ]
+        review_msg = (
+            "Audit these 2D cartoon scene prompts for literal story sync & SDXL image generation clarity.\n"
+            f"Recurring character when human appears: '{c2.HERO_CHAR}'.\n"
+            "Fix any scene where `visual_prompt`:\n"
+            "  1) misses key concrete nouns/actions from `narration`, feels abstract/vague, or repeats another scene;\n"
+            "  2) uses food/shape metaphors like 'donut shaped' (rewrite to literal clinical/object nouns like 'white cylindrical hospital MRI scanner machine');\n"
+            "  3) risks bright orange clothing/blue hologram color bleeding onto robots or kids (explicitly separate 'silver metal robot' vs 'orange hoodie guy', 'normal child' vs 'floating pale-blue holographic screen');\n"
+            "  4) describes nested landscapes inside paintings (keep canvas small/simple in a sunlit park).\n"
+            "Keep fixes concrete, uncluttered, 18-28 words, NO text/letters.\n"
+            "Return JSON ONLY: {\"fixes\": {\"<idx>\": \"improved concrete visual_prompt\"}} (empty object {} if all good).\n\n"
+            + json.dumps(pairs, indent=2)
+        )
+        r = client.chat.completions.create(
+            model="google/gemini-3-flash-preview",
+            messages=[{"role": "user", "content": review_msg}],
+            max_tokens=4096,
+        )
+        raw = (r.choices[0].message.content or "").strip()
+        m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+        if m:
+            fixes = json.loads(m.group(0)).get("fixes", {})
+            for k, new_vp in fixes.items():
+                idx = int(k)
+                if 0 <= idx < len(script_data["scenes"]) and isinstance(new_vp, str) and len(new_vp.split()) >= 8:
+                    script_data["scenes"][idx]["visual_prompt"] = new_vp.strip()
+                    script_data["scenes"][idx]["sdxl_prompt"] = c2.compile_sdxl_prompt(
+                        new_vp.strip(), script_data["topic"], script_data["scenes"][idx]["narration"]
+                    )
+            if fixes:
+                print(f"Prompt Director refined {len(fixes)} scene prompt(s) before GPU render.")
+    except Exception as e:
+        print(f"  Prompt pre-audit skipped: {str(e)[:100]}")
+    return script_data
 
 
-def generate_one_video():
+def _run_cli(args, env, capture=True):
+    return subprocess.run(
+        args, env=env, text=True,
+        stdout=subprocess.PIPE if capture else None,
+        stderr=subprocess.STDOUT if capture else None,
+    )
+
+
+def _dataset_exists(dataset_id, env):
+    res = _run_cli(["kaggle", "datasets", "status", dataset_id], env)
+    out = (res.stdout or "").strip().lower()
+    if res.returncode != 0 or any(e in out for e in ("403", "404", "forbidden", "not found", "error")):
+        return False
+    return len(out) > 0
+
+
+def run_kaggle_keyframe_farm(spec_payload, env, download_dir, max_queue_mins=35, max_run_mins=15):
+    os.makedirs(download_dir, exist_ok=True)
+    with open(os.path.join(DATASET_DIR, "episode_spec.json"), "w") as f:
+        json.dump(spec_payload, f, indent=2)
+    with open(os.path.join(DATASET_DIR, "dataset-metadata.json")) as f:
+        ds_id = json.load(f)["id"]
+    with open(os.path.join(KERNEL_DIR, "kernel-metadata.json")) as f:
+        kn_id = json.load(f)["id"]
+
+    if _dataset_exists(ds_id, env):
+        print(f"Updating Kaggle spec dataset ({ds_id})...")
+        r = _run_cli(["kaggle", "datasets", "version", "-p", DATASET_DIR, "-r", "zip", "-m", "update spec"], env)
+    else:
+        print(f"Creating Kaggle spec dataset ({ds_id})...")
+        r = _run_cli(["kaggle", "datasets", "create", "-p", DATASET_DIR, "-r", "zip"], env)
+    print((r.stdout or "").strip())
+    if r.returncode != 0:
+        raise RuntimeError(f"Dataset upload failed for {ds_id}")
+
+    for i in range(12):
+        st = _run_cli(["kaggle", "datasets", "status", ds_id], env)
+        if "ready" in (st.stdout or "").lower():
+            break
+        time.sleep(4)
+
+    print(f"Pushing Dual-GPU Keyframe Kernel ({kn_id})...")
+    rk = _run_cli(["kaggle", "kernels", "push", "-p", KERNEL_DIR], env)
+    rk_out = (rk.stdout or "").strip()
+    print(rk_out)
+    if rk.returncode != 0:
+        raise RuntimeError(f"Kernel push failed for {kn_id}")
+    m_slug = re.search(r"kaggle\.com/code/([a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+)", rk_out)
+    if m_slug:
+        kn_id = m_slug.group(1)
+
+    print("Waiting for Dual-GPU 2x T4 keyframe generation (polling every 15s)...", flush=True)
+    t_push = time.time()
+    t_run_start = None
+    while True:
+        st = _run_cli(["kaggle", "kernels", "status", kn_id], env)
+        txt = (st.stdout or "").strip()
+        print(f"  [{time.strftime('%H:%M:%S')}] {txt}", flush=True)
+        low = txt.lower()
+        if "running" in low and t_run_start is None:
+            t_run_start = time.time()
+        if "complete" in low:
+            break
+        if "error" in low or "cancel" in low:
+            _run_cli(["kaggle", "kernels", "output", kn_id, "-p", download_dir], env)
+            log_f = os.path.join(download_dir, f"{kn_id.split('/')[-1]}.log")
+            if os.path.exists(log_f):
+                print("--- Kernel Log Tail ---")
+                print("".join(open(log_f, errors="ignore").readlines()[-60:]))
+            raise RuntimeError(f"Kaggle keyframe farm error: {txt}")
+        if t_run_start is None and (time.time() - t_push > max_queue_mins * 60):
+            raise TimeoutError("Kaggle GPU queue timed out waiting for worker slot.")
+        if t_run_start is not None and (time.time() - t_run_start > max_run_mins * 60):
+            raise TimeoutError("Kaggle keyframe active run exceeded timeout.")
+        time.sleep(15)
+
+    print(f"Downloading keyframes -> {download_dir}...")
+    ro = _run_cli(["kaggle", "kernels", "output", kn_id, "-p", download_dir], env, capture=False)
+    if ro.returncode != 0:
+        raise RuntimeError("Failed to download Kaggle keyframe outputs.")
+    zpath = os.path.join(download_dir, "keyframes_bundle.zip")
+    if not os.path.exists(zpath):
+        raise FileNotFoundError(f"Missing keyframes_bundle.zip in {download_dir}")
+    extract_dir = os.path.join(download_dir, "raw")
+    os.makedirs(extract_dir, exist_ok=True)
+    with zipfile.ZipFile(zpath, "r") as zf:
+        zf.extractall(extract_dir)
+    with open(os.path.join(extract_dir, "manifest.json")) as f:
+        mf = json.load(f)
+    if spec_payload.get("spec_sig") and mf.get("spec_sig") and mf.get("spec_sig") != spec_payload.get("spec_sig"):
+        raise RuntimeError(f"Kaggle output spec_sig mismatch ({mf.get('spec_sig')} != {spec_payload.get('spec_sig')}); concurrent push detected!")
+    return extract_dir
+
+
+def _img_to_b64_thumb(path, max_dim=560):
+    im = Image.open(path).convert("RGB")
+    im.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=86)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
+    """Use Gemini Vision to inspect Candidate A vs B against story narration and pick winners."""
+    os.makedirs(winners_dir, exist_ok=True)
+    with open(os.path.join(extract_dir, "manifest.json")) as f:
+        manifest = json.load(f)
+
+    items = manifest["items"]
+    has_vision = bool(proxy_cfg.get("MODEL_PROXY_API_KEY"))
+    client = _proxy_client(proxy_cfg) if has_vision else None
+    scenes = script_data["scenes"]
+    bad_items = []
+
+    def evaluate_item(item):
+        key = item["key"]
+        cands = item["candidates"]
+        best_file = cands[0]["file"]
+        narration = script_data["title"] if key == "hero" else scenes[int(key[1:])]["narration"]
+        vis_prompt = script_data["thumb_prompt"] if key == "hero" else scenes[int(key[1:])]["visual_prompt"]
+
+        if not has_vision or not cands:
+            return key, best_file, 8, False, None
+
+        b64_a = _img_to_b64_thumb(os.path.join(extract_dir, cands[0]["file"]))
+        if len(cands) == 1:
+            prompt = (
+                f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\n"
+                "Evaluate this image STRICTLY against what a viewer expects from the SPOKEN NARRATION above.\n"
+                "Score 1-10 on: (1) unmistakable story match (no absurd literalism or off-topic visuals), "
+                "(2) clean 2D flat cel-shaded cartoon art (score <= 3 if duplicated/cloned heads inside mouths/bodies, photos, 3D renders, mutated faces/limbs, garbled text, or abstract swirls).\n"
+                "Set retry=true if score <= 5. If retry=true, write a foolproof 20-word 2D cartoon prompt in `better_prompt`.\n"
+                "Return JSON ONLY: {\"score\":int,\"retry\":bool,\"better_prompt\":str}"
+            )
+            try:
+                r = client.chat.completions.create(
+                    model="google/gemini-3-flash-preview",
+                    messages=[{
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": prompt},
+                            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_a}"}},
+                        ],
+                    }],
+                    max_tokens=900,
+                )
+                raw = (r.choices[0].message.content or "").strip()
+                m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+                if m:
+                    res = json.loads(m.group(0))
+                    sc = int(res.get("score", 7))
+                    return key, best_file, sc, bool(res.get("retry", False)), res.get("better_prompt")
+            except Exception:
+                pass
+            return key, best_file, 7, False, None
+
+        b64_b = _img_to_b64_thumb(os.path.join(extract_dir, cands[1]["file"]))
+        prompt = (
+            f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\n"
+            "Compare Image A (first) vs Image B (second).\n"
+            "Judge STRICTLY against what a viewer expects from the SPOKEN NARRATION above.\n"
+            "Score each 1-10 on: (1) unmistakable story match to the narration (penalize absurd/mistaken literalism like a food donut instead of medical machine, or wrong physical action/subject), "
+            "(2) clean 2D flat cel-shaded cartoon art (DISQUALIFY/score<=3 if duplicated/cloned heads or bodies appear, photorealistic photos, 3D renders, color-bled orange robots/blue kids, mutated faces/limbs, garbled text overlays, or abstract swirls).\n"
+            "Pick winner ('A' or 'B'). Set retry=true if the BETTER image STILL scores <= 5 on narration fit or clean 2D cartoon look.\n"
+            "If retry=true, write a foolproof, literal 20-word 2D cartoon scene prompt in `better_prompt` with ZERO metaphors or color bleed.\n"
+            "Return JSON ONLY: {\"winner\":\"A\"|\"B\",\"score_a\":int,\"score_b\":int,\"retry\":bool,\"better_prompt\":str}"
+        )
+        try:
+            r = client.chat.completions.create(
+                model="google/gemini-3-flash-preview",
+                messages=[{
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": prompt},
+                        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_a}"}},
+                        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_b}"}},
+                    ],
+                }],
+                max_tokens=1500,
+            )
+            raw = (r.choices[0].message.content or "").strip()
+            m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+            if m:
+                res = json.loads(m.group(0))
+                pick = 1 if str(res.get("winner", "A")).upper().startswith("B") else 0
+                score = int(res.get("score_b" if pick else "score_a", 7))
+                return key, cands[pick]["file"], score, bool(res.get("retry", False)), res.get("better_prompt")
+        except Exception:
+            pass
+        return key, best_file, 7, False, None
+
+    print(f"Running Vision-LLM story & quality check across {len(items)} scenes...", flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        results = list(ex.map(evaluate_item, items))
+
+    for key, win_file, score, retry, better_p in results:
+        src = os.path.join(extract_dir, win_file)
+        dst = os.path.join(winners_dir, f"{key}.jpg")
+        shutil.copy2(src, dst)
+        tag = f"VisionQA {key}: {win_file} ({score}/10)"
+        if retry and score <= 5:
+            tag += " [FLAGGED]"
+            bad_items.append((key, better_p, score))
+        print(f"  {tag}", flush=True)
+    return bad_items
+
+
+MPS_PYTHON = os.path.join(BASE_DIR, ".venv_mps", "bin", "python")
+MPS_SCRIPT = os.path.join(BASE_DIR, "local_keyframes", "generate_local_keyframes.py")
+
+
+def run_local_mps_keyframes(spec_payload, out_dir, cands=2):
+    if not os.path.exists(MPS_PYTHON) or not os.path.exists(MPS_SCRIPT):
+        raise RuntimeError("Local MPS venv (.venv_mps) not configured for fallback keyframe generation.")
+    os.makedirs(out_dir, exist_ok=True)
+    spec_f = os.path.join(out_dir, "local_spec.json")
+    with open(spec_f, "w") as f:
+        json.dump(spec_payload, f, indent=2)
+    print(f"Running Local Apple Silicon MPS keyframe engine -> {out_dir}...", flush=True)
+    subprocess.run(
+        [MPS_PYTHON, MPS_SCRIPT, "--spec", spec_f, "--out_dir", out_dir, "--cands", str(cands)],
+        check=True,
+    )
+    return os.path.join(out_dir, "raw")
+
+
+def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, force_local=False):
+    winners_dir = os.path.join(cache_dir, "winners")
+    expected_keys = ["hero"] + [f"s{i:02d}" for i in range(len(script_data["scenes"]))]
+    if not refresh_kf and all(os.path.exists(os.path.join(winners_dir, f"{k}.jpg")) for k in expected_keys):
+        print(f"Using cached verified keyframes -> {winners_dir}")
+        return winners_dir
+
+    dl_dir = os.path.join(cache_dir, "kaggle_out")
+    if os.path.exists(dl_dir):
+        shutil.rmtree(dl_dir)
+    spec_sig = hashlib.sha1(f"{script_data['title']}_{time.time()}".encode()).hexdigest()[:12]
+    spec_payload = {
+        "topic": script_data["topic"],
+        "title": script_data["title"],
+        "spec_sig": spec_sig,
+        "aspect": script_data.get("aspect", c2.ASPECT),
+        "seed": 4200 + (abs(hash(script_data["title"])) % 5000),
+        "thumb_prompt": script_data["thumb_prompt"],
+        "thumb_sdxl_prompt": script_data["thumb_sdxl_prompt"],
+        "neg_prompt": script_data["neg_prompt"],
+        "scenes": [
+            {
+                "narration": s["narration"],
+                "visual_prompt": s["visual_prompt"],
+                "sdxl_prompt": s["sdxl_prompt"],
+            }
+            for s in script_data["scenes"]
+        ],
+    }
+
+    used_local = False
+    if force_local or not env.get("KAGGLE_API_TOKEN"):
+        extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
+        used_local = True
+    else:
+        try:
+            extract_dir = run_kaggle_keyframe_farm(spec_payload, env, dl_dir, max_queue_mins=3, max_run_mins=15)
+        except Exception as e:
+            print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); switching to Local Apple MPS GPU!", flush=True)
+            extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
+            used_local = True
+
+    bad_items = vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir)
+
+    # Always retry up to the worst 6 Vision-flagged scenes (never silently skip!)
+    if bad_items:
+        to_retry = sorted(bad_items, key=lambda x: x[2])[:6]
+        print(f"Regenerating {len(to_retry)} Vision-flagged scene(s) with refined prompts...", flush=True)
+        retry_scenes = []
+        key_map = {}
+        retry_hero = False
+        for key, better_p, _ in to_retry:
+            if key == "hero":
+                retry_hero = True
+                vp = better_p or script_data["thumb_prompt"]
+                script_data["thumb_prompt"] = vp
+                script_data["thumb_sdxl_prompt"] = c2.compile_sdxl_prompt(vp, script_data["topic"])
+            else:
+                idx = int(key[1:])
+                vp = better_p or script_data["scenes"][idx]["visual_prompt"]
+                script_data["scenes"][idx]["visual_prompt"] = vp
+                script_data["scenes"][idx]["sdxl_prompt"] = c2.compile_sdxl_prompt(
+                    vp, script_data["topic"], script_data["scenes"][idx]["narration"]
+                )
+                key_map[f"s{len(retry_scenes):02d}"] = key
+                retry_scenes.append({
+                    "narration": script_data["scenes"][idx]["narration"],
+                    "visual_prompt": vp,
+                    "sdxl_prompt": script_data["scenes"][idx]["sdxl_prompt"],
+                })
+        if retry_scenes or retry_hero:
+            retry_dl = os.path.join(cache_dir, "kaggle_retry")
+            retry_spec = {
+                **spec_payload,
+                "spec_sig": f"{spec_sig}_r1",
+                "seed": spec_payload["seed"] + 3333,
+                "skip_hero": (not retry_hero),
+                "thumb_prompt": script_data["thumb_prompt"],
+                "thumb_sdxl_prompt": script_data["thumb_sdxl_prompt"],
+                "scenes": retry_scenes,
+            }
+            if used_local:
+                retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
+            else:
+                try:
+                    retry_ex = run_kaggle_keyframe_farm(retry_spec, env, retry_dl, max_queue_mins=3, max_run_mins=12)
+                except Exception:
+                    retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
+            retry_tmp_win = os.path.join(cache_dir, "retry_win")
+            vision_audit_and_select(
+                retry_ex,
+                {**script_data, "scenes": [script_data["scenes"][int(v[1:])] for v in key_map.values()]},
+                proxy_cfg,
+                retry_tmp_win,
+            )
+            if retry_hero and os.path.exists(os.path.join(retry_tmp_win, "hero.jpg")):
+                shutil.copy2(os.path.join(retry_tmp_win, "hero.jpg"), os.path.join(winners_dir, "hero.jpg"))
+            for rk, orig_k in key_map.items():
+                cand_f = os.path.join(retry_tmp_win, f"{rk}.jpg")
+                if os.path.exists(cand_f):
+                    shutil.copy2(cand_f, os.path.join(winners_dir, f"{orig_k}.jpg"))
+
+    return winners_dir
+
+
+def publish_daily_to_github(vid_num, topic, script_data, out_path, model_used, created_at):
+    date_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+    sub_name = f"V{vid_num}_{slugify(topic)}"
+    bundle_dir = os.path.join(DAILY_RUNS_DIR, date_str, sub_name)
+    os.makedirs(bundle_dir, exist_ok=True)
+
+    mp4_dst = os.path.join(bundle_dir, f"V{vid_num}.mp4")
+    if os.path.getsize(out_path) < 95_000_000:
+        shutil.copy2(out_path, mp4_dst)
+    else:
+        subprocess.run([
+            "ffmpeg", "-y", "-i", out_path,
+            "-c:v", "libx264", "-crf", "24", "-preset", "fast",
+            "-c:a", "aac", "-b:a", "128k", mp4_dst,
+        ], check=True)
+
+    for src_name in ("thumbnail.png", "storyboard_preview.jpg"):
+        src_p = os.path.join(script_data["out_dir"], src_name)
+        if os.path.exists(src_p):
+            shutil.copy2(src_p, os.path.join(bundle_dir, src_name))
+
+    script_src = os.path.join(WORK_DIR, "script.json")
+    if os.path.exists(script_src):
+        shutil.copy2(script_src, os.path.join(bundle_dir, "script.json"))
+
+    with open(os.path.join(bundle_dir, "README.md"), "w") as f:
+        f.write(
+            f"# V{vid_num}.mp4 — {script_data['title']}\n\n"
+            f"- **Date:** {date_str}\n"
+            f"- **Topic:** {topic}\n"
+            f"- **Model:** {model_used}\n"
+            f"- **Created:** {created_at}\n\n"
+            f"## Description\n\n{script_data.get('description', '')}\n"
+        )
+
+    try:
+        subprocess.run(["git", "add", "-A"], cwd=REPO_ROOT, check=True)
+        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT)
+        if diff.returncode != 0:
+            msg = f"Daily run {date_str}: V{vid_num} - {script_data['title']}"
+            subprocess.run(["git", "commit", "-m", msg], cwd=REPO_ROOT, check=True)
+            push = subprocess.run(["git", "push", "origin", "main"], cwd=REPO_ROOT)
+            if push.returncode != 0:
+                subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=REPO_ROOT, check=True)
+                subprocess.run(["git", "push", "origin", "main"], cwd=REPO_ROOT, check=True)
+            print(f"GitHub pushed -> daily_runs/{date_str}/{sub_name}/")
+    except Exception as e:
+        print(f"GitHub daily push warning (local files preserved): {e}")
+
+
+def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, force_local=False, push_github=True):
     hist = load_history()
     used_topics = [v["topic"] for v in hist["videos"]]
     vid_num = next_video_number()
@@ -272,48 +627,60 @@ def generate_one_video():
     print(f"{'='*60}")
 
     proxy_cfg = refresh_kaggle_proxy_env()
-    topic = pick_unique_topic(used_topics, proxy_cfg)
+    kaggle_env = resolve_kaggle_env()
+    topic = topic_override or pick_unique_topic(used_topics, proxy_cfg)
     print(f"Topic picked: {topic}")
 
     script_data, model_used = None, None
-    # Prefer Kaggle AI Model Proxy for fresh dynamic scripts; fall back cleanly to built-in curated scripts
-    if proxy_cfg.get("MODEL_PROXY_API_KEY"):
+    if topic in c2.BUILTIN_SCRIPTS and not use_gpu:
+        script_data = json.loads(json.dumps(c2.BUILTIN_SCRIPTS[topic]))
+        model_used = "studio/script"
+    elif proxy_cfg.get("MODEL_PROXY_API_KEY"):
         script_data, model_used = generate_script_via_proxy(topic, proxy_cfg)
+    if not script_data and topic in c2.BUILTIN_SCRIPTS:
+        script_data = json.loads(json.dumps(c2.BUILTIN_SCRIPTS[topic]))
+        model_used = "studio/script"
 
     if not script_data:
-        # Check built-in scripts from cell2_script.py
-        ns = {}
-        with open(os.path.join(CELLS_DIR, "cell2_script.py")) as f:
-            code = f.read().split("def get_secret_optional")[0]
-        exec(code, ns)
-        builtin = ns.get("BUILTIN_SCRIPTS", {})
-        if topic in builtin:
-            script_data = json.loads(json.dumps(builtin[topic]))
-            model_used = "builtin/studio-script"
-        else:
-            for k, v in builtin.items():
-                if k not in used_topics:
-                    topic = k
-                    script_data = json.loads(json.dumps(v))
-                    model_used = "builtin/studio-script"
-                    break
+        for k, v in c2.BUILTIN_SCRIPTS.items():
+            if k.lower().strip("? .") not in {t.lower().strip("? .") for t in used_topics}:
+                topic = k
+                script_data = json.loads(json.dumps(v))
+                model_used = "studio/fallback"
+                break
 
     if not script_data:
-        raise RuntimeError("Could not generate script from Kaggle Model Proxy or built-in fallback.")
+        raise RuntimeError("Could not generate script from Kaggle Model Proxy or fallback.")
 
-    script_data = sanitize_script(script_data, topic)
+    script_data = c2.sanitize_script(script_data, topic)
+    script_data = audit_prompts_via_proxy(script_data, proxy_cfg)
+
+    kf_work_dir = os.path.join(WORK_DIR, "keyframes")
+    if os.path.exists(kf_work_dir):
+        shutil.rmtree(kf_work_dir)
+
+    if use_gpu and (kaggle_env.get("KAGGLE_API_TOKEN") or os.path.exists(MPS_PYTHON)):
+        sig = hashlib.sha1(json.dumps([s["sdxl_prompt"] for s in script_data["scenes"]]).encode()).hexdigest()[:10]
+        ep_cache = os.path.join(CACHE_DIR, f"{slugify(topic)}_{sig}")
+        winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local)
+        shutil.copytree(winners_dir, kf_work_dir)
+        script_data["keyframes_dir"] = kf_work_dir
+        model_used = f"{model_used}+GPU-VisionQA"
+    else:
+        script_data["keyframes_dir"] = None
+
+    script_data["out_dir"] = os.path.join(BASE_DIR, "output")
     os.makedirs(script_data["out_dir"], exist_ok=True)
 
-    # Clear previous scene work files so fresh topic doesn't collide
     for fn in os.listdir(WORK_DIR):
         if fn.startswith(("raw_audio_", "audio_", "full_audio", "whisper_", "toon_video", "sfx_track")):
             os.remove(os.path.join(WORK_DIR, fn))
 
     with open(f"{WORK_DIR}/script.json", "w") as f:
         json.dump(script_data, f, indent=2)
-    print(f"Choreographed ({model_used}): {script_data['title']} ({len(script_data['scenes'])} scenes)")
+    wc = sum(len(s["narration"].split()) for s in script_data["scenes"])
+    print(f"Choreographed ({model_used}): {script_data['title']} ({len(script_data['scenes'])} scenes, {wc} words)")
 
-    # Run Cell 3 (Audio & Whisper), Cell 4 (Cartoon 30fps Render), Cell 5 (FFmpeg Mux)
     for cell_name in ["cell3_audio.py", "cell4_toon_render.py", "cell5_assemble.py"]:
         print(f"Running {cell_name}...")
         subprocess.run([sys.executable, os.path.join(CELLS_DIR, cell_name)], check=True)
@@ -321,12 +688,12 @@ def generate_one_video():
     rendered_mp4 = os.path.join(script_data["out_dir"], "final_whatif_short.mp4")
     shutil.copy2(rendered_mp4, out_path)
 
-    # Save preview thumb next to catalog for visual check
-    preview_src = os.path.join(script_data["out_dir"], "storyboard_preview.jpg")
-    preview_copy = os.path.join(script_data["out_dir"], f"V{vid_num}_storyboard.jpg")
-    if os.path.exists(preview_src):
-        shutil.copy2(preview_src, preview_copy)
+    for src_name, dst_prefix in [("storyboard_preview.jpg", f"V{vid_num}_storyboard.jpg"), ("thumbnail.png", f"V{vid_num}_thumbnail.png")]:
+        src_p = os.path.join(script_data["out_dir"], src_name)
+        if os.path.exists(src_p):
+            shutil.copy2(src_p, os.path.join(script_data["out_dir"], dst_prefix))
 
+    created_at = datetime.datetime.now().astimezone().isoformat()
     hist["videos"].append({
         "file": out_filename,
         "number": vid_num,
@@ -334,16 +701,31 @@ def generate_one_video():
         "title": script_data["title"],
         "description": script_data["description"],
         "model": model_used,
-        "created_at": datetime.datetime.now().astimezone().isoformat(),
+        "created_at": created_at,
     })
     save_history(hist)
     print(f"\nSAVED -> {out_path} ({os.path.getsize(out_path)/1e6:.1f} MB)")
-    return out_path, preview_copy
+    if push_github:
+        publish_daily_to_github(vid_num, topic, script_data, out_path, model_used, created_at)
+    return out_path
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=1, help="Number of new videos to generate")
+    ap.add_argument("--topic", type=str, default=None, help="Optional topic override")
+    ap.add_argument("--no-gpu", action="store_true", help="Disable GPU keyframes (use vector fallback)")
+    ap.add_argument("--local-gpu", action="store_true", help="Skip Kaggle queue and render directly on Apple M1 MPS")
+    ap.add_argument("--refresh-kf", action="store_true", help="Ignore cached keyframes and re-generate on GPU")
+    ap.add_argument("--no-push", action="store_true", help="Skip automatic GitHub commit/push for this run")
     args = ap.parse_args()
-    for _ in range(args.count):
-        generate_one_video()
+    with open("/tmp/whatifshorts_daily.lock", "w") as lock_f:
+        fcntl.flock(lock_f, fcntl.LOCK_EX)
+        for i in range(args.count):
+            generate_one_video(
+                topic_override=(args.topic if i == 0 else None),
+                use_gpu=(not args.no_gpu),
+                refresh_kf=args.refresh_kf,
+                force_local=args.local_gpu,
+                push_github=(not args.no_push),
+            )

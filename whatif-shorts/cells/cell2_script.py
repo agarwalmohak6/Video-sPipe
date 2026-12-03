@@ -1,9 +1,9 @@
-import gc, json, os, re, shutil, time
+import gc, json, os, random, re
 
 # ================================================================
-#  CONFIG — Pick Topic & Format
+#  CONFIG — Random from 30 Topics & Format
 # ================================================================
-TOPIC = "What if Earth stopped spinning for five seconds?"
+TOPIC = "AUTO"
 ASPECT = "9:16"   # "9:16" (1080x1920 Shorts/Reels) or "16:9" (1920x1080)
 # ================================================================
 
@@ -13,467 +13,942 @@ os.makedirs(WORK_DIR, exist_ok=True)
 os.makedirs(OUT_DIR, exist_ok=True)
 USED_TOPICS_FILE = os.path.join(OUT_DIR, "used_topics.json")
 
-CURATED_TOPICS = [
-    "What if Earth stopped spinning for five seconds?",
+TOPIC_POOL = [
+    # Space
+    "What if the Moon disappeared tonight?",
+    "What if Earth stopped spinning for 10 seconds?",
+    "What if you fell into a black hole feet first?",
+    "What if the Sun suddenly turned off?",
+    "What if Jupiter became a second sun?",
+    "What if you were dropped on Mars with no suit?",
+    # Human body
     "What if you never slept again?",
-    "What if oxygen doubled on Earth for one day?",
-    "What if you fell into a black hole?",
-    "How does the water cycle actually work?",
-    "What if you stopped drinking water for seven days?",
-    "What if gravity suddenly vanished for ten seconds?",
-    "What if you swallowed a powerful magnet?",
+    "What if you stopped eating sugar for a year?",
+    "What if humans could photosynthesize?",
+    "What if you had no sense of pain?",
+    "What if your heart stopped for 60 seconds?",
+    "What if humans lived to 300 years?",
+    # Earth and nature
+    "What if all the bees vanished?",
+    "What if the ocean level rose by 100 meters?",
+    "What if Yellowstone erupted tomorrow?",
+    "What if all the ice on Earth melted?",
+    "What if trees disappeared for a day?",
+    "What if the Amazon rainforest was gone?",
+    # Technology and future
+    "What if the internet shut down for a week?",
+    "What if AI took over all jobs?",
+    "What if everyone had a personal teleporter?",
+    "What if phones never existed?",
+    "What if electricity disappeared worldwide?",
+    # History and society
+    "What if the dinosaurs never went extinct?",
+    "What if money was abolished?",
+    "What if every country had the same language?",
+    "What if humans could read each other's minds?",
+    "What if there was no gravity for one minute?",
+    # Wild and weird
+    "What if you could shrink to the size of an ant?",
+    "What if all the insects on Earth disappeared?",
 ]
+
+ALLOWED_BGS = {
+    "sky_sand", "sky_grass", "sky_ocean", "soil_layers",
+    "night_city", "city_day", "space_void", "mars_surface",
+    "body_interior", "lab_clean", "tech_grid", "prehistoric",
+}
+ALLOWED_PROPS = {
+    "mascot", "sun", "earth", "dark_earth", "moon", "moon_ghost", "black_hole",
+    "mars", "jupiter_sun", "asteroid", "cloud", "mountain", "trees", "stump",
+    "water_pool", "wavy_rise", "tsunami_wave", "house", "city_buildings", "hospital",
+    "brain", "heart", "lungs", "eye", "clock", "coffee", "sugar_cube", "bed",
+    "magnet", "rocket", "volcano", "fire", "ice", "shield", "lightning", "atom",
+    "bacteria", "bee", "flower", "ant", "dinosaur", "phone", "wifi_off",
+    "network_web", "robot", "money_bill", "teleporter", "leaf_sunlight",
+    "speech_bubble", "loop_arrow", "arrow_flow",
+}
+PROP_ALIASES = {
+    "city": "city_buildings",
+    "wifi": "wifi_off",
+    "network": "network_web",
+    "jupiter": "jupiter_sun",
+    "money": "money_bill",
+    "sugar": "sugar_cube",
+    "leaf": "leaf_sunlight",
+    "globe_dark": "dark_earth",
+    "dark_moon": "moon_ghost",
+}
+ALLOWED_MOODS = {"happy", "shocked", "worried", "tired", "shiver", "sleeping", "angry", "storm", "dizzy", "green", "old", "tiny"}
+ALLOWED_MOTIONS = {"bob", "shake", "float", "rotate", "pulse", "fly_right", "walk_right", "walk_left", "tilt", "sway", "stretch", "panic", "none"}
+ALLOWED_PARTICLES = {"sparks", "stars", "bubbles", "pollen"}
+
+
+def _num_to_words(n_str):
+    try:
+        n = int(n_str)
+    except Exception:
+        return n_str
+    ones = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+            "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+    tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+    if n < 0 or n > 9999:
+        return n_str
+    if n < 20:
+        return ones[n]
+    if n < 100:
+        return tens[n // 10] + (f" {ones[n % 10]}" if n % 10 else "")
+    if n < 1000:
+        rem = f" {_num_to_words(str(n % 100))}" if n % 100 else ""
+        return f"{ones[n // 100]} hundred{rem}"
+    if 1900 <= n <= 2099:
+        hi, lo = n // 100, n % 100
+        return f"{_num_to_words(str(hi))} {_num_to_words(str(lo))}" if lo else f"{_num_to_words(str(hi))} hundred"
+    rem = f" {_num_to_words(str(n % 1000))}" if n % 1000 else ""
+    return f"{_num_to_words(str(n // 1000))} thousand{rem}"
+
+
+def normalize_tts_text(text):
+    text = re.sub(r"(\d+)\s*%", lambda m: f"{_num_to_words(m.group(1))} percent", text)
+    text = text.replace("%", " percent")
+    text = re.sub(r"\b\d{1,4}\b", lambda m: _num_to_words(m.group(0)), text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def pick_random_topic(used_list):
+    used_lower = {t.lower().strip("? .") for t in used_list}
+    rem = [t for t in TOPIC_POOL if t.lower().strip("? .") not in used_lower]
+    return random.choice(rem) if rem else random.choice(TOPIC_POOL)
+
 
 if TOPIC.strip().upper() == "AUTO":
     used = []
     if os.path.exists(USED_TOPICS_FILE):
         with open(USED_TOPICS_FILE) as f:
             used = json.load(f)
-    rem = [t for t in CURATED_TOPICS if t not in used]
-    TOPIC = rem[0] if rem else CURATED_TOPICS[len(used) % len(CURATED_TOPICS)]
+    TOPIC = pick_random_topic(used)
     used.append(TOPIC)
     with open(USED_TOPICS_FILE, "w") as f:
         json.dump(used, f, indent=2)
 
-print(f"Topic  : {TOPIC}")
-print(f"Aspect : {ASPECT}")
 
-ALLOWED_BGS = {
-    "sky_sand", "sky_grass", "sky_ocean", "soil_layers",
-    "night_city", "space_void", "body_interior", "lab_clean",
-}
-ALLOWED_PROPS = {
-    "mascot", "sun", "earth", "moon", "black_hole", "cloud",
-    "mountain", "trees", "water_pool", "wavy_rise", "tsunami_wave", "house",
-    "brain", "heart", "lungs", "eye", "clock", "coffee",
-    "magnet", "rocket", "volcano", "fire", "ice", "shield", "lightning", "atom",
-    "bacteria", "loop_arrow", "arrow_flow",
-}
-ALLOWED_MOODS = {"happy", "shocked", "worried", "tired", "shiver", "sleeping", "angry", "storm", "dizzy"}
-ALLOWED_MOTIONS = {"bob", "shake", "float", "rotate", "pulse", "fly_right", "tilt", "none"}
-
-SYSTEM_MSG = (
-    "You are a viral 2D cartoon explainer director (like Knowledge Toon and Kurzgesagt-lite). "
-    "You write crystal-clear, logical, scientifically accurate scripts where EVERY visual prop and pill label "
-    "directly illustrates the exact words being spoken at that moment. "
-    "Write numbers as plain English words for text-to-speech (e.g., 'five seconds', 'one thousand miles per hour')."
+HERO_CHAR = "cute 2D cartoon guy with messy dark hair in a bright orange hoodie"
+ART_STYLE_SHORT = (
+    "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, "
+    "vibrant flat colors, uncluttered, no text, no watermark"
+)
+NEG_PROMPT_SDXL = (
+    "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, "
+    "blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud"
 )
 
-USER_MSG = f"""Create a 50-to-56 second animated 2D explainer video script on: {TOPIC!r}
+SYSTEM_MSG = (
+    "You are a viral 2D cartoon science explainer director for WhatIfShorts. "
+    "Write crisp, engaging, 100%-logical 65-to-85 second scripts (~165-200 spoken words at ~150 WPM) where EVERY visual scene "
+    "literally and unmistakably depicts the exact concrete objects and action in the spoken sentence. "
+    "Never use abstract metaphors, swirls, or unrelated placeholder icons. "
+    "Write ALL numbers as plain English words for text-to-speech (e.g., 'twenty three degrees', 'seventy percent', 'one hundred meters')."
+)
 
-STYLE RULES:
-- Exactly 8 or 9 purposeful scenes (each 1-2 tight punchy sentences, 12-18 words per scene).
-- Scene 1 hooks immediately with zero intro ("Imagine if...", "If Earth...", "Right now...").
-- Each scene progresses logically step-by-step and makes complete sense.
-- Final scene wraps cleanly or loops back to Scene 1.
 
-CHOREOGRAPHY SCHEMA (ONLY use these exact names):
-- bg: one of {sorted(ALLOWED_BGS)}
-- header_badge: short uppercase milestone badge e.g. "SECOND 1", "DAY 3", "96% OCEAN", or null
-- props: list of 2 to 4 minimal visual elements from {sorted(ALLOWED_PROPS)}, each with:
-    type, pos ("left" | "center" | "right" | "top_left" | "top_right" | "bottom"),
-    mood ("happy" | "shocked" | "worried" | "tired" | "shiver" | "angry" | "storm" | "dizzy"),
-    motion ("bob" | "shake" | "float" | "rotate" | "pulse" | "fly_right" | "tilt" | "none"),
-    enter_word (single spoken lowercase word in narration when it pops in, or null for start of scene),
-    extra (optional string e.g. "rain", "snow", "snowmelt", "steam", "right", "down", "up", "flatline")
-- pills: 1 or 2 crisp short pill callouts (1-2 uppercase words like "1,000 MPH", "EVAPORATE", "NO SPIN"):
-    text, color ("white" | "yellow" | "red" | "blue"), pos ("top_left" | "top_right" | "upper_mid"), enter_word
-- meter: optional animated bar {{"label": "SPEED", "from": 0, "to": 100, "suffix": "%", "enter_word": "..."}} or null
-- sfx: "boom" | "chime" | "whoosh" | null
+def build_user_prompt(topic):
+    return f"""Create a 65-to-85 second (1 min to 1.5 min max) 2D cartoon explainer script on: {topic!r}
 
-Return ONLY valid JSON:
-{{
-  "title": "Short Viral Title under 55 chars",
-  "description": "2 short lines + 5 hashtags",
-  "scenes": [ ... ]
-}}"""
+STORY STRUCTURE RULES:
+- 13 to 15 fast visual scenes (visual change every 4 to 5.5 seconds!).
+- Scene 1 (0-4s HOOK): 14 to 17 spoken words opening immediately with the single most shocking consequence (zero intro fluff).
+- Beats 2-13: Break the cause-and-effect science into 3 to 4 escalating 'then this happens' stages (11-15 spoken words per scene).
+- Final Scene (CLOSER): Memorable punchy takeaway + short CTA ending with 'Follow WhatIfShorts for more what-ifs.'
+- Total spoken words MUST be between 165 and 200 words (~68 to 82 seconds spoken).
+
+CRITICAL VISUAL_PROMPT RULES (FOLLOW STRICTLY SO FRAMES NEVER LOSE CONTEXT!):
+- Every scene MUST include a literal, story-exact `visual_prompt` (18-28 concrete words) depicting the EXACT nouns and actions from that scene's `narration`.
+- Example BAD (too abstract/wrong): "chaotic energy swirling around food crisis" or "glowing web showing animals starving".
+- Example GOOD: "Two cute black-and-white cartoon cows standing sadly beside an empty wooden hay trough in a dry pasture, small red barn behind, clean sunlit sky".
+- When a human appears in a scene, keep identity consistent: "{HERO_CHAR}".
+- AVOID SDXL prompt traps: NEVER use food/shape metaphors (e.g. NEVER say "donut shaped" — say "cylindrical hospital MRI machine"), NEVER mix bright hoodie colors onto adjacent robots/holograms (specify distinct silver/white/blue materials), and keep paintings/screens simple so subjects stay distinct.
+- Keep compositions simple and uncluttered (1-2 clear focal subjects in middle frame, clean simple background at top and bottom edges for typography).
+- NEVER request text, labels, speech bubbles, or numbers inside `visual_prompt`!
+
+OUTPUT SCHEMA (ONLY these exact JSON keys):
+- thumb_headline: MUST be a JSON array of 3 crisp uppercase strings (4-14 chars each), e.g. ["WHAT IF", "THE MOON", "VANISHED?"]. NEVER return a single string!
+- thumb_prompt: 20-30 word dramatic, super clear 2D cartoon hero cover scene featuring {HERO_CHAR} reacting to the main topic, clean sky/dark space at top and bottom.
+- title: short viral title under 55 chars.
+- description: 2 punchy lines + 5 hashtags including #WhatIfShorts.
+- scenes: array of 13-15 scenes, each with:
+  - narration: 11-16 plain words (ALL numbers written as English words!)
+  - visual_prompt: 18-28 literal, concrete, uncluttered 2D cartoon scene description matching `narration` 1-to-1!
+  - bg: one of {sorted(ALLOWED_BGS)}
+  - camera: one of ["push_in", "pull_out", "pan_right", "pan_left", "zoom_pulse"]
+  - particles: one of ["sparks", "stars", "bubbles", "pollen", null]
+  - header_badge: short uppercase tag (e.g. "THE HOOK", "SECOND 1", "70% LOST", "DAY 3", "ESCALATION", "NO ESCAPE")
+  - props: 2 backup cartoon elements from {sorted(ALLOWED_PROPS)} across distinct positions ["left", "center", "right", "top_left", "top_right", "top_mid", "bottom"]
+  - pills: 0 or 1 crisp short pill callout (1-3 uppercase words):
+      {{"text": "...", "color": "white"|"yellow"|"red"|"blue", "pos": "top_left"|"top_right", "enter_word": "lowercase_spoken_word"}}
+  - meter: optional stat bar {{"label": "...", "from": 0, "to": 100, "suffix": "%", "enter_word": "lowercase_word"}} or null (on 2 scenes max, NONE on scene 1)
+  - sfx: "boom" | "chime" | "whoosh"
+
+Return ONLY valid raw JSON (no markdown fences)."""
+
 
 # ================================================================
-# STUDIO-CHOREOGRAPHED FLAGSHIP SCRIPTS
-# Every prop, pill, animation, and sound is synchronized to the exact spoken word!
+# STUDIO-CHOREOGRAPHED 14-15 SCENE SCRIPTS (65-85 SECONDS!)
+# Matches user reference tone & escalating structure with crisp animation cues
 # ================================================================
 BUILTIN_SCRIPTS = {
-    "What if Earth stopped spinning for five seconds?": {
-        "title": "What If Earth Stopped Spinning for 5 Seconds?",
-        "description": "Stopping Earth for just five seconds triggers instant supersonic chaos. Watch the science step by step.\n#whatif #science #earth #physics #shorts",
+    "What if the Moon disappeared tonight?": {
+        "title": "What If the Moon Vanished Tonight?",
+        "thumb_headline": ["WHAT IF", "THE MOON", "DISAPPEARED?"],
+        "description": "No Moon tonight breaks our tides, darkens every coast, and destabilizes Earth's climate forever.\nFollow the second-by-second cartoon science breakdown! #WhatIfShorts #Moon #Space #Science #Animation",
         "scenes": [
             {
-                "narration": "If Earth suddenly stopped spinning for five seconds, everything not bolted down would instantly fly east.",
-                "bg": "sky_grass",
-                "header_badge": "SECOND 1",
-                "sfx": "boom",
+                "narration": "If the Moon vanished tonight, the first thing to break would not be the sky. It would be the ocean.",
+                "bg": "night_city", "header_badge": "THE HOOK", "sfx": "boom", "particles": "stars", "camera": "push_in",
                 "props": [
-                    {"type": "earth", "pos": "top_left", "mood": "shocked", "motion": "shake", "enter_word": None},
-                    {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "fly_right", "enter_word": None},
-                    {"type": "house", "pos": "right", "motion": "tilt", "enter_word": None},
-                    {"type": "arrow_flow", "pos": "top_mid", "extra": "right", "enter_word": "fly"},
+                    {"type": "moon_ghost", "pos": "top_right", "motion": "pulse", "enter_word": None},
+                    {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "bob", "enter_word": None},
+                    {"type": "tsunami_wave", "pos": "right", "motion": "shake", "enter_word": "ocean"},
                 ],
-                "pills": [
-                    {"text": "NO SPIN", "color": "red", "pos": "top_left", "enter_word": "stopped"},
-                    {"text": "FLY EAST", "color": "yellow", "pos": "top_right", "enter_word": "fly"},
-                ],
-                "meter": None,
+                "pills": [], "meter": None,
             },
             {
-                "narration": "Right now, our planet spins at one thousand miles per hour, carrying the air and oceans with it.",
-                "bg": "space_void",
-                "header_badge": "1,000 MPH",
-                "sfx": "chime",
+                "narration": "The Moon drives most of our tides, while the Sun adds only a smaller pull.",
+                "bg": "space_void", "header_badge": "TIDAL PULL", "sfx": "chime", "camera": "pan_right",
                 "props": [
-                    {"type": "loop_arrow", "pos": "center", "extra": "", "motion": "rotate", "enter_word": None},
+                    {"type": "sun", "pos": "top_left", "mood": "happy", "motion": "rotate", "enter_word": "sun"},
                     {"type": "earth", "pos": "center", "mood": "happy", "motion": "rotate", "enter_word": None},
+                    {"type": "moon", "pos": "top_right", "motion": "bob", "enter_word": None},
                 ],
                 "pills": [
-                    {"text": "1,000 MPH", "color": "yellow", "pos": "top_left", "enter_word": "thousand"},
-                    {"text": "AIR + OCEANS", "color": "blue", "pos": "top_right", "enter_word": "oceans"},
-                ],
-                "meter": {"label": "EQUATOR SPEED", "from": 0, "to": 1000, "suffix": " MPH", "enter_word": "spins"},
-            },
-            {
-                "narration": "When the crust brakes, the atmosphere keeps racing, unleashing supersonic winds stronger than any atomic blast.",
-                "bg": "sky_sand",
-                "header_badge": "SECOND 2",
-                "sfx": "whoosh",
-                "props": [
-                    {"type": "cloud", "pos": "top_left", "mood": "storm", "motion": "shake", "enter_word": None},
-                    {"type": "mascot", "pos": "left", "mood": "worried", "motion": "fly_right", "enter_word": None},
-                    {"type": "trees", "pos": "right", "motion": "tilt", "enter_word": None},
-                    {"type": "arrow_flow", "pos": "top_right", "extra": "right", "enter_word": "racing"},
-                ],
-                "pills": [
-                    {"text": "SUPERSONIC WIND", "color": "red", "pos": "top_left", "enter_word": "supersonic"},
-                    {"text": "NO BRAKES", "color": "white", "pos": "top_right", "enter_word": "brakes"},
+                    {"text": "MOON TIDES", "color": "yellow", "pos": "top_left", "enter_word": "tides"},
+                    {"text": "SMALL SUN PULL", "color": "white", "pos": "top_right", "enter_word": "smaller"},
                 ],
                 "meter": None,
             },
             {
-                "narration": "Next, all the oceans surge inland in giant wall-like tsunamis, swallowing coastal cities within seconds.",
-                "bg": "sky_sand",
-                "header_badge": "SECOND 3",
-                "sfx": "chime",
+                "narration": "Without the Moon, ocean tides drop suddenly to roughly one third of their normal size.",
+                "bg": "sky_ocean", "header_badge": "TIDE CRASH", "sfx": "whoosh", "particles": "bubbles", "camera": "pan_left",
                 "props": [
-                    {"type": "tsunami_wave", "pos": "left", "motion": "pulse", "enter_word": None},
-                    {"type": "house", "pos": "right", "motion": "shake", "enter_word": None},
-                    {"type": "arrow_flow", "pos": "top_mid", "extra": "right", "enter_word": "surge"},
+                    {"type": "moon_ghost", "pos": "top_right", "motion": "float", "enter_word": None},
+                    {"type": "water_pool", "pos": "bottom", "motion": "bob", "enter_word": None},
+                    {"type": "arrow_flow", "pos": "center", "extra": "down", "enter_word": "drop"},
                 ],
-                "pills": [
-                    {"text": "MEGA TSUNAMI", "color": "red", "pos": "top_left", "enter_word": "tsunamis"},
-                    {"text": "COASTS FLOODED", "color": "yellow", "pos": "top_right", "enter_word": "cities"},
-                ],
-                "meter": {"label": "WAVE HEIGHT", "from": 10, "to": 100, "suffix": "%", "enter_word": "surge"},
+                "pills": [{"text": "ONE THIRD TIDES", "color": "red", "pos": "top_left", "enter_word": "third"}],
+                "meter": {"label": "TIDE STRENGTH", "from": 100, "to": 33, "suffix": "%", "enter_word": "drop"},
             },
             {
-                "narration": "Because Earth loses its rotational bulge, ocean water rushes straight toward the north and south poles.",
-                "bg": "space_void",
-                "header_badge": "SECOND 4",
-                "sfx": "whoosh",
+                "narration": "Coastal tidal pools and vibrant estuaries starve quickly without rising and falling water.",
+                "bg": "sky_sand", "header_badge": "COAST CRISIS", "sfx": "chime", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "mascot", "pos": "left", "mood": "worried", "motion": "walk_right", "enter_word": None},
+                    {"type": "trees", "pos": "right", "motion": "sway", "enter_word": None},
+                    {"type": "water_pool", "pos": "bottom", "motion": "bob", "enter_word": None},
+                ],
+                "pills": [
+                    {"text": "ESTUARIES FAIL", "color": "red", "pos": "top_left", "enter_word": "starve"},
+                    {"text": "STAGNANT COAST", "color": "white", "pos": "top_right", "enter_word": "water"},
+                ],
+                "meter": None,
+            },
+            {
+                "narration": "Then comes pitch darkness. No moonlight means nights turn completely black everywhere.",
+                "bg": "night_city", "header_badge": "BLACKOUT", "sfx": "boom", "particles": "stars", "camera": "push_in",
+                "props": [
+                    {"type": "moon_ghost", "pos": "top_right", "motion": "pulse", "enter_word": None},
+                    {"type": "mascot", "pos": "left", "mood": "worried", "motion": "shake", "enter_word": None},
+                    {"type": "eye", "pos": "right", "motion": "pulse", "enter_word": "dark"},
+                ],
+                "pills": [{"text": "PITCH BLACK", "color": "red", "pos": "top_left", "enter_word": "black"}],
+                "meter": None,
+            },
+            {
+                "narration": "Predators and migrating animals lose their bright silver guide in the night sky.",
+                "bg": "night_city", "header_badge": "LOST GUIDES", "sfx": "whoosh", "camera": "pan_right",
+                "props": [
+                    {"type": "trees", "pos": "left", "motion": "sway", "enter_word": None},
+                    {"type": "arrow_flow", "pos": "top_mid", "extra": "left", "enter_word": "guide"},
+                    {"type": "mascot", "pos": "right", "mood": "dizzy", "motion": "walk_left", "enter_word": None},
+                ],
+                "pills": [{"text": "NO NAVIGATION", "color": "yellow", "pos": "top_right", "enter_word": "lose"}],
+                "meter": None,
+            },
+            {
+                "narration": "Even coral reefs timing their spawning to lunar cycles suddenly lose their ancient rhythm.",
+                "bg": "sky_ocean", "header_badge": "CORAL CLOCK", "sfx": "chime", "particles": "bubbles", "camera": "pan_left",
+                "props": [
+                    {"type": "water_pool", "pos": "bottom", "motion": "bob", "enter_word": None},
+                    {"type": "clock", "pos": "center", "motion": "rotate", "enter_word": "rhythm"},
+                    {"type": "bacteria", "pos": "right", "motion": "float", "enter_word": "coral"},
+                ],
+                "pills": [{"text": "RHYTHM GONE", "color": "blue", "pos": "top_left", "enter_word": "gone"}],
+                "meter": None,
+            },
+            {
+                "narration": "Yet the scariest danger happens slowly. The Moon keeps our planet's twenty three degree tilt steady.",
+                "bg": "space_void", "header_badge": "SLOW DANGER", "sfx": "chime", "particles": "stars", "camera": "push_in",
+                "props": [
+                    {"type": "earth", "pos": "center", "mood": "happy", "motion": "tilt", "enter_word": None},
+                    {"type": "shield", "pos": "right", "motion": "pulse", "enter_word": "steady"},
+                ],
+                "pills": [{"text": "23 DEG TILT", "color": "yellow", "pos": "top_left", "enter_word": "tilt"}],
+                "meter": None,
+            },
+            {
+                "narration": "Without lunar gravity holding us steady, Earth's axis could wobble wildly across the cosmos.",
+                "bg": "space_void", "header_badge": "AXIS WOBBLE", "sfx": "boom", "particles": "sparks", "camera": "zoom_pulse",
                 "props": [
                     {"type": "earth", "pos": "center", "mood": "dizzy", "motion": "shake", "enter_word": None},
-                    {"type": "arrow_flow", "pos": "top_mid", "extra": "up", "enter_word": "north"},
-                    {"type": "arrow_flow", "pos": "bottom", "extra": "down", "enter_word": "south"},
+                    {"type": "loop_arrow", "pos": "center", "extra": "WOBBLE", "motion": "rotate", "enter_word": "wobble"},
                 ],
-                "pills": [
-                    {"text": "POLES FLOOD", "color": "blue", "pos": "top_left", "enter_word": "poles"},
-                    {"text": "NO BULGE", "color": "white", "pos": "top_right", "enter_word": "bulge"},
-                ],
+                "pills": [{"text": "WILD WOBBLE", "color": "red", "pos": "top_right", "enter_word": "wildly"}],
                 "meter": None,
             },
             {
-                "narration": "Even Earth's molten iron core slows down, briefly weakening our magnetic shield against deadly solar radiation.",
-                "bg": "space_void",
-                "header_badge": "SECOND 5",
-                "sfx": "chime",
+                "narration": "Seasons swing to brutal extremes, plunging sunny tropics straight into freezing ice ages.",
+                "bg": "sky_sand", "header_badge": "ICE EXTREMES", "sfx": "whoosh", "camera": "pan_right",
                 "props": [
-                    {"type": "sun", "pos": "left", "mood": "angry", "motion": "pulse", "enter_word": None},
-                    {"type": "earth", "pos": "right", "mood": "worried", "motion": "shake", "enter_word": None},
-                    {"type": "arrow_flow", "pos": "center", "extra": "right", "enter_word": "solar"},
+                    {"type": "fire", "pos": "left", "motion": "pulse", "enter_word": None},
+                    {"type": "mascot", "pos": "center", "mood": "shiver", "motion": "shake", "enter_word": None},
+                    {"type": "ice", "pos": "right", "motion": "float", "enter_word": "ice"},
                 ],
-                "pills": [
-                    {"text": "SHIELD DOWN", "color": "red", "pos": "top_left", "enter_word": "weakening"},
-                    {"text": "SOLAR RAYS", "color": "yellow", "pos": "top_right", "enter_word": "solar"},
-                ],
-                "meter": {"label": "MAGNETIC SHIELD", "from": 100, "to": 12, "suffix": "%", "enter_word": "weakening"},
+                "pills": [{"text": "EXTREME SEASONS", "color": "red", "pos": "top_left", "enter_word": "extremes"}],
+                "meter": {"label": "CLIMATE SWING", "from": 20, "to": 100, "suffix": "%", "enter_word": "extremes"},
             },
             {
-                "narration": "Then five seconds later, Earth snaps back to full speed, slamming the rushing air and water in reverse.",
-                "bg": "sky_sand",
-                "header_badge": "RESTART!",
-                "sfx": "boom",
+                "narration": "Right now, the Moon drags slightly on Earth's spin, lengthening our days every century.",
+                "bg": "space_void", "header_badge": "SPIN DRAG", "sfx": "chime", "camera": "pan_left",
+                "props": [
+                    {"type": "earth", "pos": "left", "mood": "worried", "motion": "rotate", "enter_word": None},
+                    {"type": "clock", "pos": "right", "motion": "rotate", "enter_word": "days"},
+                ],
+                "pills": [{"text": "DAY LENGTH", "color": "yellow", "pos": "top_right", "enter_word": "days"}],
+                "meter": None,
+            },
+            {
+                "narration": "Lose the Moon, and that braking stops, freezing our twenty four hour day length forever.",
+                "bg": "lab_clean", "header_badge": "TIME FROZEN", "sfx": "chime", "camera": "push_in",
+                "props": [
+                    {"type": "clock", "pos": "center", "motion": "none", "enter_word": None},
+                    {"type": "ice", "pos": "right", "motion": "bob", "enter_word": "freezing"},
+                ],
+                "pills": [{"text": "SPIN FROZEN", "color": "blue", "pos": "top_left", "enter_word": "frozen"}],
+                "meter": None,
+            },
+            {
+                "narration": "Our Moon is no ordinary silver light. It is the silent guardian keeping Earth livable.",
+                "bg": "sky_grass", "header_badge": "TRUE SHIELD", "sfx": "chime", "particles": "stars", "camera": "push_in",
+                "props": [
+                    {"type": "moon", "pos": "top_right", "motion": "float", "enter_word": None},
+                    {"type": "earth", "pos": "center", "mood": "happy", "motion": "bob", "enter_word": None},
+                    {"type": "shield", "pos": "left", "motion": "pulse", "enter_word": "guardian"},
+                ],
+                "pills": [{"text": "SILENT GUARDIAN", "color": "yellow", "pos": "top_left", "enter_word": "guardian"}],
+                "meter": None,
+            },
+            {
+                "narration": "Without it, ocean life, nights, and climate collapse. Follow WhatIfShorts for more what-ifs.",
+                "bg": "sky_grass", "header_badge": "FOLLOW!", "sfx": "chime", "particles": "pollen", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "mascot", "pos": "left", "mood": "happy", "motion": "walk_right", "enter_word": None},
+                    {"type": "trees", "pos": "right", "motion": "sway", "enter_word": None},
+                    {"type": "moon", "pos": "top_right", "motion": "bob", "enter_word": None},
+                ],
+                "pills": [{"text": "WHATIFSHORTS", "color": "yellow", "pos": "top_right", "enter_word": "whatifshorts"}],
+                "meter": None,
+            },
+        ],
+    },
+    "What if the internet shut down for a week?": {
+        "title": "What If The Internet Shut Down For 7 Days?",
+        "thumb_headline": ["SEVEN DAYS", "WITHOUT", "THE INTERNET!"],
+        "description": "Day one feels like a joke. By day five, payments, groceries, hospitals, and airlines grind to a halt.\n#WhatIfShorts #Internet #Technology #WhatIf #Animation",
+        "scenes": [
+            {
+                "narration": "What if the entire internet went dark for seven days? Day one feels funny. Day seven does not.",
+                "bg": "tech_grid", "header_badge": "THE HOOK", "sfx": "boom", "particles": "sparks", "camera": "push_in",
+                "props": [
+                    {"type": "wifi_off", "pos": "top_right", "motion": "pulse", "enter_word": None},
+                    {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "bob", "enter_word": None},
+                    {"type": "phone", "pos": "right", "motion": "shake", "enter_word": "dark"},
+                ],
+                "pills": [], "meter": None,
+            },
+            {
+                "narration": "Day one starts quiet: zero scrolling, zero streaming, and zero texts popping on phones.",
+                "bg": "city_day", "header_badge": "DAY 1", "sfx": "whoosh", "camera": "pan_right",
+                "props": [
+                    {"type": "phone", "pos": "left", "motion": "shake", "enter_word": None},
+                    {"type": "mascot", "pos": "right", "mood": "worried", "motion": "bob", "enter_word": None},
+                ],
+                "pills": [{"text": "NO STREAMING", "color": "white", "pos": "top_left", "enter_word": "streaming"}],
+                "meter": None,
+            },
+            {
+                "narration": "Annoying, sure, until you buy lunch. Suddenly, card readers and banking apps stop responding.",
+                "bg": "city_day", "header_badge": "MONEY FREEZE", "sfx": "boom", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "city_buildings", "pos": "right", "motion": "none", "enter_word": None},
+                    {"type": "wifi_off", "pos": "top_left", "motion": "pulse", "enter_word": "stop"},
+                    {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "shake", "enter_word": None},
+                ],
+                "pills": [{"text": "CARDS DECLINED", "color": "red", "pos": "top_right", "enter_word": "card"}],
+                "meter": None,
+            },
+            {
+                "narration": "Empty ATMs cannot verify accounts, making paper bills the only accepted cash overnight.",
+                "bg": "night_city", "header_badge": "CASH ONLY", "sfx": "chime", "camera": "pan_left",
+                "props": [
+                    {"type": "money_bill", "pos": "center", "motion": "pulse", "enter_word": None},
+                    {"type": "mascot", "pos": "left", "mood": "worried", "motion": "walk_right", "enter_word": None},
+                ],
+                "pills": [{"text": "CASH IS KING", "color": "yellow", "pos": "top_left", "enter_word": "cash"}],
+                "meter": None,
+            },
+            {
+                "narration": "By day two, supply chains start slipping because modern shipping tracks trucks with live data.",
+                "bg": "tech_grid", "header_badge": "DAY 2", "sfx": "whoosh", "camera": "pan_right",
+                "props": [
+                    {"type": "network_web", "pos": "center", "motion": "shake", "enter_word": None},
+                    {"type": "arrow_flow", "pos": "right", "extra": "down", "enter_word": "slipping"},
+                ],
+                "pills": [{"text": "LOGISTICS HALT", "color": "red", "pos": "top_left", "enter_word": "supply"}],
+                "meter": {"label": "SUPPLY FLOW", "from": 100, "to": 35, "suffix": "%", "enter_word": "slipping"},
+            },
+            {
+                "narration": "Supermarkets carry just days of stock, so fresh produce and shelves empty alarmingly fast.",
+                "bg": "city_day", "header_badge": "DAY 3", "sfx": "chime", "camera": "pan_left",
+                "props": [
+                    {"type": "house", "pos": "right", "motion": "shake", "enter_word": None},
+                    {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "walk_right", "enter_word": None},
+                ],
+                "pills": [{"text": "EMPTY SHELVES", "color": "red", "pos": "top_right", "enter_word": "empty"}],
+                "meter": None,
+            },
+            {
+                "narration": "Gas stations lose payment links too, stalling fuel deliveries across busy highways everywhere.",
+                "bg": "sky_sand", "header_badge": "FUEL STALL", "sfx": "whoosh", "camera": "push_in",
+                "props": [
+                    {"type": "lightning", "pos": "left", "motion": "shake", "enter_word": None},
+                    {"type": "arrow_flow", "pos": "right", "extra": "down", "enter_word": "stalling"},
+                ],
+                "pills": [{"text": "FUEL DISRUPTED", "color": "yellow", "pos": "top_left", "enter_word": "fuel"}],
+                "meter": None,
+            },
+            {
+                "narration": "Next, hospitals feel the crunch. Patient charts and lab tests normally rely on servers.",
+                "bg": "lab_clean", "header_badge": "HOSPITALS HIT", "sfx": "boom", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "hospital", "pos": "center", "motion": "shake", "enter_word": None},
+                    {"type": "heart", "pos": "top_right", "motion": "pulse", "extra": "fast", "enter_word": None},
+                ],
+                "pills": [{"text": "OFFLINE RECORDS", "color": "red", "pos": "top_left", "enter_word": "servers"}],
+                "meter": None,
+            },
+            {
+                "narration": "Doctors switch to paper clipboards, slowing emergency care and ambulance coordination dramatically.",
+                "bg": "lab_clean", "header_badge": "PAPER BACKUP", "sfx": "chime", "camera": "pan_right",
+                "props": [
+                    {"type": "mascot", "pos": "left", "mood": "worried", "motion": "walk_right", "enter_word": None},
+                    {"type": "clock", "pos": "right", "motion": "rotate", "enter_word": "slowing"},
+                ],
+                "pills": [{"text": "SLOW RESPONSE", "color": "yellow", "pos": "top_right", "enter_word": "slowing"}],
+                "meter": None,
+            },
+            {
+                "narration": "By day five, global airlines, shipping ports, and remote companies lose millions every hour.",
+                "bg": "night_city", "header_badge": "DAY 5", "sfx": "whoosh", "particles": "sparks", "camera": "pan_left",
+                "props": [
+                    {"type": "city_buildings", "pos": "left", "motion": "none", "enter_word": None},
+                    {"type": "money_bill", "pos": "right", "motion": "shake", "enter_word": "millions"},
+                ],
+                "pills": [{"text": "MILLIONS LOST", "color": "red", "pos": "top_left", "enter_word": "millions"}],
+                "meter": {"label": "GLOBAL COMMERCE", "from": 95, "to": 18, "suffix": "%", "enter_word": "lose"},
+            },
+            {
+                "narration": "Governments struggle to share warnings quickly when fiber cables and cloud networks sit silent.",
+                "bg": "tech_grid", "header_badge": "DAY 6", "sfx": "chime", "camera": "push_in",
+                "props": [
+                    {"type": "speech_bubble", "pos": "left", "motion": "bob", "enter_word": None},
+                    {"type": "wifi_off", "pos": "right", "motion": "pulse", "enter_word": None},
+                ],
+                "pills": [{"text": "SILENT GRID", "color": "blue", "pos": "top_right", "enter_word": "silent"}],
+                "meter": None,
+            },
+            {
+                "narration": "We treat the internet like fun entertainment, forgetting it runs our entire modern world.",
+                "bg": "space_void", "header_badge": "NERVOUS SYSTEM", "sfx": "chime", "particles": "stars", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "earth", "pos": "left", "mood": "worried", "motion": "bob", "enter_word": None},
+                    {"type": "network_web", "pos": "right", "motion": "pulse", "enter_word": "world"},
+                ],
+                "pills": [{"text": "MODERN LIFELINE", "color": "yellow", "pos": "top_left", "enter_word": "modern"}],
+                "meter": None,
+            },
+            {
+                "narration": "Unplug it for seven days, and everyday life freezes faster than anyone expects.",
+                "bg": "city_day", "header_badge": "DAY 7", "sfx": "chime", "camera": "pan_right",
+                "props": [
+                    {"type": "mascot", "pos": "left", "mood": "happy", "motion": "bob", "enter_word": None},
+                    {"type": "wifi_off", "pos": "right", "motion": "pulse", "enter_word": None},
+                ],
+                "pills": [{"text": "FOLLOW!", "color": "yellow", "pos": "top_right", "enter_word": "expectations"}],
+                "meter": None,
+            },
+            {
+                "narration": "Follow WhatIfShorts for more wild science what-ifs.",
+                "bg": "sky_grass", "header_badge": "WHATIFSHORTS", "sfx": "chime", "particles": "pollen", "camera": "push_in",
+                "props": [
+                    {"type": "mascot", "pos": "center", "mood": "happy", "motion": "walk_right", "enter_word": None},
+                    {"type": "trees", "pos": "right", "motion": "sway", "enter_word": None},
+                ],
+                "pills": [{"text": "SUBSCRIBE!", "color": "yellow", "pos": "top_left", "enter_word": "whatifshorts"}],
+                "meter": None,
+            },
+        ],
+    },
+    "What if there was no gravity for one minute?": {
+        "title": "What If Gravity Vanished For 60 Seconds?",
+        "thumb_headline": ["NO GRAVITY", "FOR ONE", "WHOLE MINUTE!"],
+        "description": "Sixty weightless seconds sounds fun—until spinning Earth flings oceans, houses, and air skyward.\n#WhatIfShorts #Gravity #Physics #Space #Animation",
+        "scenes": [
+            {
+                "narration": "What if Earth lost all gravity for just sixty seconds? Everything unbolted would blast skyward immediately.",
+                "bg": "sky_grass", "header_badge": "THE HOOK", "sfx": "boom", "particles": "sparks", "camera": "push_in",
+                "props": [
+                    {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "fly_right", "enter_word": None},
+                    {"type": "house", "pos": "right", "motion": "tilt", "enter_word": None},
+                    {"type": "arrow_flow", "pos": "top_mid", "extra": "up", "enter_word": "skyward"},
+                ],
+                "pills": [], "meter": None,
+            },
+            {
+                "narration": "Right now, Earth spins eastward at one thousand miles per hour beneath our feet.",
+                "bg": "space_void", "header_badge": "SECOND 1", "sfx": "chime", "particles": "stars", "camera": "pan_right",
+                "props": [
+                    {"type": "earth", "pos": "center", "mood": "happy", "motion": "rotate", "enter_word": None},
+                    {"type": "loop_arrow", "pos": "center", "extra": "SPINNING", "motion": "rotate", "enter_word": "spins"},
+                ],
+                "pills": [{"text": "1,000 MPH SPIN", "color": "yellow", "pos": "top_left", "enter_word": "thousand"}],
+                "meter": None,
+            },
+            {
+                "narration": "Without gravity holding you down, that spin hurls you upward at an angle like a slingshot.",
+                "bg": "sky_sand", "header_badge": "SLINGSHOT", "sfx": "whoosh", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "mascot", "pos": "center", "mood": "shocked", "motion": "float", "enter_word": None},
+                    {"type": "arrow_flow", "pos": "top_right", "extra": "up", "enter_word": "upward"},
+                ],
+                "pills": [{"text": "LIFT OFF!", "color": "red", "pos": "top_left", "enter_word": "hurls"}],
+                "meter": None,
+            },
+            {
+                "narration": "Next, oceans, rivers, and swimming pools peel off the surface in floating glowing spheres.",
+                "bg": "sky_ocean", "header_badge": "SECOND 10", "sfx": "whoosh", "particles": "bubbles", "camera": "pan_left",
+                "props": [
+                    {"type": "water_pool", "pos": "center", "motion": "float", "enter_word": None},
+                    {"type": "arrow_flow", "pos": "top_left", "extra": "up", "enter_word": "floating"},
+                ],
+                "pills": [{"text": "OCEANS RISE", "color": "blue", "pos": "top_right", "enter_word": "oceans"}],
+                "meter": None,
+            },
+            {
+                "narration": "Even worse, Earth's entire breathable atmosphere starts leaking straight out into open space.",
+                "bg": "space_void", "header_badge": "SECOND 25", "sfx": "boom", "particles": "stars", "camera": "push_in",
+                "props": [
+                    {"type": "earth", "pos": "center", "mood": "worried", "motion": "shake", "enter_word": None},
+                    {"type": "wavy_rise", "pos": "center", "extra": "steam", "enter_word": "leaking"},
+                ],
+                "pills": [{"text": "AIR ESCAPES", "color": "red", "pos": "top_left", "enter_word": "atmosphere"}],
+                "meter": {"label": "AIR PRESSURE", "from": 100, "to": 18, "suffix": "%", "enter_word": "leaking"},
+            },
+            {
+                "narration": "In seconds, ear drums pop as air pressure plummets faster than climbing Mount Everest.",
+                "bg": "lab_clean", "header_badge": "SECOND 35", "sfx": "chime", "camera": "pan_right",
+                "props": [
+                    {"type": "lungs", "pos": "left", "motion": "shake", "enter_word": None},
+                    {"type": "mountain", "pos": "right", "motion": "none", "enter_word": "everest"},
+                ],
+                "pills": [{"text": "PRESSURE DROP", "color": "red", "pos": "top_right", "enter_word": "plummets"}],
+                "meter": None,
+            },
+            {
+                "narration": "Deep inside Earth, molten rock pressure vanishes, cracking volcanoes and tectonic plates apart.",
+                "bg": "soil_layers", "header_badge": "CRUST CRACK", "sfx": "boom", "particles": "sparks", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "volcano", "pos": "center", "motion": "shake", "enter_word": None},
+                    {"type": "fire", "pos": "top_right", "motion": "pulse", "enter_word": "volcanoes"},
+                ],
+                "pills": [{"text": "QUAKES + LAVA", "color": "red", "pos": "top_left", "enter_word": "cracking"}],
+                "meter": None,
+            },
+            {
+                "narration": "High above, the Moon breaks free from orbit, drifting sideways into deep space forever.",
+                "bg": "space_void", "header_badge": "SECOND 45", "sfx": "whoosh", "particles": "stars", "camera": "pan_left",
+                "props": [
+                    {"type": "earth", "pos": "left", "mood": "shocked", "motion": "bob", "enter_word": None},
+                    {"type": "moon", "pos": "top_right", "motion": "fly_right", "enter_word": "drifting"},
+                ],
+                "pills": [{"text": "ORBIT LOST", "color": "yellow", "pos": "top_left", "enter_word": "orbit"}],
+                "meter": None,
+            },
+            {
+                "narration": "Then at second sixty, gravity slams right back on with terrifying vertical force.",
+                "bg": "sky_sand", "header_badge": "SECOND 60!", "sfx": "boom", "camera": "push_in",
                 "props": [
                     {"type": "clock", "pos": "top_left", "motion": "rotate", "enter_word": None},
-                    {"type": "mascot", "pos": "left", "mood": "dizzy", "motion": "shake", "enter_word": None},
-                    {"type": "loop_arrow", "pos": "right", "extra": "REVERSE", "motion": "rotate", "enter_word": None},
+                    {"type": "mascot", "pos": "center", "mood": "dizzy", "motion": "shake", "enter_word": None},
+                    {"type": "arrow_flow", "pos": "right", "extra": "down", "enter_word": "back"},
                 ],
-                "pills": [
-                    {"text": "SECOND WHIPLASH", "color": "red", "pos": "top_left", "enter_word": "snaps"},
-                    {"text": "REVERSE SLAM", "color": "yellow", "pos": "top_right", "enter_word": "reverse"},
-                ],
+                "pills": [{"text": "GRAVITY SLAM!", "color": "red", "pos": "top_right", "enter_word": "slams"}],
                 "meter": None,
             },
             {
-                "narration": "Thankfully, only a planet-sized collision could stop Earth's spin, keeping our invisible speed safe every single day.",
-                "bg": "sky_grass",
-                "header_badge": "SAFE SPIN",
-                "sfx": "chime",
+                "narration": "Floating oceans and buildings crash down hard, triggering planet-wide floods and thunder.",
+                "bg": "sky_ocean", "header_badge": "CRASH DOWN", "sfx": "boom", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "tsunami_wave", "pos": "left", "motion": "pulse", "enter_word": None},
+                    {"type": "lightning", "pos": "right", "motion": "shake", "enter_word": "thunder"},
+                ],
+                "pills": [{"text": "MEGA SPLASH", "color": "blue", "pos": "top_left", "enter_word": "floods"}],
+                "meter": None,
+            },
+            {
+                "narration": "Meanwhile, Earth's orbit slightly shifts, changing seasons slightly for decades afterward.",
+                "bg": "space_void", "header_badge": "NEW ORBIT", "sfx": "chime", "camera": "pan_right",
                 "props": [
                     {"type": "sun", "pos": "top_left", "mood": "happy", "motion": "rotate", "enter_word": None},
+                    {"type": "earth", "pos": "right", "mood": "worried", "motion": "tilt", "enter_word": None},
+                ],
+                "pills": [{"text": "ORBIT SHIFT", "color": "yellow", "pos": "top_right", "enter_word": "shifts"}],
+                "meter": None,
+            },
+            {
+                "narration": "Thankfully, gravity never blinks—anchoring every drop of air, water, and life safely down.",
+                "bg": "sky_grass", "header_badge": "SAFE GROUND", "sfx": "chime", "particles": "pollen", "camera": "push_in",
+                "props": [
                     {"type": "mascot", "pos": "left", "mood": "happy", "motion": "bob", "enter_word": None},
+                    {"type": "trees", "pos": "right", "motion": "sway", "enter_word": None},
+                ],
+                "pills": [{"text": "STAY GROUNDED", "color": "yellow", "pos": "top_left", "enter_word": "safely"}],
+                "meter": None,
+            },
+            {
+                "narration": "One invisible force holds our entire world together. Follow WhatIfShorts for more wild what-ifs.",
+                "bg": "sky_grass", "header_badge": "FOLLOW!", "sfx": "chime", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "mascot", "pos": "left", "mood": "happy", "motion": "walk_right", "enter_word": None},
                     {"type": "earth", "pos": "top_right", "mood": "happy", "motion": "rotate", "enter_word": None},
-                    {"type": "trees", "pos": "right", "motion": "bob", "enter_word": None},
                 ],
-                "pills": [
-                    {"text": "STEADY 1,000 MPH", "color": "yellow", "pos": "top_left", "enter_word": "speed"},
-                    {"text": "SAFE EVERY DAY", "color": "white", "pos": "top_right", "enter_word": "safe"},
-                ],
+                "pills": [{"text": "WHATIFSHORTS", "color": "yellow", "pos": "top_right", "enter_word": "whatifshorts"}],
                 "meter": None,
             },
         ],
     },
     "What if you never slept again?": {
         "title": "What If You Stopped Sleeping Forever?",
-        "description": "Every hour awake pushes your brain and heart closer to shutdown. Here is the exact timeline.\n#whatif #sleep #science #brain #shorts",
+        "thumb_headline": ["WHAT IF YOU", "NEVER", "SLEPT AGAIN?"],
+        "description": "Day one tricks you with coffee. By day three, hallucinations begin—and sleep deprivation turns deadly.\n#WhatIfShorts #Sleep #Brain #Health #Animation",
         "scenes": [
             {
-                "narration": "If you never slept again, your own brain would slowly start eating itself within days.",
-                "bg": "night_city",
-                "header_badge": "HOUR 1",
-                "sfx": "boom",
+                "narration": "What if you never slept again? Your brain would answer that question for you, remarkably fast.",
+                "bg": "night_city", "header_badge": "THE HOOK", "sfx": "boom", "particles": "stars", "camera": "push_in",
                 "props": [
                     {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "bob", "enter_word": None},
                     {"type": "brain", "pos": "right", "motion": "pulse", "enter_word": "brain"},
+                    {"type": "clock", "pos": "top_right", "motion": "rotate", "enter_word": "fast"},
                 ],
-                "pills": [
-                    {"text": "NO SLEEP", "color": "red", "pos": "top_left", "enter_word": "never"},
-                    {"text": "BRAIN ALERT", "color": "yellow", "pos": "top_right", "enter_word": "brain"},
+                "pills": [], "meter": None,
+            },
+            {
+                "narration": "After twenty four hours awake, your reaction speed drops like someone legally drunk.",
+                "bg": "lab_clean", "header_badge": "24 HOURS", "sfx": "chime", "camera": "pan_right",
+                "props": [
+                    {"type": "mascot", "pos": "left", "mood": "tired", "motion": "bob", "enter_word": None},
+                    {"type": "coffee", "pos": "right", "motion": "float", "enter_word": None},
                 ],
+                "pills": [{"text": "SLOW REFLEXES", "color": "yellow", "pos": "top_left", "enter_word": "reaction"}],
+                "meter": {"label": "FOCUS LEVEL", "from": 100, "to": 45, "suffix": "%", "enter_word": "drops"},
+            },
+            {
+                "narration": "By forty eight hours, your brain forces tiny blackouts called microsleeps without warning.",
+                "bg": "night_city", "header_badge": "48 HOURS", "sfx": "whoosh", "camera": "zoom_pulse",
+                "props": [
+                    {"type": "eye", "pos": "top_mid", "motion": "pulse", "enter_word": None},
+                    {"type": "mascot", "pos": "center", "mood": "sleeping", "motion": "shake", "enter_word": "blackouts"},
+                ],
+                "pills": [{"text": "MICROSLEEPS", "color": "red", "pos": "top_left", "enter_word": "microsleeps"}],
                 "meter": None,
             },
             {
-                "narration": "On day one, adrenaline and coffee trick you into feeling strangely awake and energized.",
-                "bg": "lab_clean",
-                "header_badge": "DAY 1",
-                "sfx": "chime",
+                "narration": "You stare right through conversations, blanking out for seconds without even noticing.",
+                "bg": "city_day", "header_badge": "BLACKOUTS", "sfx": "chime", "camera": "pan_left",
                 "props": [
-                    {"type": "mascot", "pos": "left", "mood": "happy", "motion": "bob", "enter_word": None},
-                    {"type": "coffee", "pos": "right", "motion": "float", "enter_word": "coffee"},
+                    {"type": "speech_bubble", "pos": "right", "motion": "bob", "enter_word": None},
+                    {"type": "mascot", "pos": "left", "mood": "dizzy", "motion": "bob", "enter_word": None},
                 ],
-                "pills": [
-                    {"text": "ADRENALINE SPIKE", "color": "yellow", "pos": "top_left", "enter_word": "adrenaline"},
-                    {"text": "FAKE ENERGY", "color": "white", "pos": "top_right", "enter_word": "energized"},
-                ],
-                "meter": {"label": "ENERGY ILLUSION", "from": 40, "to": 95, "suffix": "%", "enter_word": "energized"},
+                "pills": [{"text": "BRAIN BLANKS", "color": "blue", "pos": "top_right", "enter_word": "blanking"}],
+                "meter": None,
             },
             {
-                "narration": "By day two, toxic waste proteins build up because your brain only washes itself during deep sleep.",
-                "bg": "body_interior",
-                "header_badge": "DAY 2",
-                "sfx": "whoosh",
+                "narration": "By day three, things turn bizarre. Your mood swings wildly and shadows appear to move.",
+                "bg": "night_city", "header_badge": "DAY 3", "sfx": "boom", "camera": "push_in",
+                "props": [
+                    {"type": "mascot", "pos": "left", "mood": "worried", "motion": "shake", "enter_word": None},
+                    {"type": "bacteria", "pos": "right", "motion": "float", "enter_word": "shadows"},
+                ],
+                "pills": [{"text": "HALLUCINATIONS", "color": "red", "pos": "top_left", "enter_word": "shadows"}],
+                "meter": None,
+            },
+            {
+                "narration": "Phantom sounds echo from nowhere while your starved brain invents images to fill gaps.",
+                "bg": "body_interior", "header_badge": "PHANTOM NOISE", "sfx": "whoosh", "particles": "sparks", "camera": "zoom_pulse",
                 "props": [
                     {"type": "brain", "pos": "center", "motion": "shake", "enter_word": None},
-                    {"type": "bacteria", "pos": "right", "motion": "float", "enter_word": "toxic"},
+                    {"type": "lightning", "pos": "right", "motion": "pulse", "enter_word": "sounds"},
                 ],
-                "pills": [
-                    {"text": "TOXIC BUILDUP", "color": "red", "pos": "top_left", "enter_word": "toxic"},
-                    {"text": "NO CLEANUP", "color": "white", "pos": "top_right", "enter_word": "washes"},
-                ],
-                "meter": {"label": "BRAIN TOXINS", "from": 15, "to": 75, "suffix": "%", "enter_word": "toxic"},
-            },
-            {
-                "narration": "On day three, your eyes glaze into microsleeps, and your mind projects creepy shadows in empty corners.",
-                "bg": "night_city",
-                "header_badge": "DAY 3",
-                "sfx": "chime",
-                "props": [
-                    {"type": "eye", "pos": "top_left", "motion": "pulse", "enter_word": "eyes"},
-                    {"type": "mascot", "pos": "center", "mood": "worried", "motion": "shake", "enter_word": "shadows"},
-                ],
-                "pills": [
-                    {"text": "MICROSLEEPS", "color": "blue", "pos": "top_left", "enter_word": "microsleeps"},
-                    {"text": "HALLUCINATIONS", "color": "red", "pos": "top_right", "enter_word": "shadows"},
-                ],
+                "pills": [{"text": "FAKE SIGNALS", "color": "yellow", "pos": "top_right", "enter_word": "invents"}],
                 "meter": None,
             },
             {
-                "narration": "At day five, freezing shivers hit your muscles while your lungs struggle to keep a steady rhythm.",
-                "bg": "sky_sand",
-                "header_badge": "DAY 5",
-                "sfx": "chime",
+                "narration": "The longest documented record belongs to Randy Gardner, staying awake eleven days straight.",
+                "bg": "lab_clean", "header_badge": "11 DAYS RECORD", "sfx": "chime", "camera": "pan_right",
                 "props": [
-                    {"type": "mascot", "pos": "left", "mood": "shiver", "motion": "shake", "enter_word": "shivers"},
-                    {"type": "lungs", "pos": "right", "motion": "pulse", "enter_word": "lungs"},
+                    {"type": "clock", "pos": "left", "motion": "rotate", "enter_word": None},
+                    {"type": "mascot", "pos": "right", "mood": "tired", "motion": "bob", "enter_word": None},
                 ],
-                "pills": [
-                    {"text": "TEMP CRASH", "color": "blue", "pos": "top_left", "enter_word": "freezing"},
-                    {"text": "MUSCLE TREMORS", "color": "yellow", "pos": "top_right", "enter_word": "muscles"},
-                ],
+                "pills": [{"text": "1964 RECORD", "color": "yellow", "pos": "top_left", "enter_word": "eleven"}],
                 "meter": None,
             },
             {
-                "narration": "By day seven, starving cleanup cells begin digesting healthy brain connections, breaking down memory and speech.",
-                "bg": "body_interior",
-                "header_badge": "DAY 7",
-                "sfx": "chime",
+                "narration": "Near the finish, Randy slurred his words, struggled with simple tasks, and slept fifteen hours.",
+                "bg": "night_city", "header_badge": "RECOVERY", "sfx": "chime", "camera": "pan_left",
                 "props": [
-                    {"type": "brain", "pos": "center", "motion": "shake", "enter_word": None},
-                    {"type": "mascot", "pos": "left", "mood": "tired", "motion": "bob", "enter_word": "memory"},
+                    {"type": "bed", "pos": "center", "motion": "bob", "enter_word": None},
+                    {"type": "mascot", "pos": "left", "mood": "sleeping", "motion": "bob", "enter_word": None},
                 ],
-                "pills": [
-                    {"text": "SYNAPSE LOSS", "color": "red", "pos": "top_left", "enter_word": "digesting"},
-                    {"text": "MEMORY FAIL", "color": "yellow", "pos": "top_right", "enter_word": "memory"},
-                ],
-                "meter": {"label": "MEMORY POWER", "from": 70, "to": 15, "suffix": "%", "enter_word": "memory"},
-            },
-            {
-                "narration": "Around day eleven, your heart pounds erratically until severe exhaustion stops your body for good.",
-                "bg": "body_interior",
-                "header_badge": "DAY 11",
-                "sfx": "boom",
-                "props": [
-                    {"type": "heart", "pos": "center", "motion": "pulse", "extra": "fast", "enter_word": "heart"},
-                    {"type": "clock", "pos": "right", "motion": "rotate", "enter_word": "eleven"},
-                ],
-                "pills": [
-                    {"text": "HEART OVERLOAD", "color": "red", "pos": "top_left", "enter_word": "heart"},
-                    {"text": "SYSTEM SHUTDOWN", "color": "red", "pos": "top_right", "enter_word": "stops"},
-                ],
+                "pills": [{"text": "15 HOUR CRASH", "color": "blue", "pos": "top_right", "enter_word": "fifteen"}],
                 "meter": None,
             },
             {
-                "narration": "That is why every night of deep sleep literally resets the survival clock keeping you alive.",
-                "bg": "night_city",
-                "header_badge": "SLEEP RESETS",
-                "sfx": "chime",
+                "narration": "Yet nobody survives permanently without sleep. Lab rats totally deprived die within weeks.",
+                "bg": "body_interior", "header_badge": "FATAL LIMIT", "sfx": "boom", "camera": "push_in",
                 "props": [
-                    {"type": "moon", "pos": "top_left", "motion": "float", "enter_word": "night"},
-                    {"type": "mascot", "pos": "left", "mood": "sleeping", "motion": "bob", "enter_word": "sleep"},
-                    {"type": "loop_arrow", "pos": "right", "extra": "RESET", "motion": "rotate", "enter_word": "resets"},
+                    {"type": "heart", "pos": "center", "motion": "pulse", "extra": "fast", "enter_word": None},
+                    {"type": "bacteria", "pos": "right", "motion": "shake", "enter_word": "die"},
                 ],
-                "pills": [
-                    {"text": "BRAIN WASHED", "color": "blue", "pos": "top_left", "enter_word": "resets"},
-                    {"text": "CLOCK RESET", "color": "yellow", "pos": "top_right", "enter_word": "clock"},
-                ],
-                "meter": None,
+                "pills": [{"text": "ORGAN FAILURE", "color": "red", "pos": "top_left", "enter_word": "survives"}],
+                "meter": {"label": "SURVIVAL RESERVE", "from": 80, "to": 10, "suffix": "%", "enter_word": "deprived"},
             },
-        ],
-    },
-    "How does the water cycle actually work?": {
-        "title": "How Does The Water Cycle Actually Work?",
-        "description": "From boiling oceans to underground aquifers, see how Earth recycles every drop in one endless loop.\n#watercycle #science #explained #animation #shorts",
-        "scenes": [
             {
-                "narration": "How does the water cycle work? It is one giant loop powered by the sun and gravity.",
-                "bg": "sky_sand",
-                "header_badge": "WATER CYCLE",
-                "sfx": "chime",
+                "narration": "A tragic rare disease called fatal familial insomnia proves losing sleep is eventually deadly.",
+                "bg": "body_interior", "header_badge": "RARE DISORDER", "sfx": "chime", "camera": "zoom_pulse",
                 "props": [
-                    {"type": "sun", "pos": "top_left", "mood": "happy", "motion": "rotate", "enter_word": "sun"},
-                    {"type": "mascot", "pos": "left", "mood": "happy", "motion": "bob", "enter_word": None},
-                    {"type": "loop_arrow", "pos": "center", "extra": "A LOOP", "motion": "rotate", "enter_word": "loop"},
-                    {"type": "water_pool", "pos": "bottom", "motion": "bob", "enter_word": "water"},
+                    {"type": "brain", "pos": "left", "motion": "shake", "enter_word": None},
+                    {"type": "shield", "pos": "right", "motion": "shake", "enter_word": "insomnia"},
                 ],
-                "pills": [
-                    {"text": "WATER", "color": "white", "pos": "top_right", "enter_word": "water"},
-                    {"text": "SUN + GRAVITY", "color": "yellow", "pos": "top_left", "enter_word": "sun"},
-                ],
+                "pills": [{"text": "NO SLEEP CURE", "color": "red", "pos": "top_right", "enter_word": "deadly"}],
                 "meter": None,
             },
             {
-                "narration": "Oceans hold ninety six percent of Earth's water, and the sun heats it up to evaporate into vapor.",
-                "bg": "sky_sand",
-                "header_badge": "EVAPORATION",
-                "sfx": "chime",
+                "narration": "Sleep is never wasted time. Every night your brain flushes toxins and locks in memories.",
+                "bg": "lab_clean", "header_badge": "NIGHT CLEANUP", "sfx": "chime", "particles": "bubbles", "camera": "pan_right",
                 "props": [
-                    {"type": "sun", "pos": "top_left", "mood": "happy", "motion": "rotate", "enter_word": "sun"},
-                    {"type": "water_pool", "pos": "bottom", "motion": "bob", "enter_word": None},
-                    {"type": "wavy_rise", "pos": "center", "extra": "steam", "enter_word": "evaporate"},
+                    {"type": "brain", "pos": "center", "motion": "pulse", "enter_word": None},
+                    {"type": "loop_arrow", "pos": "center", "extra": "CLEANUP", "motion": "rotate", "enter_word": "flushes"},
                 ],
-                "pills": [
-                    {"text": "OCEAN 96%", "color": "white", "pos": "top_left", "enter_word": "oceans"},
-                    {"text": "EVAPORATE", "color": "red", "pos": "top_right", "enter_word": "evaporate"},
-                ],
-                "meter": {"label": "OCEAN WATER", "from": 0, "to": 96, "suffix": "%", "enter_word": "ninety"},
-            },
-            {
-                "narration": "Trees and plants also breathe invisible moisture up into the sky through a process called evapotranspiration.",
-                "bg": "sky_grass",
-                "header_badge": "PLANTS",
-                "sfx": "whoosh",
-                "props": [
-                    {"type": "trees", "pos": "center", "extra": "steam", "motion": "bob", "enter_word": None},
-                    {"type": "wavy_rise", "pos": "center", "extra": "steam", "enter_word": "sky"},
-                ],
-                "pills": [
-                    {"text": "PLANTS", "color": "white", "pos": "top_left", "enter_word": "plants"},
-                    {"text": "EVAPOTRANSPIRATION", "color": "yellow", "pos": "top_right", "enter_word": "evapotranspiration"},
-                ],
+                "pills": [{"text": "MEMORY SAVED", "color": "blue", "pos": "top_left", "enter_word": "memories"}],
                 "meter": None,
             },
             {
-                "narration": "High in the cold air, that vapor cools into fluffy clouds until heavy drops fall back down as rain.",
-                "bg": "sky_sand",
-                "header_badge": "CONDENSATION",
-                "sfx": "chime",
+                "narration": "Skip rest, and everything falls apart. Follow WhatIfShorts, and maybe get some sleep tonight.",
+                "bg": "night_city", "header_badge": "FOLLOW!", "sfx": "chime", "particles": "stars", "camera": "push_in",
                 "props": [
-                    {"type": "cloud", "pos": "center", "mood": "storm", "extra": "rain", "motion": "float", "enter_word": None},
-                    {"type": "arrow_flow", "pos": "top_right", "extra": "down", "enter_word": "rain"},
+                    {"type": "moon", "pos": "top_left", "motion": "float", "enter_word": None},
+                    {"type": "mascot", "pos": "left", "mood": "sleeping", "motion": "bob", "enter_word": None},
+                    {"type": "bed", "pos": "right", "motion": "bob", "enter_word": "sleep"},
                 ],
-                "pills": [
-                    {"text": "CLOUDS COOL", "color": "blue", "pos": "top_left", "enter_word": "cools"},
-                    {"text": "PRECIPITATION", "color": "yellow", "pos": "top_right", "enter_word": "rain"},
-                ],
-                "meter": None,
-            },
-            {
-                "narration": "On tall peaks, winter snow waits as snowpack, then melts into streams that race downhill toward the sea.",
-                "bg": "sky_grass",
-                "header_badge": "RUNOFF",
-                "sfx": "chime",
-                "props": [
-                    {"type": "mountain", "pos": "center", "extra": "snowmelt", "motion": "none", "enter_word": None},
-                    {"type": "cloud", "pos": "top_left", "mood": "happy", "extra": "snow", "motion": "float", "enter_word": "snow"},
-                    {"type": "water_pool", "pos": "right", "motion": "bob", "enter_word": "sea"},
-                ],
-                "pills": [
-                    {"text": "MELTS", "color": "blue", "pos": "top_left", "enter_word": "melts"},
-                    {"text": "SNOWMELT RUNOFF", "color": "white", "pos": "top_right", "enter_word": "downhill"},
-                ],
-                "meter": None,
-            },
-            {
-                "narration": "Some rain soaks deep underground into hidden aquifers, where gravity pulls it slowly back to the ocean.",
-                "bg": "soil_layers",
-                "header_badge": "GROUNDWATER",
-                "sfx": "whoosh",
-                "props": [
-                    {"type": "arrow_flow", "pos": "top_left", "extra": "down", "enter_word": "gravity"},
-                    {"type": "water_pool", "pos": "right", "motion": "bob", "enter_word": "ocean"},
-                ],
-                "pills": [
-                    {"text": "SOAKS IN", "color": "white", "pos": "top_left", "enter_word": "soaks"},
-                    {"text": "AQUIFERS", "color": "yellow", "pos": "top_right", "enter_word": "aquifers"},
-                ],
-                "meter": None,
-            },
-            {
-                "narration": "And the very moment it hits the water, the sun warms it again and the whole loop starts over.",
-                "bg": "sky_sand",
-                "header_badge": "REPEAT",
-                "sfx": "chime",
-                "props": [
-                    {"type": "sun", "pos": "top_left", "mood": "happy", "motion": "rotate", "enter_word": "sun"},
-                    {"type": "mascot", "pos": "left", "mood": "happy", "motion": "bob", "enter_word": None},
-                    {"type": "loop_arrow", "pos": "center", "extra": "STARTS OVER", "motion": "rotate", "enter_word": "loop"},
-                    {"type": "cloud", "pos": "top_right", "mood": "happy", "extra": "rain", "motion": "float", "enter_word": None},
-                    {"type": "water_pool", "pos": "bottom", "motion": "bob", "enter_word": "water"},
-                ],
-                "pills": [
-                    {"text": "ENDLESS CYCLE", "color": "yellow", "pos": "top_right", "enter_word": "over"},
-                ],
+                "pills": [{"text": "GOOD NIGHT!", "color": "yellow", "pos": "top_right", "enter_word": "sleep"}],
                 "meter": None,
             },
         ],
     },
 }
+
+
+BUILTIN_VISUAL_PROMPTS = {
+    "What if the Moon disappeared tonight?": {
+        "thumb": f"{HERO_CHAR} standing shocked on a coastal boardwalk under a starry night sky where the glowing white moon is shattering into dust above breaking ocean waves, clean dark sky space at top",
+        "scenes": [
+            f"{HERO_CHAR} standing shocked on a dark seaside dock looking up at a faint dashed outline where the moon vanished from a starry night sky, foaming ocean waves rising below",
+            "Planet Earth with tiny friendly cartoon continents centered between a bright smiling yellow sun on the left and a pale round cratered moon on the right in clean deep blue space",
+            "Split coastal harbor view at sunset showing ocean tidewater dropping drastically low and stranding little colorful fishing boats on exposed sandy seabed",
+            "Coastal tide pool and green grassy estuary marsh drying up under clear blue sky, cartoon small fish and crabs gathered in shrinking shallow puddles",
+            f"Pitch black midnight city street under an empty starry moonless sky, {HERO_CHAR} holding a glowing yellow flashlight looking around nervously",
+            "Cute cartoon snowy owl perched confused on a tree branch in a dark forest under moonless starry night sky, dim twilight trail below",
+            "Colorful underwater ocean coral reef glowing softly beneath dark midnight surface water, small orange cartoon clownfish swimming around silent pale corals",
+            "Planet Earth in clear deep blue space tilted gently at twenty three degrees on a simple dashed axis line with soft bright stars around",
+            "Planet Earth in deep space wobbling crookedly sideways on a tilting axis with dramatic arrows curved around its poles",
+            f"Split weather landscape: scorching dry sunlit desert cactus on left and snowy frozen palm tree on right with {HERO_CHAR} shivering in winter scarf",
+            "Side view of spinning Planet Earth in space with blue ocean tides lagging behind beside a clean round wall clock showing fast spinning hands",
+            f"Planet Earth spinning rapidly in bright space beside a large glowing blue twenty-four-hour dial clock frozen in ice crystals, {HERO_CHAR} pointing amazed",
+            f"{HERO_CHAR} hugging Earth joyfully beside the shining full silver Moon glowing safely above calm green hills and ocean horizon",
+            f"{HERO_CHAR} waving happily from a sunny green hilltop boardwalk with vibrant ocean shoreline and faint daytime Moon visible in cheerful blue sky",
+        ],
+    },
+    "What if the internet shut down for a week?": {
+        "thumb": f"{HERO_CHAR} staring shocked at a dark cracked smartphone showing a red no-wifi icon while glowing city windows go dark around him, dark blue top space",
+        "scenes": [
+            f"{HERO_CHAR} staring shocked in a living room as his phone, laptop, and TV screens all turn black with simple red X disconnection icons",
+            f"{HERO_CHAR} sitting bored on a couch looking at a dark blank smartphone screen with zero notifications in a bright sunny apartment",
+            f"{HERO_CHAR} holding a yellow coffee tray at a cafe counter looking stunned as a card payment terminal flashes red X behind a cashier",
+            "Busy night city street corner with long line of people holding crumpled green dollar bills outside an out-of-order glowing ATM machine",
+            "Long highway backed up with stationary red delivery trucks beside a dark offline logistics tower with red crossed antenna waves",
+            f"Bright supermarket aisle with completely empty wooden produce shelves and {HERO_CHAR} pushing an empty metal shopping cart looking dismayed",
+            "Suburban gas station pumps covered in yellow out-of-order bags beside parked cars along an empty highway under warm afternoon sky",
+            "Clean bright hospital corridor with worried cartoon nurse holding stacks of paper clipboards next to switched-off dark computer monitors",
+            f"Doctor and {HERO_CHAR} hurrying beside a parked red-and-white ambulance checking paper street maps instead of a dark GPS screen",
+            "Silent international airport terminal runway parked with idle passenger planes and quiet shipping harbor cranes at dusk",
+            "Newsroom desk with confused reporters staring at dead broadcast screens and silent wall telephones under cool blue studio light",
+            "Bright cartoon Planet Earth wrapped around its equator by silent unplugged fiber cables in starry deep blue space",
+            f"Calm sunlit neighborhood street where neighbors talk face to face on porches while smartphones rest face down on wooden tables",
+            f"{HERO_CHAR} smiling and waving happily outdoors on a sunny green park path beneath a bright blue sky",
+        ],
+    },
+    "What if there was no gravity for one minute?": {
+        "thumb": f"{HERO_CHAR} floating upside down in midair outside his house with spilled breakfast apples, water droplets, and a neighborhood dog floating skyward",
+        "scenes": [
+            f"{HERO_CHAR} suddenly lifting off a grassy front lawn in surprise as sneakers, a bicycle, and picnic chairs float upward into blue sky",
+            "Planet Earth spinning swiftly on its vertical axis in bright starry space with subtle circular motion arrows around the equator",
+            f"{HERO_CHAR} flying playfully yet terrified sideways above suburban rooftops and treetops like a human slingshot trajectory",
+            "Sparkling blue swimming pool water peeling out into giant floating translucent water spheres hovering high above coastal beach houses",
+            "Planet Earth in space with thin pale blue atmospheric air layers drifting gently outward into dark starry cosmos",
+            f"{HERO_CHAR} floating beside snowy mountain peaks holding his ears as delicate puffy clouds rise rapidly higher above",
+            "Cross-section cartoon landscape of smoking red volcano mountain peak trembling with bright orange glowing magma rising up from deep underground",
+            "Planet Earth in deep space waving goodbye as the white Moon drifts slowly off a dotted circular orbital path into distant stars",
+            f"{HERO_CHAR} dropping downward through the air toward a trampoline in a grassy backyard with panicked wide cartoon eyes",
+            "Massive dramatic ocean splash crashing down onto a coastal boardwalk harbor beside swaying palm trees and dramatic clouds",
+            "Golden sunny solar system diagram showing Earth tilted slightly along a new dotted oval path around a cheerful glowing Sun",
+            f"{HERO_CHAR} standing safely planted on green meadow grass hugging the ground cheerfully beneath calm blue clouds and warm sunshine",
+            f"{HERO_CHAR} smiling on a sunny hilltop watching an apple sit peacefully on grass below a faint glowing blue Earth in daytime sky",
+        ],
+    },
+    "What if you never slept again?": {
+        "thumb": f"{HERO_CHAR} with huge tired dark circles under red eyes holding three tall mugs of steaming coffee in front of a midnight ticking alarm clock",
+        "scenes": [
+            f"{HERO_CHAR} sitting wide-eyed on his bed at midnight staring at a glowing bedroom clock while a pink cartoon brain hovers worried beside him",
+            f"{HERO_CHAR} slumped over a sunny kitchen table holding an oversized white coffee mug with heavy half-closed eyelids",
+            f"{HERO_CHAR} sitting on a bright bus nodding off unexpectedly mid-blink with floating tiny cartoon Zzz symbols drifting above his head",
+            f"{HERO_CHAR} staring blankly past a talking friend in a bright cafe while funny faded thought clouds float above his head",
+            f"{HERO_CHAR} walking nervously down a dimly lit blue twilight sidewalk as cute harmless shadowy bush shapes look spooky beside him",
+            f"Inside a colorful clean cartoon head silhouette showing a glowing pink brain firing playful bright yellow lightning sparks across neurons",
+            "Cartoon man sitting at an old 1960s lab desk beside a wall calendar reading eleven days and a friendly scientist with clipboard",
+            f"{HERO_CHAR} curled up fast asleep in a cozy blue bed smiling peacefully under a warm blanket with floating Zzz clouds",
+            "Friendly pink cartoon heart and tiny shield glowing warmly inside a simple clean medical diagram with low battery bar",
+            "Clean pastel bedroom illustration showing an alarm clock at 3 AM while soft moonbeams shine peacefully through a window",
+            "Clean cutaway cartoon brain being gently rinsed sparkling clean by soft glowing blue water wave bubbles at night",
+            f"{HERO_CHAR} jumping out of a cozy sunlit bed refreshed and waving happily beside a calm morning window",
+        ],
+    },
+}
+
+_BANNED_VISUAL_RE = re.compile(r"\b(abstract|vortex|swirl|swirling|chaotic|chaos|glitch|matrix|fractal|Kaleidoscope)\b", re.IGNORECASE)
+
+
+def compile_sdxl_prompt(raw_visual, topic="", narration=""):
+    txt = (raw_visual or "").strip()
+    if not txt:
+        clean_nar = re.sub(r"[^a-zA-Z0-9 ,'-]", " ", narration or topic or "science world")
+        txt = f"{HERO_CHAR} reacting to {clean_nar.strip()}"
+    txt = _BANNED_VISUAL_RE.sub("clear", txt)
+    txt = re.sub(r"\s+", " ", txt).strip(" ,.")
+    # Keep total prompt strictly under CLIP 77-token ceiling!
+    words_v = txt.split()
+    if len(words_v) > 34:
+        txt = " ".join(words_v[:34])
+    return f"2D cartoon art of {txt}, {ART_STYLE_SHORT}"
+
+
+def normalize_thumb_headline(raw_th, topic="", title=""):
+    if isinstance(raw_th, str):
+        parts = [p.strip() for p in re.split(r"[\n|/]+", raw_th) if p.strip()]
+        if len(parts) < 2:
+            ws = raw_th.strip().split()
+            if len(ws) >= 3:
+                parts = [ws[0], " ".join(ws[1:-1]), ws[-1]]
+            else:
+                parts = []
+        raw_th = parts
+    if isinstance(raw_th, list):
+        clean = [str(x).upper().strip() for x in raw_th if str(x).strip()]
+        if len(clean) >= 2 and all(len(x) <= 20 for x in clean[:3]) and sum(len(x) for x in clean[:3]) >= 6:
+            return clean[:3]
+    words_t = [w.strip("?!.,") for w in (topic or title or "WHAT IF THIS").split() if w.strip("?!.,")]
+    if len(words_t) >= 5:
+        mid = max(2, len(words_t) // 2)
+        return [" ".join(words_t[:2]).upper(), " ".join(words_t[2:mid + 1]).upper(), (" ".join(words_t[mid + 1:]) + "?").upper()]
+    return ["WHAT IF...", (words_t[-1] if words_t else "THIS").upper(), "HAPPENED?"]
+
+
+def sanitize_script(data, topic):
+    scenes = data["scenes"][:16]
+    bv = BUILTIN_VISUAL_PROMPTS.get(topic)
+    data["thumb_headline"] = normalize_thumb_headline(data.get("thumb_headline"), topic, data.get("title", ""))
+    if not data.get("thumb_prompt"):
+        data["thumb_prompt"] = (bv["thumb"] if bv else f"{HERO_CHAR} looking shocked reacting dramatically to {topic.rstrip('?!')}, clear open space at top and bottom")
+    data["thumb_sdxl_prompt"] = compile_sdxl_prompt(data["thumb_prompt"], topic)
+    data["art_style"] = ART_STYLE_SHORT
+    data["neg_prompt"] = NEG_PROMPT_SDXL
+    for idx, s in enumerate(scenes):
+        if s.get("narration"):
+            s["narration"] = normalize_tts_text(s["narration"])
+        if bv and not s.get("visual_prompt"):
+            b_scenes = bv["scenes"]
+            s["visual_prompt"] = b_scenes[min(idx, len(b_scenes) - 1)]
+        s["visual_prompt"] = (s.get("visual_prompt") or "").strip()
+        s["sdxl_prompt"] = compile_sdxl_prompt(s["visual_prompt"], topic, s.get("narration", ""))
+        if s.get("bg") not in ALLOWED_BGS:
+            s["bg"] = "sky_grass"
+        if s.get("particles") not in ALLOWED_PARTICLES:
+            s["particles"] = None
+        used_pos = set()
+        clean_props = []
+        for p in (s.get("props") or [])[:4]:
+            if not isinstance(p, dict):
+                continue
+            pt = PROP_ALIASES.get(p.get("type", "mascot"), p.get("type", "mascot"))
+            if pt not in ALLOWED_PROPS:
+                continue
+            p["type"] = pt
+            pos = p.get("pos", "center")
+            if pos in used_pos and pt != "loop_arrow":
+                for alt in ["left", "right", "top_left", "top_right", "center", "top_mid", "bottom"]:
+                    if alt not in used_pos:
+                        pos = alt
+                        break
+            used_pos.add(pos)
+            p["pos"] = pos
+            if p.get("mood") not in ALLOWED_MOODS:
+                p["mood"] = "happy"
+            if p.get("motion") not in ALLOWED_MOTIONS:
+                p["motion"] = "bob"
+            if len(clean_props) < 2:
+                p["enter_word"] = None
+            clean_props.append(p)
+        if idx == 0 and not any(p["type"] == "mascot" for p in clean_props):
+            clean_props.insert(0, {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "bob", "enter_word": None})
+            clean_props = clean_props[:4]
+        if not clean_props:
+            clean_props = [{"type": "mascot", "pos": "center", "mood": "happy", "motion": "bob", "enter_word": None}]
+        s["props"] = clean_props
+        raw_pills = [pl for pl in (s.get("pills") or []) if isinstance(pl, dict) and pl.get("text")]
+        s["pills"] = [] if idx == 0 else raw_pills[:1]
+        if idx == 0 or not isinstance(s.get("meter"), dict):
+            s["meter"] = None
+    data["scenes"] = scenes
+    data["topic"] = topic
+    data["aspect"] = ASPECT
+    data["out_dir"] = OUT_DIR
+    return data
+
 
 def get_secret_optional(name):
     val = os.environ.get(name)
@@ -486,6 +961,7 @@ def get_secret_optional(name):
     except Exception:
         return None
 
+
 def try_groq(api_key):
     from groq import Groq
     client = Groq(api_key=api_key)
@@ -493,15 +969,14 @@ def try_groq(api_key):
         try:
             resp = client.chat.completions.create(
                 model=m,
-                messages=[{"role": "system", "content": SYSTEM_MSG}, {"role": "user", "content": USER_MSG}],
-                temperature=0.75,
-                max_tokens=4096,
-                response_format={"type": "json_object"},
+                messages=[{"role": "system", "content": SYSTEM_MSG}, {"role": "user", "content": build_user_prompt(TOPIC)}],
+                temperature=0.75, max_tokens=8192, response_format={"type": "json_object"},
             )
             return json.loads(resp.choices[0].message.content.strip()), f"groq/{m}"
         except Exception as e:
             print(f"  Groq {m} skipped: {str(e)[:110]}")
     return None, None
+
 
 def try_gemini(api_key):
     from google import genai
@@ -511,7 +986,7 @@ def try_gemini(api_key):
         try:
             resp = client.models.generate_content(
                 model=m,
-                contents=f"{SYSTEM_MSG}\n\n{USER_MSG}",
+                contents=f"{SYSTEM_MSG}\n\n{build_user_prompt(TOPIC)}",
                 config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.75),
             )
             raw = resp.text.strip().removeprefix("```json").removesuffix("```").strip()
@@ -520,73 +995,29 @@ def try_gemini(api_key):
             print(f"  Gemini {m} skipped: {str(e)[:110]}")
     return None, None
 
-def try_local_qwen():
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-    qwen_id = "Qwen/Qwen2.5-3B-Instruct"
-    print(f"Running local {qwen_id} on GPU for custom topic...")
-    tok = AutoTokenizer.from_pretrained(qwen_id)
-    mdl = AutoModelForCausalLM.from_pretrained(qwen_id, torch_dtype=torch.float16, device_map="auto")
-    msgs = [{"role": "system", "content": SYSTEM_MSG}, {"role": "user", "content": USER_MSG}]
-    text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-    inp = tok([text], return_tensors="pt").to(mdl.device)
-    with torch.no_grad():
-        out = mdl.generate(**inp, max_new_tokens=2600, temperature=0.7, do_sample=True)
-    raw = tok.decode(out[0][inp.input_ids.shape[1]:], skip_special_tokens=True)
-    m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
-    del mdl, tok
-    gc.collect()
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
-    if not m:
-        raise RuntimeError("Local Qwen output did not contain valid JSON.")
-    return json.loads(m.group(0)), f"local/{qwen_id}"
 
-script_data, used_model = None, None
+if __name__ == "__main__":
+    print(f"Topic  : {TOPIC}\nAspect : {ASPECT}")
+    script_data, used_model = None, None
+    if TOPIC in BUILTIN_SCRIPTS:
+        script_data = json.loads(json.dumps(BUILTIN_SCRIPTS[TOPIC]))
+        used_model = "studio-choreographed"
+    else:
+        gk = get_secret_optional("GROQ_API_KEY")
+        if gk:
+            script_data, used_model = try_groq(gk)
+        if not script_data:
+            gemk = get_secret_optional("GEMINI_API_KEY")
+            if gemk:
+                script_data, used_model = try_gemini(gemk)
 
-# Prefer exact studio-choreographed flagship script if topic matches, or live API for custom topics!
-if TOPIC in BUILTIN_SCRIPTS:
-    script_data = json.loads(json.dumps(BUILTIN_SCRIPTS[TOPIC]))
-    used_model = "studio-choreographed"
-else:
-    gk = get_secret_optional("GROQ_API_KEY")
-    if gk:
-        script_data, used_model = try_groq(gk)
     if not script_data:
-        gemk = get_secret_optional("GEMINI_API_KEY")
-        if gemk:
-            script_data, used_model = try_gemini(gemk)
-    if not script_data:
-        script_data, used_model = try_local_qwen()
+        fallback_topic = next(iter(BUILTIN_SCRIPTS))
+        script_data = json.loads(json.dumps(BUILTIN_SCRIPTS[fallback_topic]))
+        TOPIC = fallback_topic
+        used_model = "studio-fallback"
 
-# Sanitize every scene so renderer never crashes even on dynamic LLM output
-for s in script_data["scenes"]:
-    if s.get("bg") not in ALLOWED_BGS:
-        s["bg"] = "sky_grass"
-    clean_props = []
-    for p in s.get("props", [])[:4]:
-        ptype = p.get("type", "mascot")
-        if ptype not in ALLOWED_PROPS:
-            continue
-        if p.get("mood") not in ALLOWED_MOODS:
-            p["mood"] = "happy"
-        if p.get("motion") not in ALLOWED_MOTIONS:
-            p["motion"] = "bob"
-        clean_props.append(p)
-    if not clean_props:
-        clean_props = [{"type": "mascot", "pos": "center", "mood": "happy", "motion": "bob", "enter_word": None}]
-    s["props"] = clean_props
-    s["pills"] = s.get("pills", [])[:2]
-
-script_data["topic"] = TOPIC
-script_data["aspect"] = ASPECT
-script_data["out_dir"] = OUT_DIR
-
-with open(f"{WORK_DIR}/script.json", "w") as f:
-    json.dump(script_data, f, indent=2)
-
-print(f"\nScript ready ({used_model}) | Title: {script_data['title']}")
-print(f"Scenes: {len(script_data['scenes'])}")
-for idx, sc in enumerate(script_data["scenes"], 1):
-    hb = sc.get("header_badge") or "---"
-    print(f"  {idx:02d} [{hb:12s}] {sc['narration']}")
+    script_data = sanitize_script(script_data, TOPIC)
+    with open(f"{WORK_DIR}/script.json", "w") as f:
+        json.dump(script_data, f, indent=2)
+    print(f"Script ready ({used_model}) | Title: {script_data['title']} | Scenes: {len(script_data['scenes'])}")

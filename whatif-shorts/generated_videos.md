@@ -15,3 +15,43 @@
 - **Created:** 2026-11-30T17:34:24.666866+05:30
 - **Description:** Discover the wild world of forty-two percent oxygen levels and its effects on Earth. From giant bugs to super energy, the science is shocking. #science #oxygen #whatif #animation #biology
 
+## V4.mp4 — How Does The Water Cycle Actually Work?
+- **Topic:** How does the water cycle actually work?
+- **Created:** 2026-12-01T09:02:07.703303+05:30
+- **Description:** From boiling oceans to underground aquifers, see how Earth recycles every drop in one endless loop. #watercycle #science #explained #animation #shorts
+
+## V5.mp4 — What If the Moon Vanished Tonight?
+- **Topic:** What if the Moon disappeared tonight?
+- **Created:** 2026-12-01T16:59:15.639337+05:30
+- **Description:** No Moon tonight breaks our tides, darkens every coast, and destabilizes Earth's climate forever. Follow the second-by-second cartoon science breakdown! #WhatIfShorts #Moon #Space #Science #Animation
+
+## V7.mp4 — What If AI Took Every Single Job?
+- **Topic:** What if AI took over all jobs?
+- **Created:** 2026-12-01T18:13:14.805881+05:30
+- **Description:** Imagine a world where machines do everything and humans do nothing. Is it a paradise or a trap? #WhatIfShorts #AI #Future #Economics #Automation
+
+## V8.mp4 — What If Dinosaurs Never Went Extinct?
+- **Topic:** What if the dinosaurs never went extinct?
+- **Created:** 2026-12-01T21:14:24+05:30
+- **Description:** Imagine a world where T-Rexes walk the city streets and humans live in domes! #WhatIfShorts #Dinosaurs #Science #History #Evolution
+
+## V9.mp4 — What If Money Was Abolished?
+- **Topic:** What if money was abolished?
+- **Created:** 2026-12-02T09:13:39.245697+05:30
+- **Description:** What happens when the world's bank accounts hit zero? From trade chaos to local farming. #WhatIfShorts #Economics #Survival #Money #Future
+
+## V10.mp4 — What If All the Bees Vanished?
+- **Topic:** What if all the bees vanished?
+- **Created:** 2026-12-02T18:31:19.930062+05:30
+- **Description:** Imagine a world with no fruit, no coffee, and no clothes. This is what happens if the bees disappear. #WhatIfShorts #Science #Bees #Nature #Survival
+
+## V11.mp4 — What If the Moon Vanished Tonight?
+- **Topic:** What if the Moon disappeared tonight?
+- **Created:** 2026-12-03T11:55:57.049179+05:30
+- **Description:** No Moon tonight breaks our tides, darkens every coast, and destabilizes Earth's climate forever. Follow the second-by-second cartoon science breakdown! #WhatIfShorts #Moon #Space #Science #Animation
+
+## V12.mp4 — What If Gravity Disappeared for One Minute?
+- **Topic:** What if there was no gravity for one minute?
+- **Created:** 2026-12-03T18:27:32.964289+05:30
+- **Description:** Earth would turn into total chaos in just sixty seconds! Here is the science of a weightless world. #WhatIfShorts #Science #Gravity #Space #Earth
+
