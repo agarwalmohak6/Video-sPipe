@@ -1,0 +1,187 @@
+name: Daily WhatIfShorts Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional custom What-If topic (leave blank to auto-pick)"
+        required: false
+        default: ""
+        type: string
+      count:
+        description: "Number of videos to generate"
+        required: false
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "2"
+  schedule:
+    - cron: "25 4 * * *"   # 09:55 IST (cloud fallback after 09:00 IST Mac run)
+    - cron: "25 13 * * *"  # 18:55 IST (cloud fallback after 18:00 IST Mac run)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: whatifshorts-daily-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate & Publish Video
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: Asia/Kolkata
+      WHATIF_OUTPUT_DIR: /tmp/whatif_out
+      WHATIF_KAGGLE_WAIT_MINS: "25"
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+      RCLONE_GDRIVE_CONF: ${{ secrets.RCLONE_GDRIVE_CONF }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check secrets & daily slot
+        id: gate
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              echo "KAGGLE_API_TOKEN secret not configured yet — skipping scheduled cloud run."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error::Missing KAGGLE_API_TOKEN secret. Add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          python3 whatif-shorts/cloud_notify.py should-skip-slot \
+            --event "${{ github.event_name }}" \
+            --daily-runs-dir daily_runs
+
+      - name: Send Triggered email notification
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          CUSTOM_TOPIC: ${{ inputs.topic }}
+        run: |
+          python3 whatif-shorts/cloud_notify.py send-email \
+            --stage triggered \
+            --event "${{ github.event_name }}" \
+            --topic "$CUSTOM_TOPIC" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Set up Python 3.12
+        if: steps.gate.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "whatif-shorts/requirements.txt"
+
+      - name: Cache Whisper HuggingFace models
+        if: steps.gate.outputs.should_run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-whisper-${{ runner.os }}-v1
+
+      - name: Install FFmpeg, rclone & Python packages
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg rclone
+          python -m pip install --upgrade pip
+          pip install --upgrade -r whatif-shorts/requirements.txt
+
+      - name: Generate video via Kaggle GPU & Cloud Render
+        id: render
+        if: steps.gate.outputs.should_run == 'true'
+        working-directory: whatif-shorts
+        env:
+          RUN_COUNT: ${{ inputs.count || '1' }}
+          CUSTOM_TOPIC: ${{ inputs.topic }}
+        run: |
+          mkdir -p /tmp/whatif_out
+          ARGS=(run_daily.py --count "$RUN_COUNT" --bundle-only)
+          if [ -n "$CUSTOM_TOPIC" ]; then
+            ARGS+=(--topic "$CUSTOM_TOPIC")
+          fi
+          python "${ARGS[@]}"
+          RUN_DATE=$(python3 cloud_notify.py latest-date --history-path data/history.json)
+          echo "run_date=${RUN_DATE}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload daily bundle to Google Drive
+        id: gdrive
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          RUN_DATE: ${{ steps.render.outputs.run_date }}
+        run: |
+          if [ -z "$RCLONE_GDRIVE_CONF" ]; then
+            echo "Google Drive upload skipped (RCLONE_GDRIVE_CONF secret not configured)."
+            echo "drive_status=skipped" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          REMOTE_NAME=$(python3 whatif-shorts/cloud_notify.py write-rclone-conf --out "$HOME/.config/rclone/rclone.conf")
+          rclone copy "daily_runs/${RUN_DATE}" "${REMOTE_NAME}:Video'sPipeOutput/${RUN_DATE}" --transfers=2 -v
+          echo "drive_status=uploaded" >> "$GITHUB_OUTPUT"
+
+      - name: Attach MP4 & previews as GitHub Artifact
+        if: steps.gate.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatifshorts-${{ steps.render.outputs.run_date }}-${{ github.run_number }}
+          path: |
+            /tmp/whatif_out/*.mp4
+            /tmp/whatif_out/*.png
+            /tmp/whatif_out/*.jpg
+          retention-days: 14
+
+      - name: Commit & push daily outputs to GitHub
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          RUN_DATE: ${{ steps.render.outputs.run_date }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -- whatif-shorts/kaggle_dataset/episode_spec.json || true
+          git add daily_runs/ whatif-shorts/data/history.json whatif-shorts/generated_videos.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Daily cloud run ${RUN_DATE} [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main
+              if git push origin main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Failed to push cloud outputs to main after 3 attempts"
+                exit 1
+              fi
+              sleep 5
+            done
+          fi
+
+      - name: Send Completed email notification
+        if: success() && steps.gate.outputs.should_run == 'true'
+        env:
+          DRIVE_STATUS: ${{ steps.gdrive.outputs.drive_status }}
+        run: |
+          python3 whatif-shorts/cloud_notify.py send-email \
+            --stage completed \
+            --event "${{ github.event_name }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --history-path whatif-shorts/data/history.json \
+            --daily-runs-dir daily_runs \
+            --output-dir /tmp/whatif_out \
+            --drive-status "$DRIVE_STATUS" \
+            --repo-tree-base "${{ github.server_url }}/${{ github.repository }}/tree/main"
+
+      - name: Send Failed email notification
+        if: failure()
+        run: |
+          python3 whatif-shorts/cloud_notify.py send-email \
+            --stage failed \
+            --event "${{ github.event_name }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

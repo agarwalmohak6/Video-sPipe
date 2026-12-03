@@ -5,6 +5,6 @@ faster-whisper
 soundfile
 Pillow
 numpy
-kaggle
+kaggle>=2.2.0
 kaggle-benchmarks
 openai

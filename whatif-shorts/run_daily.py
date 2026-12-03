@@ -43,7 +43,8 @@ DATASET_DIR = os.path.join(BASE_DIR, "kaggle_dataset")
 KERNEL_DIR = os.path.join(BASE_DIR, "kaggle_keyframes")
 HISTORY_PATH = os.path.join(DATA_DIR, "history.json")
 CATALOG_MD = os.path.join(BASE_DIR, "generated_videos.md")
-DESKTOP_OUTPUT_DIR = "/Users/apple/Desktop/Video'sPipeOutput"
+DEFAULT_DESKTOP_DIR = "/Users/apple/Desktop/Video'sPipeOutput"
+DESKTOP_OUTPUT_DIR = os.environ.get("WHATIF_OUTPUT_DIR") or DEFAULT_DESKTOP_DIR
 WORK_DIR = "/tmp/video_work"
 KB_AUTH_DIR = "/tmp/kb_daily_auth"
 
@@ -505,13 +506,16 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
         ],
     }
 
+    kaggle_wait_mins = max(3, int(os.environ.get("WHATIF_KAGGLE_WAIT_MINS", "3") or "3"))
     used_local = False
     if force_local or not env.get("KAGGLE_API_TOKEN"):
         extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
         used_local = True
     else:
         try:
-            extract_dir = run_kaggle_keyframe_farm(spec_payload, env, dl_dir, max_queue_mins=3, max_run_mins=15)
+            extract_dir = run_kaggle_keyframe_farm(
+                spec_payload, env, dl_dir, max_queue_mins=kaggle_wait_mins, max_run_mins=15
+            )
         except Exception as e:
             print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); switching to Local Apple MPS GPU!", flush=True)
             extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
@@ -560,7 +564,9 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
                 retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
             else:
                 try:
-                    retry_ex = run_kaggle_keyframe_farm(retry_spec, env, retry_dl, max_queue_mins=3, max_run_mins=12)
+                    retry_ex = run_kaggle_keyframe_farm(
+                        retry_spec, env, retry_dl, max_queue_mins=kaggle_wait_mins, max_run_mins=12
+                    )
                 except Exception:
                     retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
             retry_tmp_win = os.path.join(cache_dir, "retry_win")
@@ -580,7 +586,8 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
     return winners_dir
 
 
-def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, model_used, created_at):
+def save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_used, created_at):
+    """Copy the rendered video and episode metadata into ``daily_runs/<date>/<tag>_<slug>/``."""
     sub_name = f"{video_tag}_{slugify(topic)}"
     bundle_dir = os.path.join(DAILY_RUNS_DIR, date_str, sub_name)
     os.makedirs(bundle_dir, exist_ok=True)
@@ -613,6 +620,11 @@ def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, m
             f"- **Created:** {created_at}\n\n"
             f"## Description\n\n{script_data.get('description', '')}\n"
         )
+    return bundle_dir, sub_name
+
+
+def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, model_used, created_at):
+    _, sub_name = save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
 
     try:
         subprocess.run(["git", "add", "-A"], cwd=REPO_ROOT, check=True)
@@ -629,7 +641,7 @@ def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, m
         print(f"GitHub daily push warning (local files preserved): {e}")
 
 
-def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, force_local=False, push_github=True):
+def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, force_local=False, push_github=True, bundle_only=False):
     hist = load_history()
     used_topics = [v["topic"] for v in hist["videos"]]
     date_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
@@ -725,6 +737,8 @@ def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, forc
     print(f"\nSAVED -> {out_path} ({os.path.getsize(out_path)/1e6:.1f} MB)")
     if push_github:
         publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
+    elif bundle_only:
+        save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
     return out_path
 
 
@@ -735,7 +749,8 @@ if __name__ == "__main__":
     ap.add_argument("--no-gpu", action="store_true", help="Disable GPU keyframes (use vector fallback)")
     ap.add_argument("--local-gpu", action="store_true", help="Skip Kaggle queue and render directly on Apple M1 MPS")
     ap.add_argument("--refresh-kf", action="store_true", help="Ignore cached keyframes and re-generate on GPU")
-    ap.add_argument("--no-push", action="store_true", help="Skip automatic GitHub commit/push for this run")
+    ap.add_argument("--no-push", action="store_true", help="Skip automatic GitHub commit/push and daily bundle")
+    ap.add_argument("--bundle-only", action="store_true", help="Create daily_runs bundle without running git commit/push")
     args = ap.parse_args()
     with open("/tmp/whatifshorts_daily.lock", "w") as lock_f:
         fcntl.flock(lock_f, fcntl.LOCK_EX)
@@ -745,5 +760,6 @@ if __name__ == "__main__":
                 use_gpu=(not args.no_gpu),
                 refresh_kf=args.refresh_kf,
                 force_local=args.local_gpu,
-                push_github=(not args.no_push),
+                push_github=(not args.no_push and not args.bundle_only),
+                bundle_only=args.bundle_only,
             )
