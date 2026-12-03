@@ -6,10 +6,10 @@ Architecture:
   3. Narrative-to-Visual pre-audit ensuring ZERO abstract or senseless scenes
   4. Dual-GPU Kaggle Keyframe & CLIP Farm (DreamShaper-XL-Turbo @ 768x1344, 2 candidates/scene)
   5. Multimodal Vision-LLM Best-of-2 Audit (gemini-3-flash-preview inspects every image vs narration; auto-retries bad scenes)
-  6. Edge-TTS + faster-whisper alignment -> 2.5D animated 30fps compositing + 4s Hero Intro + WhatIfShorts HUD -> V<N>.mp4
+  6. Edge-TTS + faster-whisper alignment -> 2.5D animated 30fps compositing + 4s Hero Intro + WhatIfShorts HUD -> <Date>-Video<N>.mp4
 
 Usage:
-    .venv/bin/python run_daily.py                      # 1 random unused topic -> V<N>.mp4
+    .venv/bin/python run_daily.py                      # 1 random unused topic -> YYYY-MM-DD-Video<N>.mp4
     .venv/bin/python run_daily.py --count 2            # 2 daily videos
     .venv/bin/python run_daily.py --topic "What if..." # specific topic override
     .venv/bin/python run_daily.py --no-gpu             # offline crisp vector fallback mode
@@ -74,12 +74,27 @@ def save_history(hist):
         f.writelines(lines)
 
 
-def next_video_number():
+def next_daily_video_number(date_str, desktop_dir=None, daily_runs_dir=None, hist=None):
+    """Return the next 1-based Video index for ``date_str`` across Desktop, GitHub bundles, and history."""
+    desktop_dir = desktop_dir or DESKTOP_OUTPUT_DIR
+    daily_runs_dir = daily_runs_dir or DAILY_RUNS_DIR
+    hist = hist if hist is not None else load_history()
+
+    file_pat = re.compile(rf"^{re.escape(date_str)}-Video(\d+)\.mp4$", re.IGNORECASE)
+    dir_pat = re.compile(rf"^(?:{re.escape(date_str)}-)?Video(\d+)(?:_|$)", re.IGNORECASE)
+    day_dir = os.path.join(daily_runs_dir, date_str)
+    sources = (
+        (os.listdir(desktop_dir) if os.path.isdir(desktop_dir) else (), file_pat),
+        (os.listdir(day_dir) if os.path.isdir(day_dir) else (), dir_pat),
+        ((entry.get("file", "") for entry in hist.get("videos", [])), file_pat),
+    )
     max_n = 0
-    for name in os.listdir(DESKTOP_OUTPUT_DIR):
-        m = re.match(r"^V(\d+)\.mp4$", name, re.IGNORECASE)
-        if m:
-            max_n = max(max_n, int(m.group(1)))
+    for names, pat in sources:
+        for name in names:
+            m = pat.match(name)
+            if m:
+                max_n = max(max_n, int(m.group(1)))
+
     return max_n + 1
 
 
@@ -140,7 +155,7 @@ def pick_unique_topic(used_topics, proxy_cfg):
         for m in ["google/gemini-3-flash-preview", "anthropic/claude-sonnet-5@default"]:
             try:
                 r = client.chat.completions.create(
-                    model=m, messages=[{"role": "user", "content": prompt}], max_tokens=200
+                    model=m, messages=[{"role": "user", "content": prompt}], max_tokens=1024
                 )
                 q = (r.choices[0].message.content or "").strip().splitlines()[0].strip('"\' ')
                 if q and q.lower().strip("? .") not in used_lower:
@@ -565,13 +580,12 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
     return winners_dir
 
 
-def publish_daily_to_github(vid_num, topic, script_data, out_path, model_used, created_at):
-    date_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
-    sub_name = f"V{vid_num}_{slugify(topic)}"
+def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, model_used, created_at):
+    sub_name = f"{video_tag}_{slugify(topic)}"
     bundle_dir = os.path.join(DAILY_RUNS_DIR, date_str, sub_name)
     os.makedirs(bundle_dir, exist_ok=True)
 
-    mp4_dst = os.path.join(bundle_dir, f"V{vid_num}.mp4")
+    mp4_dst = os.path.join(bundle_dir, f"{video_tag}.mp4")
     if os.path.getsize(out_path) < 95_000_000:
         shutil.copy2(out_path, mp4_dst)
     else:
@@ -592,7 +606,7 @@ def publish_daily_to_github(vid_num, topic, script_data, out_path, model_used, c
 
     with open(os.path.join(bundle_dir, "README.md"), "w") as f:
         f.write(
-            f"# V{vid_num}.mp4 — {script_data['title']}\n\n"
+            f"# {video_tag}.mp4 — {script_data['title']}\n\n"
             f"- **Date:** {date_str}\n"
             f"- **Topic:** {topic}\n"
             f"- **Model:** {model_used}\n"
@@ -604,7 +618,7 @@ def publish_daily_to_github(vid_num, topic, script_data, out_path, model_used, c
         subprocess.run(["git", "add", "-A"], cwd=REPO_ROOT, check=True)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT)
         if diff.returncode != 0:
-            msg = f"Daily run {date_str}: V{vid_num} - {script_data['title']}"
+            msg = f"Daily run {date_str}: {video_tag} - {script_data['title']}"
             subprocess.run(["git", "commit", "-m", msg], cwd=REPO_ROOT, check=True)
             push = subprocess.run(["git", "push", "origin", "main"], cwd=REPO_ROOT)
             if push.returncode != 0:
@@ -618,8 +632,10 @@ def publish_daily_to_github(vid_num, topic, script_data, out_path, model_used, c
 def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, force_local=False, push_github=True):
     hist = load_history()
     used_topics = [v["topic"] for v in hist["videos"]]
-    vid_num = next_video_number()
-    out_filename = f"V{vid_num}.mp4"
+    date_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
+    daily_num = next_daily_video_number(date_str, hist=hist)
+    video_tag = f"{date_str}-Video{daily_num}"
+    out_filename = f"{video_tag}.mp4"
     out_path = os.path.join(DESKTOP_OUTPUT_DIR, out_filename)
 
     print(f"\n{'='*60}")
@@ -688,7 +704,7 @@ def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, forc
     rendered_mp4 = os.path.join(script_data["out_dir"], "final_whatif_short.mp4")
     shutil.copy2(rendered_mp4, out_path)
 
-    for src_name, dst_prefix in [("storyboard_preview.jpg", f"V{vid_num}_storyboard.jpg"), ("thumbnail.png", f"V{vid_num}_thumbnail.png")]:
+    for src_name, dst_prefix in [("storyboard_preview.jpg", f"{video_tag}_storyboard.jpg"), ("thumbnail.png", f"{video_tag}_thumbnail.png")]:
         src_p = os.path.join(script_data["out_dir"], src_name)
         if os.path.exists(src_p):
             shutil.copy2(src_p, os.path.join(script_data["out_dir"], dst_prefix))
@@ -696,7 +712,9 @@ def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, forc
     created_at = datetime.datetime.now().astimezone().isoformat()
     hist["videos"].append({
         "file": out_filename,
-        "number": vid_num,
+        "tag": video_tag,
+        "date": date_str,
+        "number": daily_num,
         "topic": topic,
         "title": script_data["title"],
         "description": script_data["description"],
@@ -706,7 +724,7 @@ def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, forc
     save_history(hist)
     print(f"\nSAVED -> {out_path} ({os.path.getsize(out_path)/1e6:.1f} MB)")
     if push_github:
-        publish_daily_to_github(vid_num, topic, script_data, out_path, model_used, created_at)
+        publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
     return out_path
 
 
