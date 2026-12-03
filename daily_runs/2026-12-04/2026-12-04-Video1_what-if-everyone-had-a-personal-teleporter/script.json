@@ -1,0 +1,449 @@
+{
+  "thumb_headline": [
+    "INSTANT",
+    "TRAVEL",
+    "CHAOS"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating between a bedroom and a mountain peak, blue glowing teleportation rings.",
+  "title": "What If Everyone Had a Personal Teleporter?",
+  "description": "Imagine a world without cars, borders, or privacy. Here is the science of instant travel. #WhatIfShorts #Teleportation #FutureTech #Science #WhatIf",
+  "scenes": [
+    {
+      "narration": "Imagine a world where every car, airplane, and border fence vanishes in a single, quiet afternoon.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looks shocked as a metal car and a fence vanish beside him.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "name": "city_buildings",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "name": "house",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looks shocked as a metal car and a fence vanish beside him, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You step into a silver metal platform and zap from your kitchen to the moon.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie stands on a silver metal disc in a kitchen.",
+      "bg": "lab_clean",
+      "camera": "zoom_pulse",
+      "particles": "bubbles",
+      "header_badge": "ANYWHERE",
+      "props": [
+        {
+          "name": "teleporter",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 5.582018
+        },
+        {
+          "name": "moon",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 5.582018
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie stands on a silver metal disc in a kitchen, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Empty gray roads crack as millions of cars are left to rust in giant metal piles.",
+      "visual_prompt": "A long gray empty highway with green grass growing through cracks, a huge pile of rusted cars sitting in the background.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": "pollen",
+      "header_badge": "DECAY",
+      "props": [
+        {
+          "name": "stump",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.96229
+        },
+        {
+          "name": "trees",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.96229
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A long gray empty highway with green grass growing through cracks, a huge pile of rusted cars sitting in the background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Gas stations and airports go silent as the global oil market suddenly collapses into absolute nothing.",
+      "visual_prompt": "An empty gray gas station with abandoned silver pumps and a dark airport runway under a bright blue sky.",
+      "bg": "city_day",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "ECONOMY",
+      "props": [
+        {
+          "name": "money_bill",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 13.216394
+        },
+        {
+          "name": "rocket",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 13.216394
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of An empty gray gas station with abandoned silver pumps and a dark airport runway under a bright blue sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The orange hoodie guy zaps into a steel bank vault to grab a single gold bar.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie holding a yellow gold bar inside a thick steel vault.",
+      "bg": "tech_grid",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "NO SECURITY",
+      "props": [
+        {
+          "name": "money_bill",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 18.547505
+        },
+        {
+          "name": "shield",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 18.547505
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie holding a yellow gold bar inside a thick steel vault, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Privacy dies because locks cannot stop someone from appearing in your living room or bathroom.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking startled inside a small wooden living room.",
+      "bg": "city_day",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "ZERO PRIVACY",
+      "props": [
+        {
+          "name": "house",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 22.512947
+        },
+        {
+          "name": "eye",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 22.512947
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking startled inside a small wooden living room, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "City apartment prices plummet as everyone teleports to remote tropical beaches or high mountain peaks.",
+      "visual_prompt": "2D flat cel-shaded cartoon of a ruined city apartment building. Nearby, people relax on a remote sunny tropical beach.",
+      "bg": "sky_ocean",
+      "camera": "pan_left",
+      "particles": "bubbles",
+      "header_badge": "MIGRATION",
+      "props": [
+        {
+          "name": "sun",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.777618
+        },
+        {
+          "name": "trees",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.777618
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon of a ruined city apartment building. Nearby, people relax on a remote sunny tropical beach, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Remote islands become overcrowded with thousands of people standing shoulder to shoulder on the sand.",
+      "visual_prompt": "A tiny tropical island covered in a thick crowd of tiny cartoon people standing very close to each other.",
+      "bg": "sky_sand",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "CROWDED",
+      "props": [
+        {
+          "name": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.446303
+        },
+        {
+          "name": "sun",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.446303
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A tiny tropical island covered in a thick crowd of tiny cartoon people standing very close to each other, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Massive power plants fail while trying to generate quintillion watts for billions of instant zaps.",
+      "visual_prompt": "A large silver power plant with giant cooling towers emitting blue electrical sparks into a dark sky.",
+      "bg": "lab_clean",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "ENERGY",
+      "props": [
+        {
+          "name": "lightning",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 37.157097
+        },
+        {
+          "name": "robot",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 37.157097
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "POWER LOAD",
+        "from": 10,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "generate",
+        "enter_time": 38.94
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A large silver power plant with giant cooling towers emitting blue electrical sparks into a dark sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Invasive jungle insects hitchhike on travelers, instantly destroying fragile ecosystems on the other side.",
+      "visual_prompt": "Simple 2D flat cartoon. Tiny green beetle sits on a traveler's large backpack. Cold snowy mountain landscape in background.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": "pollen",
+      "header_badge": "ECO-COLLAPSE",
+      "props": [
+        {
+          "name": "bee",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 41.73712
+        },
+        {
+          "name": "ant",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 41.73712
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Simple 2D flat cartoon. Tiny green beetle sits on a traveler's large backpack. Cold snowy mountain landscape in background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "With no distance left, the entire planet becomes one single, chaotic, and very noisy room.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie standing in a crowded town square.",
+      "bg": "night_city",
+      "camera": "zoom_pulse",
+      "particles": "stars",
+      "header_badge": "ONE WORLD",
+      "props": [
+        {
+          "name": "network_web",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 47.538366999999994
+        },
+        {
+          "name": "speech_bubble",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 47.538366999999994
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie standing in a crowded town square, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "We trade our safety for the end of waiting in traffic jams ever again.",
+      "visual_prompt": "Flat 2D cel-shaded cartoon. Aerial view of many colorful cars stuck in a long highway traffic jam during daytime.",
+      "bg": "city_day",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "THE TRADE",
+      "props": [
+        {
+          "name": "clock",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 52.798570999999995
+        },
+        {
+          "name": "loop_arrow",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 52.798570999999995
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "WAIT TIME",
+        "from": 100,
+        "to": 0,
+        "suffix": "%",
+        "enter_word": "jams",
+        "enter_time": 54.78
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Flat 2D cel-shaded cartoon. Aerial view of many colorful cars stuck in a long highway traffic jam during daytime, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Follow WhatIfShorts for more what-ifs as we explore more wild theories about our future.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving in front of planet earth.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "STAY CURIOUS",
+      "props": [
+        {
+          "name": "earth",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 56.04875199999999
+        },
+        {
+          "name": "mascot",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 56.04875199999999
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving in front of planet earth, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating between a bedroom and a mountain peak, blue glowing teleportation rings, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if everyone had a personal teleporter?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
