@@ -1,0 +1,8 @@
+edge-tts
+soundfile
+Pillow
+numpy
+kaggle>=2.2.0
+kaggle-benchmarks
+openai
+playwright

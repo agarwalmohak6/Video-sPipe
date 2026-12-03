@@ -19,6 +19,10 @@ whatif-shorts/output/
 whatif-shorts/logs/
 whatif-shorts/cache/
 whatifshorts-studio/outputs/
+anb-films-hindi/output/
+anb-films-hindi/logs/
+anb-films-hindi/cache/
+anb-films-hindi/kaggle_dataset/episode_spec.json
 
 # Secrets & credentials
 .env
