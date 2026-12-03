@@ -47,12 +47,13 @@ STORY_POOL = [
 ]
 
 SDXL_STYLE_PREFIX = (
-    "vibrant 2d indian animated kids cartoon film still, Chhota Bheem and Pixar storybook warmth, "
-    "clean cel shading, bright expressive cute characters, warm lighting, crisp dark outlines, wide cinematic shot, "
+    "richly detailed 2d indian village cartoon storybook illustration, KooKoo TV Hindi Kahaniya animated style, "
+    "expressive round-eyed Indian cartoon characters with dark mustaches or bright smiles, vibrant saturated colors, "
+    "intricate foreground props, stainless steel utensils, clay-tile brick cottages, warm lantern glow, wet puddle reflections, soft painterly shading, wide cinematic shot, "
 )
 NEG_PROMPT = (
     "text, letters, typography, watermark, logo, signature, photorealistic, realistic photo, photography, "
-    "3d render, cgi, blurry, fuzzy, abstract swirl, vortex, deformed face, extra limbs, mutated hands, ugly, scary horror"
+    "3d render, cgi, empty flat blank minimalist background, plain pastel vector, western suburban house, blurry, deformed face, extra limbs, mutated hands, ugly"
 )
 
 ALLOWED_SPEAKERS = ("narrator", "kid_hero", "kid_funny", "uncle", "elder_female")
@@ -69,10 +70,10 @@ ALLOWED_CAMERAS = {"zoom_in", "zoom_out", "pan_right", "pan_left"}
 ALLOWED_WEATHERS = {"rain", "sparkles", "petals", "sunbeams", "none"}
 
 DEFAULT_CAST = {
-    "kid_hero": "cheerful 9-year-old Indian village boy Chintu wearing bright yellow cotton kurta shirt and blue shorts, spiky black hair",
-    "kid_funny": "cute chubby 7-year-old Indian boy Babloo wearing red t-shirt and brown shorts with big joyful smile",
-    "uncle": "jolly mustached Indian uncle Raju Chacha wearing striped apron and orange gamcha scarf around neck",
-    "elder_female": "kind smiling elderly Indian village grandma in cream cotton saree with warm eyes",
+    "kid_hero": "cheerful 9-year-old Indian village boy Chintu with bright round eyes, spiky black hair, yellow cotton kurta shirt and blue shorts",
+    "kid_funny": "cute chubby 7-year-old Indian boy Babloo with bright round cheeks, red t-shirt and brown shorts smiling eagerly",
+    "uncle": "jolly mustached Indian village uncle Raju Chacha with tied red cloth turban pagdi on head, bright red shirt and green waist sash",
+    "elder_female": "kind smiling elderly Indian village grandma in cream cotton saree holding brass basket with warm expressive eyes",
 }
 
 
@@ -144,7 +145,7 @@ Return ONLY valid JSON:
   "title": "Catchy Hindi + Hinglish YT title under 85 chars | ANB Films",
   "thumb_title_hi": "बारिश में चटपटी चाउमीन!",
   "description": "2 engaging lines in Hindi/Hinglish + #ANBFilms #HindiStories #KidsStories #MoralStory",
-  "thumb_prompt": "22-30 word bright cheerful 2D Indian kids cartoon YouTube cover illustration showing main hero & core visual prop cleanly with open space at left/top for title, no text",
+  "thumb_prompt": "26-34 word richly detailed Indian Hindi Kahaniya cartoon cover illustration packing foreground food/props, expressive central character, colorful village cottages & rainy puddle reflections, keeping top-right sky uncluttered bright mist for title, no text",
   "cast": {{
     "kid_hero": "exact English appearance string",
     "kid_funny": "exact English appearance string",
@@ -205,7 +206,7 @@ CRITICAL STORYTELLING & LANGUAGE RULES:
 - EVERY scene MUST have 2 to 4 lively spoken lines (`lines`) totaling 34 to 44 Devanagari Hindi words per scene (~14-16 seconds spoken per scene, making the full 4-act movie ~8.5-10 minutes!).
 - Write ALL spoken `text` in natural, sweet, expressive PURE DEVANAGARI HINDI (`अरे वाह!`, `मज़ा आ गया!`, `चलो दोस्तों!`) suitable for Chhota Bheem style Indian kids voice acting! Write ALL numbers as Hindi words (e.g. `पाँच`, `दस`).
 - Alternate speakers naturally between `narrator`, `kid_hero`, `kid_funny`, `uncle`, `elder_female` so kids hear multiple fun characters talking!
-- `visual_prompt` MUST be 20 to 32 concrete English words matching what happens in those Hindi lines, explicitly naming character outfits from Cast Visual Bible, zero abstract words, NO text/letters inside image.
+- `visual_prompt` MUST be 24 to 36 concrete English words describing richly layered Indian village cartoon scenes: authentic Indian outfits from Cast Visual Bible, rich foreground props (steel bowls, food stalls, lanterns, umbrellas, clay pots, puddles), clay-tile mud-brick cottages behind, NO empty minimal backgrounds, NO text/letters inside image.
 
 Allowed enums:
 - speaker: {list(ALLOWED_SPEAKERS)}
@@ -397,14 +398,14 @@ def _sc(lines, vp, amb="village_day", sfx="none", cam="zoom_in", weather="none")
 # Full ~34-scene built-in Hindi episode (~1,240 words -> ~8.5-9 min!) for offline / fallback reliability
 BUILTIN_FALLBACK_STORY = {
     "title": "बारिश में चटपटी चाउमीन वाला और गाँव की मदद | ANB Films",
-    "thumb_title_hi": "बारिश में चटपटी चाउमीन!",
+    "thumb_title_hi": "बारिश में चटपटी चाउमीन वाला",
     "description": "पीपलपुर गाँव की ठंडी बारिश में राजू चाचा की गरमा-गरम चटपटी चाउमीन और चिंटू-बब्लू की दोस्ती की प्यारी कहानी!\nसब्सक्राइब करें ANB Films हर दिन नई हिंदी कहानियों के लिए! #ANBFilms #HindiStories #KidsStories",
-    "thumb_prompt": "Cheerful 9-year-old Indian boy in yellow kurta and chubby friend in red t-shirt smiling eagerly beside jolly mustached chowmein uncle tossing noodles in steaming wok under glowing yellow bulb in rain, open dark blue sky on left, no text",
+    "thumb_prompt": "Jolly mustached Indian uncle in red turban gamcha and bright red shirt tossing steaming colorful chowmein in huge black iron wok over glowing blue gas flames, foreground lined with stainless steel bowls of noodles, chopped purple onions, shredded orange carrots, green chilies and sauce bottles, wet rainy village street with tiled mud cottages and villagers eating noodles under black umbrella on wooden bench, bright soft misty upper-right sky, no text",
     "cast": DEFAULT_CAST,
     "speaker_names": SPEAKER_LABELS_HI,
     "scenes": [
         _sc([("narrator", "बहुत समय पहले की बात है, हरे-भरे पहाड़ों की गोद में पीपलपुर नाम का एक सुंदर और शांत गाँव बसा था।"), ("narrator", "यहाँ के लोग बड़े ही मिलनसार थे, और गाँव के बीचो-बीच खड़ा एक विशाल और पुराना पीपल का पेड़ सबकी शान था।")],
-            "Wide colorful Indian village पीपलपुर nestled beside green hills with huge spreading peepal tree in village square, smiling villagers and bright sky, 2d kids animation, no text", "village_day", "bell", "zoom_in", "sunbeams"),
+            "Wide richly detailed Indian village Peepalpur nestled beside lush green hills with terracotta clay-tile brick houses, wooden carts, towering peepal tree in square and warm sunlit mud path, Hindi Kahaniya illustration, no text", "village_day", "bell", "zoom_in", "sunbeams"),
         _sc([("narrator", "आज सुबह से ही मौसम बदला हुआ था। नीले आसमान पर धीरे-धीरे काले और रुई जैसे भारी बादल इकट्ठा होने लगे।"), ("narrator", "ठंडी-ठंडी हवा पेड़ों की पत्तियों को हिला रही थी और मिट्टी से प्यारी सौंधी खुशबू उठ रही थी।")],
             "Dark fluffy monsoon clouds gathering above green Indian village rooftops and swaying coconut and peepal trees, cool wind bending green grass, crisp cartoon art, no text", "village_day", "rain_thunder", "pan_right", "none"),
         _sc([("narrator", "जैसे ही शाम के चार बजे, पीपलपुर के छोटे स्कूल की बड़ी पीतल वाली घंटी ज़ोर से टन-टन बजी।"), ("kid_hero", "छुट्टी हो गई दोस्तों! अरे बब्लू, अपना बस्ता जल्दी बाँधो, बाहर देखो आसमान कितना काला हो गया है!")],

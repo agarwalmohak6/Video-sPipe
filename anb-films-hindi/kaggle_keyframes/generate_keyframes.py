@@ -153,6 +153,7 @@ clip_proc = CLIPProcessor.from_pretrained(cfg["clip_dir"])
 BAD_PENALTIES = [
     "abstract swirling paint texture without recognizable objects",
     "deformed distorted face mutated extra limbs",
+    "empty flat blank plain pastel vector background without scene detail",
     "large text letters words watermark banner overlay",
 ]
 print(f"[{cfg['gpu_label']}] Pipelines ready in {time.time()-t0:.1f}s ({len(cfg['jobs'])} jobs)", flush=True)
@@ -205,21 +206,21 @@ results = []
 for job in cfg["jobs"]:
     key = job["key"]
     t_j = time.time()
-    im_a = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 11, steps=8, gs=2.1)
+    im_a = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 11, steps=10, gs=2.4)
     sc_a = score_image(im_a, job["visual_prompt"])
     cands = [(sc_a["total"], "a", im_a, sc_a)]
 
     # Generate candidate B for hero/opener or when candidate A is borderline
     need_b = job.get("force_best_of_2", False) or (not sc_a["ok"]) or sc_a["pos_sim"] < 0.25
     if need_b:
-        im_b = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 59, steps=8, gs=2.3)
+        im_b = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 59, steps=10, gs=2.6)
         sc_b = score_image(im_b, job["visual_prompt"])
         cands.append((sc_b["total"], "b", im_b, sc_b))
 
     best_score = max(c[0] for c in cands)
     best_ok = any(c[3]["ok"] for c in cands)
     if (not best_ok) or best_score < 0.16:
-        im_c = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 777, steps=10, gs=2.5)
+        im_c = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 777, steps=12, gs=2.8)
         sc_c = score_image(im_c, job["visual_prompt"])
         cands.append((sc_c["total"], "c", im_c, sc_c))
 

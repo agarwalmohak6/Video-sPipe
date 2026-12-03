@@ -91,7 +91,11 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
     os.makedirs(cap_dir, exist_ok=True)
     sp_names = story_data.get("speaker_names") or {}
 
-    thumb_hi = html_lib.escape(story_data.get("thumb_title_hi") or "प्यारी गाँव की कहानी!")
+    thumb_raw = (story_data.get("thumb_title_hi") or "प्यारी गाँव की कहानी!").strip()
+    t_words = thumb_raw.split()
+    split_at = 2 if len(t_words) >= 4 else (1 if len(t_words) >= 2 else len(t_words))
+    hi_black = html_lib.escape(" ".join(t_words[:split_at]))
+    hi_red = html_lib.escape(" ".join(t_words[split_at:]))
     ep_title = html_lib.escape(story_data.get("title", "ANB Films Hindi Story").split("|")[0].strip())
 
     # 1) Render thumbnail, intro card, and outro card
@@ -100,7 +104,7 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
     outro_path = os.path.join(render_dir, "outro_card.png")
 
     scale_f = width / 1280.0
-    thumb_fs = int(round(68 * scale_f))
+    thumb_fs = int(round((58 if len(thumb_raw) > 24 else 66) * scale_f))
     cap_fs = int(round(32 * scale_f))
 
     base_css = f"""
@@ -117,28 +121,28 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
         browser = _launch_chrome(pw)
         page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
 
-        # Thumbnail HTML
+        # Thumbnail HTML (Kahaniya-style unobstructed full art + bright white feather top-right black+red Hindi headline)
+        red_span = f' <span class="red">{hi_red}</span>' if hi_red else ""
         page.set_content(f"""<!DOCTYPE html><html><head><style>{base_css}
         .wrap {{ position: relative; width: {width}px; height: {height}px;
                  background: url("{hero_uri}") center/cover no-repeat; }}
-        .scrim {{ position: absolute; inset: 0;
-                  background: linear-gradient(95deg, rgba(14,18,38,0.86) 0%, rgba(14,18,38,0.52) 48%, rgba(14,18,38,0.08) 100%); }}
-        .badge {{ position: absolute; top: {int(24*scale_f)}px; right: {int(24*scale_f)}px;
-                  width: {int(156*scale_f)}px; height: {int(156*scale_f)}px; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.55)); }}
-        .box {{ position: absolute; left: {int(48*scale_f)}px; top: 50%; transform: translateY(-50%); max-width: {int(width*0.56)}px; }}
-        .tag {{ display: inline-block; padding: {int(6*scale_f)}px {int(20*scale_f)}px; border-radius: 99px;
-                background: #FFC93C; color: #241405; font-weight: 800; font-size: {int(24*scale_f)}px;
-                border: {max(2, int(3*scale_f))}px solid #241405; margin-bottom: {int(16*scale_f)}px; }}
-        .hl {{ color: #FFE14D; font-weight: 800; font-size: {thumb_fs}px; line-height: 1.24;
-               text-shadow: 0 {int(5*scale_f)}px 0 #1E1004, 0 0 {int(18*scale_f)}px rgba(0,0,0,0.85); }}
-        .sub {{ margin-top: {int(16*scale_f)}px; color: #FFFFFF; font-weight: 700; font-size: {int(28*scale_f)}px;
-                background: rgba(255,95,95,0.92); display: inline-block; padding: {int(6*scale_f)}px {int(18*scale_f)}px;
-                border-radius: {int(14*scale_f)}px; border: {max(2, int(3*scale_f))}px solid #FFF; }}
-        </style></head><body><div class="wrap"><div class="scrim"></div>
+        .topglow {{ position: absolute; top: 0; left: 0; width: 100%; height: {int(height*0.26)}px;
+                    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.82) 54%, rgba(255,255,255,0) 100%);
+                    -webkit-mask-image: linear-gradient(90deg, transparent 22%, black 46%, black 100%);
+                    mask-image: linear-gradient(90deg, transparent 22%, black 46%, black 100%);
+                    pointer-events: none; }}
+        .badge {{ position: absolute; top: {int(16*scale_f)}px; left: {int(18*scale_f)}px;
+                  width: {int(108*scale_f)}px; height: {int(108*scale_f)}px;
+                  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.65)); }}
+        .toptitle {{ position: absolute; top: {int(16*scale_f)}px; right: {int(24*scale_f)}px;
+                     max-width: {int(width*0.76)}px; text-align: right; font-weight: 800;
+                     font-size: {thumb_fs}px; line-height: 1.14; color: #111111;
+                     text-shadow: 0 0 18px #FFF, 0 0 10px #FFF, 2px 2px 0 rgba(255,255,255,0.95), -2px -2px 0 rgba(255,255,255,0.95); }}
+        .toptitle .red {{ color: #DC1414; }}
+        </style></head><body><div class="wrap"><div class="topglow"></div>
         <img class="badge" src="{logo_uri}" />
-        <div class="box"><div class="tag">ANB FILMS • हिंदी कहानियाँ</div>
-        <div class="hl">{thumb_hi}</div>
-        <div class="sub">बच्चों की मज़ेदार कहानी</div></div></div></body></html>""")
+        <div class="toptitle">{hi_black}{red_span}</div>
+        </div></body></html>""")
         page.screenshot(path=thumb_path)
 
         # Studio Intro Card (3.5s)
@@ -211,22 +215,27 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
 
 
 def _make_rain_loop_clip(out_mov, width, height):
-    """Pre-render a seamless 2-second alpha rain streak loop clip once."""
+    """Pre-render a dual-layer 2-second monsoon rain streak loop clip once."""
     tmp_dir = os.path.join(os.path.dirname(out_mov), "rain_frames")
     os.makedirs(tmp_dir, exist_ok=True)
     n_frames = FPS * 2
     rng = random.Random(101)
-    drops = [
-        (rng.randint(0, width), rng.randint(0, height), rng.randint(18, 34), rng.randint(24, 38))
+    fg_drops = [
+        (rng.randint(0, width), rng.randint(0, height), rng.randint(24, 42), rng.randint(28, 42))
+        for _ in range(135)
+    ]
+    bg_drops = [
+        (rng.randint(0, width), rng.randint(0, height), rng.randint(12, 22), rng.randint(18, 28))
         for _ in range(95)
     ]
     for f_i in range(n_frames):
         im = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
-        for x0, y0, ln, spd in drops:
-            y = (y0 + f_i * spd) % (height + 40) - 20
-            x = (x0 - f_i * int(spd * 0.22)) % width
-            d.line([(x, y), (x - int(ln * 0.24), y + ln)], fill=(215, 238, 255, 115), width=2)
+        for drops, alpha, w_px in ((bg_drops, 75, 1), (fg_drops, 145, 2)):
+            for x0, y0, ln, spd in drops:
+                y = (y0 + f_i * spd) % (height + 48) - 24
+                x = (x0 - f_i * int(spd * 0.20)) % width
+                d.line([(x, y), (x - int(ln * 0.22), y + ln)], fill=(220, 240, 255, alpha), width=w_px)
         im.save(os.path.join(tmp_dir, f"r_{f_i:03d}.png"), "PNG")
 
     subprocess.run([
