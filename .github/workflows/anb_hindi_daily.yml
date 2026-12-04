@@ -53,6 +53,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Check secrets & daily slot
         id: gate
@@ -110,11 +112,18 @@ jobs:
           RES: ${{ inputs.res || '720p' }}
         run: |
           mkdir -p /tmp/anb_out
+          python3 anb_notify.py snapshot-history \
+            --history-path data/history.json \
+            --out /tmp/anb_hist_before.json
           ARGS=(run_story_daily.py --count "$RUN_COUNT" --res "$RES" --bundle-only)
           if [ -n "$CUSTOM_TOPIC" ]; then
             ARGS+=(--topic "$CUSTOM_TOPIC")
           fi
           python "${ARGS[@]}"
+          python3 anb_notify.py extract-new \
+            --before /tmp/anb_hist_before.json \
+            --after data/history.json \
+            --out /tmp/anb_hist_new.json
           RUN_DATE=$(python3 anb_notify.py latest-date --history-path data/history.json)
           echo "run_date=${RUN_DATE}" >> "$GITHUB_OUTPUT"
 
@@ -150,22 +159,37 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -- anb-films-hindi/kaggle_dataset/episode_spec.json || true
-          git add anb_daily_runs/ anb-films-hindi/data/history.json anb-films-hindi/generated_stories.md
-          if ! git diff --cached --quiet; then
-            git commit -m "ANB Films ${RUN_DATE} [skip ci]"
-            for attempt in 1 2 3; do
-              git pull --rebase --autostash origin main
-              if git push origin main; then
-                break
+          for attempt in 1 2 3; do
+            for p in anb-films-hindi/kaggle_dataset/episode_spec.json anb-films-hindi/data/history.json anb-films-hindi/generated_stories.md; do
+              if git ls-files --error-unmatch "$p" >/dev/null 2>&1; then
+                git checkout -- "$p"
+              else
+                rm -f "$p"
               fi
-              if [ "$attempt" -eq 3 ]; then
-                echo "::error::Failed to push ANB metadata after 3 attempts"
-                exit 1
-              fi
-              sleep 5
             done
-          fi
+            git fetch origin main
+            git pull --ff-only origin main
+            python3 anb-films-hindi/anb_notify.py merge-history \
+              --history-path anb-films-hindi/data/history.json \
+              --catalog-path anb-films-hindi/generated_stories.md \
+              --new-entries /tmp/anb_hist_new.json
+            git add anb_daily_runs/ anb-films-hindi/data/history.json anb-films-hindi/generated_stories.md
+            if git diff --cached --quiet; then
+              echo "No new changes to commit."
+              break
+            fi
+            git commit -m "ANB Films ${RUN_DATE} [skip ci]"
+            if git push origin main; then
+              break
+            fi
+            git reset --soft HEAD~1
+            git reset HEAD -- anb_daily_runs/ anb-films-hindi/data/history.json anb-films-hindi/generated_stories.md
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Failed to push ANB metadata after 3 attempts"
+              exit 1
+            fi
+            sleep 5
+          done
 
       - name: Send Completed email notification
         if: success() && steps.gate.outputs.should_run == 'true'

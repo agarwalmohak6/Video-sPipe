@@ -17,8 +17,8 @@ on:
           - "1"
           - "2"
   schedule:
-    - cron: "30 8 * * *"   # 14:00 IST (2:00 PM daily)
-    - cron: "30 14 * * *"  # 20:00 IST (8:00 PM daily)
+    - cron: "27 8 * * *"   # 13:57 IST (~2:00 PM IST daily, off-peak before :30 rush)
+    - cron: "27 14 * * *"  # 19:57 IST (~8:00 PM IST daily, off-peak before :30 rush)
 
 permissions:
   contents: write
@@ -45,6 +45,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Check secrets & daily slot
         id: gate
@@ -106,11 +108,18 @@ jobs:
           CUSTOM_TOPIC: ${{ inputs.topic }}
         run: |
           mkdir -p /tmp/whatif_out
+          python3 cloud_notify.py snapshot-history \
+            --history-path data/history.json \
+            --out /tmp/whatif_hist_before.json
           ARGS=(run_daily.py --count "$RUN_COUNT" --bundle-only)
           if [ -n "$CUSTOM_TOPIC" ]; then
             ARGS+=(--topic "$CUSTOM_TOPIC")
           fi
           python "${ARGS[@]}"
+          python3 cloud_notify.py extract-new \
+            --before /tmp/whatif_hist_before.json \
+            --after data/history.json \
+            --out /tmp/whatif_hist_new.json
           RUN_DATE=$(python3 cloud_notify.py latest-date --history-path data/history.json)
           echo "run_date=${RUN_DATE}" >> "$GITHUB_OUTPUT"
 
@@ -147,22 +156,37 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -- whatif-shorts/kaggle_dataset/episode_spec.json || true
-          git add daily_runs/ whatif-shorts/data/history.json whatif-shorts/generated_videos.md
-          if ! git diff --cached --quiet; then
-            git commit -m "Daily cloud run ${RUN_DATE} [skip ci]"
-            for attempt in 1 2 3; do
-              git pull --rebase --autostash origin main
-              if git push origin main; then
-                break
+          for attempt in 1 2 3; do
+            for p in whatif-shorts/kaggle_dataset/episode_spec.json whatif-shorts/data/history.json whatif-shorts/generated_videos.md; do
+              if git ls-files --error-unmatch "$p" >/dev/null 2>&1; then
+                git checkout -- "$p"
+              else
+                rm -f "$p"
               fi
-              if [ "$attempt" -eq 3 ]; then
-                echo "::error::Failed to push cloud outputs to main after 3 attempts"
-                exit 1
-              fi
-              sleep 5
             done
-          fi
+            git fetch origin main
+            git pull --ff-only origin main
+            python3 whatif-shorts/cloud_notify.py merge-history \
+              --history-path whatif-shorts/data/history.json \
+              --catalog-path whatif-shorts/generated_videos.md \
+              --new-entries /tmp/whatif_hist_new.json
+            git add daily_runs/ whatif-shorts/data/history.json whatif-shorts/generated_videos.md
+            if git diff --cached --quiet; then
+              echo "No new changes to commit."
+              break
+            fi
+            git commit -m "Daily cloud run ${RUN_DATE} [skip ci]"
+            if git push origin main; then
+              break
+            fi
+            git reset --soft HEAD~1
+            git reset HEAD -- daily_runs/ whatif-shorts/data/history.json whatif-shorts/generated_videos.md
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Failed to push cloud outputs to main after 3 attempts"
+              exit 1
+            fi
+            sleep 5
+          done
 
       - name: Send Completed email notification
         if: success() && steps.gate.outputs.should_run == 'true'

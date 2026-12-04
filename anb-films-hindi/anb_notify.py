@@ -162,6 +162,85 @@ def _write_gh_output(pairs):
             f.write(f"{k}={v}\n")
 
 
+def _entry_key(entry):
+    return (
+        str(entry.get("created_at", "")),
+        str(entry.get("file", "")),
+        str(entry.get("topic", "")),
+    )
+
+
+def snapshot_history(history_path, out_path):
+    """Persist pre-run story history entries so post-run merges avoid git conflicts."""
+    data = {"videos": []}
+    if history_path and os.path.exists(history_path):
+        with open(history_path) as f:
+            data = json.load(f)
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    with open(out_path, "w") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    return len(data.get("videos", []))
+
+
+def extract_new_entries(before_path, after_path, out_path):
+    """Extract story history entries added since ``before_path`` into ``out_path``."""
+    before_videos = []
+    if before_path and os.path.exists(before_path):
+        with open(before_path) as f:
+            before_videos = json.load(f).get("videos", [])
+    after_videos = []
+    if after_path and os.path.exists(after_path):
+        with open(after_path) as f:
+            after_videos = json.load(f).get("videos", [])
+
+    seen = {_entry_key(v) for v in before_videos}
+    added = [v for v in after_videos if _entry_key(v) not in seen]
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    with open(out_path, "w") as f:
+        json.dump({"videos": added}, f, ensure_ascii=False, indent=2)
+    return len(added)
+
+
+def merge_history(history_path, catalog_path, new_entries_path):
+    """Merge ``new_entries_path`` onto ``history_path`` and rebuild ``catalog_path``."""
+    base = {"videos": []}
+    if history_path and os.path.exists(history_path):
+        with open(history_path) as f:
+            base = json.load(f)
+    new_items = []
+    if new_entries_path and os.path.exists(new_entries_path):
+        with open(new_entries_path) as f:
+            new_items = json.load(f).get("videos", [])
+
+    videos = list(base.get("videos", []))
+    seen = {_entry_key(v) for v in videos}
+    merged_count = 0
+    for item in new_items:
+        k = _entry_key(item)
+        if k not in seen:
+            videos.append(item)
+            seen.add(k)
+            merged_count += 1
+
+    base["videos"] = videos
+    os.makedirs(os.path.dirname(os.path.abspath(history_path)), exist_ok=True)
+    with open(history_path, "w") as f:
+        json.dump(base, f, ensure_ascii=False, indent=2)
+
+    lines = ["# ANB Films — Generated Hindi Stories Log\n\n"]
+    for v in videos:
+        dur = v.get("duration_sec")
+        dur_str = f" ({int(dur // 60)}m {int(dur % 60):02d}s)" if dur else ""
+        desc = str(v.get("description", "")).replace("\n", " ")
+        lines.append(f"## {v.get('file', '')}{dur_str} — {v.get('title', '')}\n")
+        lines.append(f"- **Topic:** {v.get('topic', '')}\n")
+        lines.append(f"- **Created:** {v.get('created_at', '')}\n")
+        lines.append(f"- **Description:** {desc}\n\n")
+    with open(catalog_path, "w") as f:
+        f.writelines(lines)
+    return merged_count
+
+
 def main():
     ap = argparse.ArgumentParser(description="ANB Films Hindi cloud notification helper")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -187,6 +266,20 @@ def main():
     p_rc = sub.add_parser("write-rclone-conf")
     p_rc.add_argument("--out", required=True)
 
+    p_snap = sub.add_parser("snapshot-history")
+    p_snap.add_argument("--history-path", required=True)
+    p_snap.add_argument("--out", required=True)
+
+    p_ext = sub.add_parser("extract-new")
+    p_ext.add_argument("--before", required=True)
+    p_ext.add_argument("--after", required=True)
+    p_ext.add_argument("--out", required=True)
+
+    p_merge = sub.add_parser("merge-history")
+    p_merge.add_argument("--history-path", required=True)
+    p_merge.add_argument("--catalog-path", required=True)
+    p_merge.add_argument("--new-entries", required=True)
+
     args = ap.parse_args()
 
     if args.cmd == "should-skip-slot":
@@ -204,6 +297,21 @@ def main():
         remote = write_rclone_config(os.environ.get("RCLONE_GDRIVE_CONF", ""), args.out)
         print(remote)
         _write_gh_output({"remote": remote})
+        return
+
+    if args.cmd == "snapshot-history":
+        count = snapshot_history(args.history_path, args.out)
+        print(f"Snapshotted {count} story entries.")
+        return
+
+    if args.cmd == "extract-new":
+        count = extract_new_entries(args.before, args.after, args.out)
+        print(f"Extracted {count} new story entry(ies).")
+        return
+
+    if args.cmd == "merge-history":
+        count = merge_history(args.history_path, args.catalog_path, args.new_entries)
+        print(f"Merged {count} new story entry(ies) onto base history.")
         return
 
     if args.cmd == "send-email":
