@@ -358,8 +358,11 @@ def obtain_story_keyframes(story_data, cache_dir, env, proxy_cfg, refresh_kf=Fal
             "thumb_sdxl_prompt": story_data["thumb_sdxl_prompt"],
             "scenes": retry_scenes,
         }
-        r_ex = run_kaggle_keyframe_farm(retry_payload, env, os.path.join(cache_dir, "retry"), max_queue_mins=wait_mins, max_run_mins=14)
-        vision_select_and_audit(r_ex, story_data, proxy_cfg, winners_dir)
+        try:
+            r_ex = run_kaggle_keyframe_farm(retry_payload, env, os.path.join(cache_dir, "retry"), max_queue_mins=min(wait_mins, 20), max_run_mins=14)
+            vision_select_and_audit(r_ex, story_data, proxy_cfg, winners_dir)
+        except Exception as e:
+            print(f"ANB keyframe retry skipped (keeping Stage-1 keyframes): {str(e)[:90]}", flush=True)
 
     return winners_dir
 
@@ -501,8 +504,13 @@ def generate_one_story(
     if use_gpu and not smoke_test and kaggle_env.get("KAGGLE_API_TOKEN"):
         sig = hashlib.sha1(json.dumps([s["sdxl_prompt"] for s in story_data["scenes"]]).encode()).hexdigest()[:10]
         ep_cache = os.path.join(CACHE_DIR, f"{slugify(topic)}_{sig}")
-        keyframes_dir = obtain_story_keyframes(story_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf)
-        model_used = f"{model_used}+Kaggle2xT4"
+        try:
+            keyframes_dir = obtain_story_keyframes(story_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf)
+            model_used = f"{model_used}+Kaggle2xT4"
+        except Exception as e:
+            print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); falling back to 2D storybook vector engine!", flush=True)
+            keyframes_dir = None
+            model_used = f"{model_used}+VectorFallback"
 
     out_dir = os.path.join(BASE_DIR, "output")
     sr.render_story_video(story_data, audio_meta, keyframes_dir, ASSETS_DIR, WORK_DIR, out_dir, out_path, res=res)

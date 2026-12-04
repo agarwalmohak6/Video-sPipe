@@ -35,7 +35,7 @@ jobs:
     env:
       TZ: Asia/Kolkata
       WHATIF_OUTPUT_DIR: /tmp/whatif_out
-      WHATIF_KAGGLE_WAIT_MINS: "25"
+      WHATIF_KAGGLE_WAIT_MINS: "45"
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       GMAIL_USER: ${{ secrets.GMAIL_USER }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

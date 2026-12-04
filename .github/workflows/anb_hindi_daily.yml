@@ -43,7 +43,7 @@ jobs:
     env:
       TZ: Asia/Kolkata
       ANB_OUTPUT_DIR: /tmp/anb_out
-      ANB_KAGGLE_WAIT_MINS: "25"
+      ANB_KAGGLE_WAIT_MINS: "45"
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       GMAIL_USER: ${{ secrets.GMAIL_USER }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

@@ -511,17 +511,25 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
     kaggle_wait_mins = max(3, int(os.environ.get("WHATIF_KAGGLE_WAIT_MINS", "3") or "3"))
     used_local = False
     if force_local or not env.get("KAGGLE_API_TOKEN"):
-        extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
-        used_local = True
+        if os.path.exists(MPS_PYTHON):
+            extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
+            used_local = True
+        else:
+            print("No Kaggle token or local MPS GPU available — using 2D vector fallback.", flush=True)
+            return None
     else:
         try:
             extract_dir = run_kaggle_keyframe_farm(
                 spec_payload, env, dl_dir, max_queue_mins=kaggle_wait_mins, max_run_mins=15
             )
         except Exception as e:
-            print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); switching to Local Apple MPS GPU!", flush=True)
-            extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
-            used_local = True
+            if os.path.exists(MPS_PYTHON):
+                print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); switching to Local Apple MPS GPU!", flush=True)
+                extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
+                used_local = True
+            else:
+                print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); falling back to 2D vector engine!", flush=True)
+                return None
 
     bad_items = vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir)
 
@@ -562,28 +570,35 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
                 "thumb_sdxl_prompt": script_data["thumb_sdxl_prompt"],
                 "scenes": retry_scenes,
             }
-            if used_local:
-                retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
-            else:
-                try:
-                    retry_ex = run_kaggle_keyframe_farm(
-                        retry_spec, env, retry_dl, max_queue_mins=kaggle_wait_mins, max_run_mins=12
-                    )
-                except Exception:
+            try:
+                if used_local:
                     retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
-            retry_tmp_win = os.path.join(cache_dir, "retry_win")
-            vision_audit_and_select(
-                retry_ex,
-                {**script_data, "scenes": [script_data["scenes"][int(v[1:])] for v in key_map.values()]},
-                proxy_cfg,
-                retry_tmp_win,
-            )
-            if retry_hero and os.path.exists(os.path.join(retry_tmp_win, "hero.jpg")):
-                shutil.copy2(os.path.join(retry_tmp_win, "hero.jpg"), os.path.join(winners_dir, "hero.jpg"))
-            for rk, orig_k in key_map.items():
-                cand_f = os.path.join(retry_tmp_win, f"{rk}.jpg")
-                if os.path.exists(cand_f):
-                    shutil.copy2(cand_f, os.path.join(winners_dir, f"{orig_k}.jpg"))
+                else:
+                    try:
+                        retry_ex = run_kaggle_keyframe_farm(
+                            retry_spec, env, retry_dl, max_queue_mins=kaggle_wait_mins, max_run_mins=12
+                        )
+                    except Exception:
+                        if os.path.exists(MPS_PYTHON):
+                            retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
+                        else:
+                            retry_ex = None
+                if retry_ex:
+                    retry_tmp_win = os.path.join(cache_dir, "retry_win")
+                    vision_audit_and_select(
+                        retry_ex,
+                        {**script_data, "scenes": [script_data["scenes"][int(v[1:])] for v in key_map.values()]},
+                        proxy_cfg,
+                        retry_tmp_win,
+                    )
+                    if retry_hero and os.path.exists(os.path.join(retry_tmp_win, "hero.jpg")):
+                        shutil.copy2(os.path.join(retry_tmp_win, "hero.jpg"), os.path.join(winners_dir, "hero.jpg"))
+                    for rk, orig_k in key_map.items():
+                        cand_f = os.path.join(retry_tmp_win, f"{rk}.jpg")
+                        if os.path.exists(cand_f):
+                            shutil.copy2(cand_f, os.path.join(winners_dir, f"{orig_k}.jpg"))
+            except Exception as e:
+                print(f"Keyframe retry skipped (keeping Stage-1 keyframes): {str(e)[:90]}", flush=True)
 
     return winners_dir
 
@@ -693,9 +708,13 @@ def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, forc
         sig = hashlib.sha1(json.dumps([s["sdxl_prompt"] for s in script_data["scenes"]]).encode()).hexdigest()[:10]
         ep_cache = os.path.join(CACHE_DIR, f"{slugify(topic)}_{sig}")
         winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local)
-        shutil.copytree(winners_dir, kf_work_dir)
-        script_data["keyframes_dir"] = kf_work_dir
-        model_used = f"{model_used}+GPU-VisionQA"
+        if winners_dir:
+            shutil.copytree(winners_dir, kf_work_dir)
+            script_data["keyframes_dir"] = kf_work_dir
+            model_used = f"{model_used}+GPU-VisionQA"
+        else:
+            script_data["keyframes_dir"] = None
+            model_used = f"{model_used}+VectorFallback"
     else:
         script_data["keyframes_dir"] = None
 
