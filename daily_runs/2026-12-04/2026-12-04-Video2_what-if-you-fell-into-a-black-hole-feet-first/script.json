@@ -1,0 +1,495 @@
+{
+  "thumb_headline": [
+    "SPAGHETTI",
+    "BY A",
+    "BLACK HOLE"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie getting stretched into a long thin shape near a massive black hole.",
+  "title": "What If You Fell Into a Black Hole?",
+  "description": "Ever wondered what spaghettification feels like? It is much weirder than you think!\n\n#WhatIfShorts #Science #BlackHole #Space #Physics",
+  "scenes": [
+    {
+      "narration": "You would be stretched into a thin noodle of flesh before even touching the center.",
+      "visual_prompt": "2D flat cel-shaded cartoon, a person's body is vertically elongated and stretched very thin toward a dark circular center.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "black_hole": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "asteroid": "left",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon, a person's body is vertically elongated and stretched very thin toward a dark circular center, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Gravity pulls harder on your feet than your head near the dark void.",
+      "visual_prompt": "The cute cartoon guy in the orange hoodie floats vertically with his feet pointing toward a large black sphere in space.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "GRAVITY",
+      "props": [
+        {
+          "black_hole": "bottom",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.0
+        },
+        {
+          "arrow_flow": "center",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of The cute cartoon guy in the orange hoodie floats vertically with his feet pointing toward a large black sphere in space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "This difference in pull begins to stretch your body like a long piece of gum.",
+      "visual_prompt": "2D flat cel-shaded cartoon. A character's torso and limbs are vertically elongated and very thin. Dark space background.",
+      "bg": "space_void",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "STRETCHING",
+      "props": [
+        {
+          "black_hole": "bottom",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 6.9612929999999995
+        },
+        {
+          "loop_arrow": "right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 6.9612929999999995
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "STRETCH",
+        "from": 0,
+        "to": 50,
+        "suffix": "%",
+        "enter_word": "stretch",
+        "enter_time": 8.26
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon. A character's torso and limbs are vertically elongated and very thin. Dark space background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Your ankles and knees lengthen and snap as tidal forces grow trillions of times stronger.",
+      "visual_prompt": "2D flat cel-shaded cartoon of human legs stretching extremely long, knees and ankles distending, simple background, clean black outlines.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "SNAPPING",
+      "props": [
+        {
+          "lightning": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 10.507007
+        },
+        {
+          "arrow_flow": "bottom",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 10.507007
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon of human legs stretching extremely long, knees and ankles distending, simple background, clean black outlines, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "While you are being pulled apart, light bends into a glowing ring of fire.",
+      "visual_prompt": "A bright glowing orange and yellow ring of light circles around the dark center of the black hole.",
+      "bg": "space_void",
+      "camera": "pan_right",
+      "particles": "sparks",
+      "header_badge": "BENT LIGHT",
+      "props": [
+        {
+          "black_hole": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 15.342132
+        },
+        {
+          "fire": "bottom",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 15.342132
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A bright glowing orange and yellow ring of light circles around the dark center of the black hole, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Photons orbit the hole so perfectly that you see the back of your own head.",
+      "visual_prompt": "2D cel-shaded cartoon of a man standing before a black hole, looking forward at the back of his own head.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "PHOTON RING",
+      "props": [
+        {
+          "eye": "left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 18.872177
+        },
+        {
+          "loop_arrow": "center",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 18.872177
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of 2D cel-shaded cartoon of a man standing before a black hole, looking forward at the back of his own head, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "A friend watching from a distant rocket sees you slow down and freeze forever.",
+      "visual_prompt": "A small silver rocket ship drifts far away while the orange hoodie guy stays motionless near the black hole's edge.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "THE OBSERVER",
+      "props": [
+        {
+          "rocket": "top_left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 22.51322
+        },
+        {
+          "clock": "right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 22.51322
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A small silver rocket ship drifts far away while the orange hoodie guy stays motionless near the black hole's edge, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Your skin turns red and fades as your image sticks to the event horizon.",
+      "visual_prompt": "The cartoon guy turns a deep shade of red and becomes transparent as he floats against a dark curved line.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "REDSHIFT",
+      "props": [
+        {
+          "black_hole": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.079932
+        },
+        {
+          "moon_ghost": "right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.079932
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of The cartoon guy turns a deep shade of red and becomes transparent as he floats against a dark curved line, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "From your perspective, you fall faster and faster toward the tiny central point.",
+      "visual_prompt": "The cartoon guy in the orange hoodie plunges downward into a deep black tunnel at high speed.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "DESCENT",
+      "props": [
+        {
+          "black_hole": "bottom",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 29.433447
+        },
+        {
+          "arrow_flow": "center",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 29.433447
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "SPEED",
+        "from": 20,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "faster",
+        "enter_time": 30.64
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of The cartoon guy in the orange hoodie plunges downward into a deep black tunnel at high speed, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You see the entire future of the universe flash by in one single second.",
+      "visual_prompt": "The reflection in the eyes of the cartoon guy shows galaxies spinning and stars exploding rapidly against a dark background.",
+      "bg": "space_void",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "TIME DILATION",
+      "props": [
+        {
+          "eye": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 33.565579
+        },
+        {
+          "sun": "top_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 33.565579
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of The reflection in the eyes of the cartoon guy shows galaxies spinning and stars exploding rapidly against a dark background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Your body is now a stream of atoms falling into the crushing core.",
+      "visual_prompt": "A vertical line of small red and blue spheres descends into a deep black pit, representing the guy's atoms.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "ATOMIC",
+      "props": [
+        {
+          "atom": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 37.422336
+        },
+        {
+          "arrow_flow": "bottom",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 37.422336
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A vertical line of small red and blue spheres descends into a deep black pit, representing the guy's atoms, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You reach the singularity where density is infinite and space literally ends.",
+      "visual_prompt": "A tiny bright white dot sits in the middle of a completely black void with no other objects visible.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "SINGULARITY",
+      "props": [
+        {
+          "black_hole": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 40.561316000000005
+        },
+        {
+          "magnet": "bottom",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 40.561316000000005
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A tiny bright white dot sits in the middle of a completely black void with no other objects visible, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You are now a point of matter with no width, gone from existence.",
+      "visual_prompt": "A tiny white speck floating in a vast empty black void, flat 2D cartoon style, simple solid colors.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "GONE",
+      "props": [
+        {
+          "moon_ghost": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 44.52678100000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A tiny white speck floating in a vast empty black void, flat 2D cartoon style, simple solid colors, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Every part of you is crushed smaller than a grain of white sand.",
+      "visual_prompt": "Flat 2D cel-shaded cartoon, small pile of individual white sand grains, dark background, clean black outlines, simple solid colors.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "CRUSHED",
+      "props": [
+        {
+          "asteroid": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 47.73065900000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Flat 2D cel-shaded cartoon, small pile of individual white sand grains, dark background, clean black outlines, simple solid colors, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Black holes are terrifying. Follow WhatIfShorts for more what ifs.",
+      "visual_prompt": "The cartoon guy in his orange hoodie sits safely on a green grassy hill looking at a smartphone.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": "pollen",
+      "header_badge": "STAY SAFE",
+      "props": [
+        {
+          "phone": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.85129400000001
+        },
+        {
+          "mascot": "right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.85129400000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of The cartoon guy in his orange hoodie sits safely on a green grassy hill looking at a smartphone, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie getting stretched into a long thin shape near a massive black hole, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if you fell into a black hole feet first?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
