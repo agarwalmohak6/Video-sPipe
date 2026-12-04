@@ -46,14 +46,15 @@ STORY_POOL = [
     "Chintu, Babloo aur Purani Haveli ki Bhool-Bhulaiya mein Chhupa Khazana",
 ]
 
-SDXL_STYLE_PREFIX = (
-    "richly detailed 2d indian village cartoon storybook illustration, KooKoo TV Hindi Kahaniya animated style, "
-    "expressive round-eyed Indian cartoon characters with dark mustaches or bright smiles, vibrant saturated colors, "
-    "intricate foreground props, stainless steel utensils, clay-tile brick cottages, warm lantern glow, wet puddle reflections, soft painterly shading, wide cinematic shot, "
+SDXL_STYLE_SUFFIX = (
+    "vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, "
+    "expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, "
+    "clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark"
 )
 NEG_PROMPT = (
     "text, letters, typography, watermark, logo, signature, photorealistic, realistic photo, photography, "
-    "3d render, cgi, empty flat blank minimalist background, plain pastel vector, western suburban house, blurry, deformed face, extra limbs, mutated hands, ugly"
+    "3d render, cgi, empty flat blank minimalist background, plain pastel green hill, empty landscape without characters, "
+    "western suburban house, blurry, deformed face, extra limbs, mutated hands, ugly"
 )
 
 ALLOWED_SPEAKERS = ("narrator", "kid_hero", "kid_funny", "uncle", "elder_female")
@@ -68,6 +69,7 @@ ALLOWED_AMBIENCES = {"rain", "village_day", "mela_night", "sunset", "kitchen_siz
 ALLOWED_SFX = {"rain_thunder", "wok_sizzle", "bell", "laugh_pop", "magic_chime", "whoosh", "none"}
 ALLOWED_CAMERAS = {"zoom_in", "zoom_out", "pan_right", "pan_left"}
 ALLOWED_WEATHERS = {"rain", "sparkles", "petals", "sunbeams", "none"}
+ALLOWED_FX = {"rain", "aroma_swirl", "wok_flame_toss", "thunder_flash", "sparkles", "sunbeams", "petals", "none"}
 ALLOWED_ACTIONS = {"establishing", "talk", "walk", "push_cart", "cook_stir", "eat", "sleep", "help_bicycle", "wave"}
 
 DEFAULT_CAST = {
@@ -79,12 +81,9 @@ DEFAULT_CAST = {
 
 
 def compile_sdxl_prompt(visual_prompt, topic="", extra="", action="establishing"):
+    # Keep concrete subject, characters & props FIRST inside SDXL CLIP's 77-token priority window!
     clean = re.sub(r"\s+", " ", (visual_prompt or "").strip().strip("."))
-    if action and action != "establishing":
-        clean += ", empty uninhabited scenic village background with open clear dirt path at bottom for animated stage, no people, no humans, no figures"
-    if "no text" not in clean.lower():
-        clean += ", clean borderless illustration, no text, no letters"
-    return f"{SDXL_STYLE_PREFIX}{clean}"
+    return f"{clean}, {SDXL_STYLE_SUFFIX}"
 
 
 def _proxy_client(proxy_cfg):
@@ -210,7 +209,7 @@ CRITICAL STORYTELLING & LANGUAGE RULES:
 - EVERY scene MUST have 2 to 4 lively spoken lines (`lines`) totaling 34 to 44 Devanagari Hindi words per scene (~14-16 seconds spoken per scene, making the full 4-act movie ~8.5-10 minutes!).
 - Write ALL spoken `text` in natural, sweet, expressive PURE DEVANAGARI HINDI (`अरे वाह!`, `मज़ा आ गया!`, `चलो दोस्तों!`) suitable for Chhota Bheem style Indian kids voice acting! Write ALL numbers as Hindi words (e.g. `पाँच`, `दस`).
 - Alternate speakers naturally between `narrator`, `kid_hero`, `kid_funny`, `uncle`, `elder_female` so kids hear multiple fun characters talking!
-- `visual_prompt` MUST be 24 to 36 concrete English words describing richly layered Indian village cartoon scenes: authentic Indian outfits from Cast Visual Bible, rich foreground props (steel bowls, food stalls, lanterns, umbrellas, clay pots, puddles), clay-tile mud-brick cottages behind, NO empty minimal backgrounds, NO text/letters inside image.
+- `visual_prompt` (both at scene level AND per line inside `lines[]`) MUST be 22 to 34 concrete English words placing characters, interior/house/street setting, and props FIRST (matching exact Hindi line meaning: e.g. cozy village mud house interior with open blue door for indoor lines; glowing aroma steam wisps floating through doorway for smell lines; giant Peepal tree + glowing chowmein cart for stall lines; sizzling iron kadhai tossing noodles over blue flames for cooking lines). NO text/letters inside images.
 
 Allowed enums:
 - speaker: {list(ALLOWED_SPEAKERS)}
@@ -218,6 +217,7 @@ Allowed enums:
 - sfx: {sorted(ALLOWED_SFX)}
 - camera: {sorted(ALLOWED_CAMERAS)}
 - weather: {sorted(ALLOWED_WEATHERS)}
+- fx: {sorted(ALLOWED_FX)}
 - action: {sorted(ALLOWED_ACTIONS)}
 
 Return ONLY valid JSON:
@@ -225,10 +225,10 @@ Return ONLY valid JSON:
   "scenes": [
     {{
       "lines": [
-        {{"speaker": "narrator", "text": "सुहावने पीपलपुर गाँव में..."}},
-        {{"speaker": "kid_hero", "text": "अरे बब्लू, जल्दी चलो!"}}
+        {{"speaker": "narrator", "text": "सुहावने पीपलपुर गाँव में...", "visual_prompt": "Wide rainy Peepalpur village mud-brick house with clay tiles and open blue doorway framing pouring monsoon rain, no text", "camera": "zoom_in", "fx": "rain"}},
+        {{"speaker": "kid_hero", "text": "अरे बब्लू, बाहर देखो!", "visual_prompt": "Inside cozy Indian mud house with woven charpai cot and glowing lantern, Chintu in yellow kurta peeking outside window beside chubby Babloo in red shirt, no text", "camera": "pan_right", "fx": "rain"}}
       ],
-      "visual_prompt": "24-36 concrete English Indian village background words matching lines and ambience, no text",
+      "visual_prompt": "Cozy Indian mud-brick house interior with Chintu and Babloo watching rain outside open doorway, no text",
       "action": "talk",
       "characters": ["kid_hero", "kid_funny"],
       "ambience": "{act_info.get('ambience', 'village_day')}",
@@ -282,46 +282,120 @@ Return ONLY valid JSON: {{"scenes": [ ...same scene schema with lines, visual_pr
         return []
 
 
+def _infer_beat_fx(text, vp, weather, sfx, explicit_fx=None):
+    if explicit_fx in ALLOWED_FX:
+        return explicit_fx
+    txt = f"{text} {vp}".lower()
+    if any(k in txt for k in ("खुशबू", "महक", "aroma", "sniff", "scent", "swirl", "fragrant")):
+        return "aroma_swirl"
+    if any(k in txt for k in ("उछाल", "कड़ाही", "तड़का", "चाउमीन बना", "wok", "tossing", "toss", "flame", "sizzl", "भून")):
+        return "wok_flame_toss"
+    if sfx == "rain_thunder" or any(k in txt for k in ("बिजली", "गड़गड़", "thunder", "storm")):
+        return "thunder_flash"
+    if weather in ("rain", "sparkles", "sunbeams", "petals"):
+        return weather
+    return "none"
+
+
+def _vary_prompt_for_line(scene_vp, line_text, speaker, line_idx, n_lines):
+    """Give secondary lines a distinct expressive framing when an explicit line prompt isn't present."""
+    clean_base = re.sub(r",?\s*no text\s*$", "", (scene_vp or "").strip(), flags=re.IGNORECASE).strip(" ,.")
+    txt = line_text or ""
+    if any(k in txt for k in ("खुशबू", "महक", "सूँघ")):
+        return f"Expressive close-up inside room of characters smiling and sniffing glowing golden aromatic steam wisps drifting through doorway, {clean_base}"
+    if any(k in txt for k in ("उछाल", "कड़ाही", "कढ़ाई", "तड़का", "भून")):
+        return f"Dynamic close-up action shot over black iron wok on blue gas flames tossing golden chowmein noodles high into air with steam, {clean_base}"
+    if any(k in txt for k in ("कमरे", "अंदर", "घर", "खिड़की")):
+        return f"Warm interior of traditional Indian mud-brick house with woven charpai cot, oil lantern, clay pots and wooden window looking at monsoon rain, {clean_base}"
+    if n_lines > 1 and line_idx == 1:
+        who = speaker if speaker != "narrator" else "story characters"
+        return f"Medium animated close-up framing {who} with joyful expressive faces and vibrant props matching action, {clean_base}"
+    if n_lines > 1 and line_idx >= 2:
+        return f"Wide storybook reaction angle showing bustling Indian village courtyard and glowing foreground props, {clean_base}"
+    return clean_base
+
+
+def rebuild_beats(story_data):
+    """Flatten every scene's spoken lines into beat-by-beat shots (~75-100+ keyframes per story)."""
+    beats = []
+    cam_cycle = ("zoom_in", "pan_right", "zoom_out", "pan_left")
+    for s_i, sc in enumerate(story_data.get("scenes") or []):
+        lines = sc.get("lines") or []
+        n_l = len(lines)
+        for l_i, ln in enumerate(lines):
+            raw_vp = (ln.get("visual_prompt") or "").strip()
+            if not raw_vp or len(raw_vp.split()) < 8:
+                raw_vp = _vary_prompt_for_line(sc.get("visual_prompt", ""), ln.get("text", ""), ln.get("speaker", "narrator"), l_i, n_l)
+            cam = ln.get("camera") if ln.get("camera") in ALLOWED_CAMERAS else cam_cycle[len(beats) % len(cam_cycle)]
+            fx = _infer_beat_fx(ln.get("text", ""), raw_vp, sc.get("weather", "none"), sc.get("sfx", "none"), ln.get("fx"))
+            beats.append({
+                "key": f"b{len(beats):03d}",
+                "scene_idx": s_i,
+                "line_idx": l_i,
+                "sub_slice": [0.0, 1.0],
+                "hi_line": ln.get("text", ""),
+                "speaker": ln.get("speaker", "narrator"),
+                "visual_prompt": raw_vp,
+                "sdxl_prompt": compile_sdxl_prompt(raw_vp),
+                "ambience": sc.get("ambience", "village_day"),
+                "sfx": sc.get("sfx", "none") if l_i == 0 else "none",
+                "camera": cam,
+                "weather": sc.get("weather", "none"),
+                "fx": fx,
+                "characters": sc.get("characters") or [],
+            })
+    story_data["beats"] = beats
+    return beats
+
+
 def audit_story_visuals(story_data, proxy_cfg):
-    """Pre-GPU Director review ensuring every visual_prompt stays 100% locked to cast & story."""
+    """Pre-GPU Director review ensuring every visual_prompt stays 100% locked to cast & spoken Hindi beat."""
+    beats = story_data.get("beats") or rebuild_beats(story_data)
     if not proxy_cfg.get("MODEL_PROXY_API_KEY"):
         return story_data
     try:
         client = _proxy_client(proxy_cfg)
-        batch = [
-            {
-                "idx": i,
-                "hi_dialogue": " ".join(l["text"] for l in s["lines"]),
-                "visual_prompt": s["visual_prompt"],
-            }
-            for i, s in enumerate(story_data["scenes"])
-        ]
-        msg = (
-            "Audit these 2D cartoon visual prompts for an Indian kids story.\n"
-            f"Locked Cast: {json.dumps(story_data.get('cast', DEFAULT_CAST))}\n"
-            "Fix any `visual_prompt` that:\n"
-            "  1) ignores the action/objects in `hi_dialogue`, repeats another scene, or feels abstract;\n"
-            "  2) changes character outfit colors away from Locked Cast;\n"
-            "  3) requests any text/words/letters inside the image.\n"
-            "Return JSON ONLY: {\"fixes\": {\"<idx>\": \"improved 22-30 word concrete visual_prompt\"}} ({} if all good).\n\n"
-            + json.dumps(batch, ensure_ascii=False, indent=2)
-        )
-        r = client.chat.completions.create(
-            model="google/gemini-3-flash-preview",
-            messages=[{"role": "user", "content": msg}],
-            max_tokens=4096,
-        )
-        fixes = (_extract_json(r.choices[0].message.content) or {}).get("fixes", {})
+        cast_json = json.dumps(story_data.get("cast", DEFAULT_CAST))
+        # Audit in chunks of 30 beats so every beat prompt gets concrete review
         fixed = 0
-        for k, vp in fixes.items():
-            idx = int(k)
-            if 0 <= idx < len(story_data["scenes"]) and isinstance(vp, str) and len(vp.split()) >= 10:
-                story_data["scenes"][idx]["visual_prompt"] = vp.strip()
-                act_kind = story_data["scenes"][idx].get("action", "talk")
-                story_data["scenes"][idx]["sdxl_prompt"] = compile_sdxl_prompt(vp.strip(), action=act_kind)
-                fixed += 1
+        for off in range(0, len(beats), 30):
+            chunk = beats[off:off + 30]
+            batch = [
+                {"key": b["key"], "hi_dialogue": b["hi_line"], "visual_prompt": b["visual_prompt"], "fx": b["fx"]}
+                for b in chunk
+            ]
+            msg = (
+                "Audit these 2D Indian Hindi Kahaniya cartoon frame prompts (subject FIRST, character clothes from Cast Bible).\n"
+                f"Locked Cast: {cast_json}\n"
+                "Fix any `visual_prompt` where:\n"
+                "  1) it misses key house interior, doorway, aroma wisps, Peepal/banyan tree, chowmein cart, or flying noodles mentioned in `hi_dialogue`;\n"
+                "  2) it repeats another adjacent shot identically without changing framing/focus;\n"
+                "  3) it requests text/letters or changes cast clothing.\n"
+                "Return JSON ONLY: {\"fixes\": {\"<beat_key>\": {\"visual_prompt\": \"22-32 concrete English words with subject FIRST\", \"fx\": \"rain|aroma_swirl|wok_flame_toss|thunder_flash|sparkles|sunbeams|petals|none\"}}}\n\n"
+                + json.dumps(batch, ensure_ascii=False, indent=2)
+            )
+            try:
+                r = client.chat.completions.create(
+                    model="google/gemini-3-flash-preview",
+                    messages=[{"role": "user", "content": msg}],
+                    max_tokens=4096,
+                )
+                fixes = (_extract_json(r.choices[0].message.content) or {}).get("fixes", {})
+                by_k = {b["key"]: b for b in chunk}
+                for bk, fix_obj in fixes.items():
+                    if bk not in by_k:
+                        continue
+                    vp = fix_obj.get("visual_prompt") if isinstance(fix_obj, dict) else fix_obj
+                    if isinstance(vp, str) and len(vp.split()) >= 10:
+                        by_k[bk]["visual_prompt"] = vp.strip()
+                        by_k[bk]["sdxl_prompt"] = compile_sdxl_prompt(vp.strip())
+                        fixed += 1
+                    if isinstance(fix_obj, dict) and fix_obj.get("fx") in ALLOWED_FX:
+                        by_k[bk]["fx"] = fix_obj["fx"]
+            except Exception as e:
+                print(f"  Beat audit batch skipped: {str(e)[:90]}")
         if fixed:
-            print(f"Story Director refined {fixed} visual prompt(s) before Kaggle GPU run.")
+            print(f"Story Director refined {fixed} beat visual prompt(s) before Kaggle GPU run.")
     except Exception as e:
         print(f"  Visual prompt audit skipped: {str(e)[:100]}")
     return story_data
@@ -374,11 +448,18 @@ def sanitize_scene(sc, idx=0):
         spk = str(ln.get("speaker", "narrator")).strip().lower()
         if spk not in ALLOWED_SPEAKERS:
             spk = "narrator"
-        clean_lines.append({
+        item_ln = {
             "speaker": spk,
             "text": txt,
             "pause_after": float(ln.get("pause_after", 0.22)),
-        })
+        }
+        if isinstance(ln.get("visual_prompt"), str) and ln["visual_prompt"].strip():
+            item_ln["visual_prompt"] = ln["visual_prompt"].strip()
+        if ln.get("camera") in ALLOWED_CAMERAS:
+            item_ln["camera"] = ln["camera"]
+        if ln.get("fx") in ALLOWED_FX:
+            item_ln["fx"] = ln["fx"]
+        clean_lines.append(item_ln)
     if not clean_lines:
         clean_lines = [{"speaker": "narrator", "text": "गाँव में सब बच्चे बहुत खुश थे।", "pause_after": 0.25}]
 
@@ -417,19 +498,22 @@ def sanitize_story(raw_story, topic):
         raw_story.get("thumb_prompt")
         or "Cheerful Indian village cartoon boy and chubby friend smiling beside glowing street food stall in colorful rain, clean sky at left for title, no text"
     ).strip()
-    return {
+    story_obj = {
         "topic": topic,
         "title": str(raw_story.get("title") or f"{topic} | ANB Films").strip()[:95],
         "thumb_title_hi": str(raw_story.get("thumb_title_hi") or "प्यारी गाँव की कहानी!").strip(),
         "description": str(raw_story.get("description") or f"{topic}\n#ANBFilms #HindiStories #KidsStories #MoralStory").strip(),
         "cast": raw_story.get("cast") or DEFAULT_CAST,
         "speaker_names": raw_story.get("speaker_names") or SPEAKER_LABELS_HI,
+        "render_mode": "cinematic_fx",
         "thumb_prompt": thumb_prompt,
         "thumb_sdxl_prompt": compile_sdxl_prompt(thumb_prompt),
         "neg_prompt": NEG_PROMPT,
         "aspect": "16:9",
         "scenes": scenes,
     }
+    rebuild_beats(story_obj)
+    return story_obj
 
 
 def _sc(lines, vp, amb="village_day", sfx="none", cam="zoom_in", weather="none"):

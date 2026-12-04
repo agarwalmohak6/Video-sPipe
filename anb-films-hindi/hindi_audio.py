@@ -298,6 +298,7 @@ def synthesize_story_audio(story_data, work_dir, intro_dur=3.5, outro_dur=4.0):
 
     scene_windows = []
     scene_durations = []
+    line_windows = {}
     subtitles = []
     speaker_timeline = []
     sfx_events = [("magic_chime", 0.35)]
@@ -310,7 +311,8 @@ def synthesize_story_audio(story_data, work_dir, intro_dur=3.5, outro_dur=4.0):
         elif s_i > 0:
             sfx_events.append(("whoosh", max(0.0, sc_start - 0.05)))
 
-        for _, _, spk, _, dur, cues, env_24fps in by_scene[s_i]:
+        for _, l_i, spk, _, dur, cues, env_24fps in by_scene[s_i]:
+            line_windows[(s_i, l_i)] = (t_cursor, t_cursor + dur)
             speaker_timeline.append({
                 "scene_idx": s_i,
                 "start": round(t_cursor, 3),
@@ -329,6 +331,15 @@ def synthesize_story_audio(story_data, work_dir, intro_dur=3.5, outro_dur=4.0):
 
         scene_durations.append(round(t_cursor - sc_start, 3))
         scene_windows.append([round(sc_start, 3), round(t_cursor, 3)])
+
+    beat_windows = []
+    for b in story_data.get("beats") or []:
+        s_i = int(b.get("scene_idx", 0))
+        l_i = int(b.get("line_idx", 0))
+        t0, t1 = line_windows.get((s_i, l_i), tuple(scene_windows[s_i]))
+        f0, f1 = b.get("sub_slice") or (0.0, 1.0)
+        span = max(0.1, t1 - t0)
+        beat_windows.append([round(t0 + span * float(f0), 3), round(t0 + span * float(f1), 3)])
 
     total_dur = round(t_cursor + outro_dur, 3)
     sfx_events.append(("magic_chime", max(intro_dur, total_dur - outro_dur + 0.3)))
@@ -409,6 +420,7 @@ def synthesize_story_audio(story_data, work_dir, intro_dur=3.5, outro_dur=4.0):
         "total_dur": total_dur,
         "scene_durations": scene_durations,
         "scene_windows": scene_windows,
+        "beat_windows": beat_windows,
         "subtitles": subtitles,
         "speaker_timeline": speaker_timeline,
         "master_audio": final_audio,

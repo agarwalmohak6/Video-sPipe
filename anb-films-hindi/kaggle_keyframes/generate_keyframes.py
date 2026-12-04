@@ -96,7 +96,7 @@ scenes = spec["scenes"]
 n_gpus = torch.cuda.device_count()
 print("=" * 60, flush=True)
 print(f"ANB Films Keyframe Farm | Hardware: {n_gpus} x {torch.cuda.get_device_name(0) if n_gpus else 'CPU'}", flush=True)
-print(f"Episode : {spec.get('title')} ({len(scenes)} scenes @ {W_GEN}x{H_GEN})", flush=True)
+print(f"Episode : {spec.get('title')} ({len(spec.get('beats') or scenes)} visual shots @ {W_GEN}x{H_GEN})", flush=True)
 print("=" * 60, flush=True)
 
 t_dl = time.time()
@@ -209,20 +209,26 @@ for job in cfg["jobs"]:
     im_a = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 11, steps=10, gs=2.4)
     sc_a = score_image(im_a, job["visual_prompt"])
     cands = [(sc_a["total"], "a", im_a, sc_a)]
+    target_cands = max(1, int(job.get("force_cands", 2 if job.get("force_best_of_2", False) else 1)))
 
-    # Generate candidate B for hero/opener or when candidate A is borderline
-    need_b = job.get("force_best_of_2", False) or (not sc_a["ok"]) or sc_a["pos_sim"] < 0.25
+    # Generate candidate B for hero/retries or when candidate A is borderline
+    need_b = target_cands >= 2 or (not sc_a["ok"]) or sc_a["pos_sim"] < 0.25
     if need_b:
-        im_b = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 59, steps=10, gs=2.6)
+        im_b = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 59, steps=11, gs=2.6)
         sc_b = score_image(im_b, job["visual_prompt"])
         cands.append((sc_b["total"], "b", im_b, sc_b))
 
     best_score = max(c[0] for c in cands)
     best_ok = any(c[3]["ok"] for c in cands)
-    if (not best_ok) or best_score < 0.16:
+    if target_cands >= 3 or (not best_ok) or best_score < 0.18:
         im_c = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 777, steps=12, gs=2.8)
         sc_c = score_image(im_c, job["visual_prompt"])
         cands.append((sc_c["total"], "c", im_c, sc_c))
+
+    if target_cands >= 4:
+        im_d = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 1313, steps=13, gs=2.9)
+        sc_d = score_image(im_d, job["visual_prompt"])
+        cands.append((sc_d["total"], "d", im_d, sc_d))
 
     cands.sort(key=lambda x: x[0], reverse=True)
     saved_files = []
@@ -256,9 +262,12 @@ if not spec.get("skip_hero", False):
             "visual_prompt": spec.get("thumb_prompt") or spec.get("title", ""),
             "base_seed": int(spec.get("seed", 5200)) + 9000,
             "force_best_of_2": True,
+            "force_cands": 4,
         }
     )
-for i, sc in enumerate(scenes):
+# Support beat-level frames ("beats" list) cleanly, falling back to scene-level frames if absent
+items_for_gpu = spec.get("beats") or scenes
+for i, sc in enumerate(items_for_gpu):
     key = sc.get("key") or f"s{i:02d}"
     jobs.append(
         {
@@ -266,7 +275,8 @@ for i, sc in enumerate(scenes):
             "sdxl_prompt": sc.get("sdxl_prompt") or sc.get("visual_prompt") or "",
             "visual_prompt": sc.get("visual_prompt") or "",
             "base_seed": int(spec.get("seed", 5200)) + i * 101,
-            "force_best_of_2": bool(sc.get("force_best_of_2", i < 3)),
+            "force_best_of_2": bool(sc.get("force_best_of_2", i < 6)),
+            "force_cands": int(sc.get("force_cands", 2 if i < 6 else 1)),
         }
     )
 
@@ -343,11 +353,12 @@ for item in all_manifests:
         winner_imgs.append(Image.open(top_f).convert("RGB"))
 
 if winner_imgs:
-    cols = min(4, len(winner_imgs))
-    rows = math.ceil(len(winner_imgs) / cols)
+    sample = winner_imgs if len(winner_imgs) <= 24 else winner_imgs[::max(1, len(winner_imgs) // 24)][:24]
+    cols = min(4, len(sample))
+    rows = math.ceil(len(sample) / cols)
     tw, th = 480, 270
     grid = Image.new("RGB", (cols * tw + (cols + 1) * 8, rows * th + (rows + 1) * 8), (20, 22, 32))
-    for i, im in enumerate(winner_imgs):
+    for i, im in enumerate(sample):
         r, c = divmod(i, cols)
         grid.paste(im.resize((tw, th), Image.LANCZOS), (c * tw + (c + 1) * 8, r * th + (r + 1) * 8))
     grid.save(os.path.join(OUT_DIR, "keyframes_contact.jpg"), quality=90)

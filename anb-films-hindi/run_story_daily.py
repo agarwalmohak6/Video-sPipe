@@ -183,7 +183,13 @@ def run_kaggle_keyframe_farm(spec_payload, env, download_dir, max_queue_mins=25,
     rk_out = (rk.stdout or "").strip()
     print(rk_out)
     if rk.returncode != 0:
-        raise RuntimeError(f"Kernel push failed for {kn_id}")
+        time.sleep(12)
+        print(f"Retrying ANB Kernel push ({kn_id})...")
+        rk = _run_cli(["kaggle", "kernels", "push", "-p", KERNEL_DIR], env)
+        rk_out = (rk.stdout or "").strip()
+        print(rk_out)
+        if rk.returncode != 0:
+            raise RuntimeError(f"Kernel push failed for {kn_id}")
 
     m_slug = re.search(r"kaggle\.com/code/([a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+)", rk_out)
     if m_slug:
@@ -238,7 +244,7 @@ def vision_select_and_audit(extract_dir, story_data, proxy_cfg, winners_dir):
     with open(os.path.join(extract_dir, "manifest.json")) as f:
         manifest = json.load(f)
 
-    by_key = {sc["key"]: sc for sc in story_data["scenes"]}
+    by_key = {b["key"]: b for b in (story_data.get("beats") or story_data["scenes"])}
     has_vision = bool(proxy_cfg.get("MODEL_PROXY_API_KEY"))
     client = sd._proxy_client(proxy_cfg) if has_vision else None
     retry_candidates = []
@@ -251,19 +257,20 @@ def vision_select_and_audit(extract_dir, story_data, proxy_cfg, winners_dir):
         need_retry = False
         better_p = None
 
-        # Always Vision-inspect hero, dual-candidate scenes, or borderline CLIP scenes (<0.25)
-        check_with_llm = has_vision and (
-            key == "hero" or len(cands) > 1 or cands[0].get("pos_sim", 1.0) < 0.25
-        )
+        # Strictly Vision-inspect EVERY beat (and hero cover) against its exact Hindi spoken line
+        check_with_llm = has_vision and bool(cands)
         if check_with_llm and cands:
-            sc_obj = by_key.get(key)
-            context = story_data["title"] if key == "hero" else " ".join(l["text"] for l in sc_obj["lines"])
+            sc_obj = by_key.get(key) or {}
+            context = story_data["title"] if key == "hero" else (sc_obj.get("hi_line") or " ".join(l["text"] for l in sc_obj.get("lines", [])))
+            intended_vp = story_data["thumb_prompt"] if key == "hero" else sc_obj.get("visual_prompt", "")
             b64_imgs = [_img_b64(os.path.join(extract_dir, c["file"])) for c in cands[:2]]
             content = [{"type": "text", "text": (
-                f"Kids cartoon frame check for story line: \"{context}\"\n"
-                "Pick best clean 2D Indian storybook cartoon frame (index 0 or 1). "
-                "Set retry=true ONLY if score<=4 (mutated faces, abstract smudge, completely wrong setting, or garbled letters). "
-                "If retry=true provide a clean 24-word English visual_prompt in better_prompt.\n"
+                f"Kids 2D Hindi Kahaniya frame QA for Hindi spoken line: \"{context}\"\n"
+                f"Intended visual description: \"{intended_vp}\"\n"
+                "Pick best frame index (0 or 1). Score 1-10 strictly on:\n"
+                "  1) Visual matches exact story setting (house room vs village lane vs Peepal tree cart) and props (woks, flying noodles, steam aroma swirls, rain);\n"
+                "  2) Expressive Gomu-Toons / Kahaniya style characters present cleanly with NO deformed limbs/faces, NO random text/letters, NO empty green hills.\n"
+                "Set retry=true if score <= 6 OR key story object is missing. If retry=true provide a better 24-32 word subject-first English prompt in better_prompt.\n"
                 'Return JSON ONLY: {"best_idx":0,"score":int,"retry":bool,"better_prompt":str}'
             )}]
             for b in b64_imgs:
@@ -278,14 +285,14 @@ def vision_select_and_audit(extract_dir, story_data, proxy_cfg, winners_dir):
                 idx_pick = int(res.get("best_idx", 0))
                 if 0 <= idx_pick < len(cands):
                     best_file = cands[idx_pick]["file"]
-                score = int(res.get("score", 8))
-                need_retry = bool(res.get("retry", False)) and score <= 4
+                score = int(res.get("score", 7))
+                need_retry = bool(res.get("retry", False)) or score <= 6
                 better_p = res.get("better_prompt")
             except Exception:
                 pass
         return key, best_file, score, need_retry, better_p
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         for key, bf, sc_val, retry_flag, bp in pool.map(check_item, manifest["items"]):
             shutil.copy2(os.path.join(extract_dir, bf), os.path.join(winners_dir, f"{key}.jpg"))
             if retry_flag:
@@ -295,8 +302,9 @@ def vision_select_and_audit(extract_dir, story_data, proxy_cfg, winners_dir):
 
 
 def obtain_story_keyframes(story_data, cache_dir, env, proxy_cfg, refresh_kf=False):
+    beats = story_data.get("beats") or sd.rebuild_beats(story_data)
     winners_dir = os.path.join(cache_dir, "winners")
-    expected = ["hero"] + [sc["key"] for sc in story_data["scenes"]]
+    expected = ["hero"] + [b["key"] for b in beats]
     if not refresh_kf and all(os.path.exists(os.path.join(winners_dir, f"{k}.jpg")) for k in expected):
         print(f"Using cached keyframes -> {winners_dir}")
         return winners_dir
@@ -305,7 +313,7 @@ def obtain_story_keyframes(story_data, cache_dir, env, proxy_cfg, refresh_kf=Fal
     if os.path.exists(dl_dir):
         shutil.rmtree(dl_dir)
 
-    wait_mins = max(15, int(os.environ.get("ANB_KAGGLE_WAIT_MINS", "25") or "25"))
+    wait_mins = max(15, int(os.environ.get("ANB_KAGGLE_WAIT_MINS", "45") or "45"))
     spec_sig = hashlib.sha1(f"{story_data['title']}_{time.time()}".encode()).hexdigest()[:12]
     payload = {
         "topic": story_data["topic"],
@@ -315,6 +323,14 @@ def obtain_story_keyframes(story_data, cache_dir, env, proxy_cfg, refresh_kf=Fal
         "thumb_prompt": story_data["thumb_prompt"],
         "thumb_sdxl_prompt": story_data["thumb_sdxl_prompt"],
         "neg_prompt": story_data["neg_prompt"],
+        "beats": [
+            {
+                "key": b["key"],
+                "visual_prompt": b["visual_prompt"],
+                "sdxl_prompt": b["sdxl_prompt"],
+            }
+            for b in beats
+        ],
         "scenes": [
             {
                 "key": sc["key"],
@@ -324,14 +340,14 @@ def obtain_story_keyframes(story_data, cache_dir, env, proxy_cfg, refresh_kf=Fal
             for sc in story_data["scenes"]
         ],
     }
-    extract_dir = run_kaggle_keyframe_farm(payload, env, dl_dir, max_queue_mins=wait_mins, max_run_mins=20)
+    extract_dir = run_kaggle_keyframe_farm(payload, env, dl_dir, max_queue_mins=wait_mins, max_run_mins=40)
     bad = vision_select_and_audit(extract_dir, story_data, proxy_cfg, winners_dir)
 
     if bad:
-        to_retry = sorted(bad, key=lambda x: x[2])[:6]
-        print(f"Retrying {len(to_retry)} Vision-flagged scene(s) on Kaggle...", flush=True)
-        by_key = {sc["key"]: sc for sc in story_data["scenes"]}
-        retry_scenes = []
+        to_retry = sorted(bad, key=lambda x: x[2])[:18]
+        print(f"Retrying {len(to_retry)} Vision-flagged beat frame(s) on Kaggle...", flush=True)
+        by_key = {b["key"]: b for b in beats}
+        retry_beats = []
         retry_hero = False
         for k, bp, _ in to_retry:
             if k == "hero":
@@ -343,11 +359,12 @@ def obtain_story_keyframes(story_data, cache_dir, env, proxy_cfg, refresh_kf=Fal
                 if bp:
                     by_key[k]["visual_prompt"] = bp
                     by_key[k]["sdxl_prompt"] = sd.compile_sdxl_prompt(bp)
-                retry_scenes.append({
+                retry_beats.append({
                     "key": k,
                     "visual_prompt": by_key[k]["visual_prompt"],
                     "sdxl_prompt": by_key[k]["sdxl_prompt"],
                     "force_best_of_2": True,
+                    "force_cands": 2,
                 })
         retry_payload = {
             **payload,
@@ -356,10 +373,11 @@ def obtain_story_keyframes(story_data, cache_dir, env, proxy_cfg, refresh_kf=Fal
             "skip_hero": (not retry_hero),
             "thumb_prompt": story_data["thumb_prompt"],
             "thumb_sdxl_prompt": story_data["thumb_sdxl_prompt"],
-            "scenes": retry_scenes,
+            "beats": retry_beats,
+            "scenes": retry_beats,
         }
         try:
-            r_ex = run_kaggle_keyframe_farm(retry_payload, env, os.path.join(cache_dir, "retry"), max_queue_mins=min(wait_mins, 20), max_run_mins=14)
+            r_ex = run_kaggle_keyframe_farm(retry_payload, env, os.path.join(cache_dir, "retry"), max_queue_mins=min(wait_mins, 30), max_run_mins=20)
             vision_select_and_audit(r_ex, story_data, proxy_cfg, winners_dir)
         except Exception as e:
             print(f"ANB keyframe retry skipped (keeping Stage-1 keyframes): {str(e)[:90]}", flush=True)
@@ -395,6 +413,7 @@ def enforce_duration_bounds(story_data, proxy_cfg, offline=False, min_sec=MIN_DU
             story_data["scenes"].insert(insert_idx + j, sd.sanitize_scene(raw_sc, insert_idx + j))
         for i, sc in enumerate(story_data["scenes"]):
             sc["key"] = f"s{i:02d}"
+        sd.rebuild_beats(story_data)
         meta = ha.synthesize_story_audio(story_data, WORK_DIR)
 
     if meta["total_dur"] > max_sec and len(story_data["scenes"]) > 12:
@@ -403,6 +422,7 @@ def enforce_duration_bounds(story_data, proxy_cfg, offline=False, min_sec=MIN_DU
             story_data["scenes"].pop(-2)
             for i, sc in enumerate(story_data["scenes"]):
                 sc["key"] = f"s{i:02d}"
+            sd.rebuild_beats(story_data)
             meta = ha.synthesize_story_audio(story_data, WORK_DIR)
 
     return story_data, meta
@@ -461,6 +481,7 @@ def publish_anb_metadata_to_github(date_str, story_tag, story_data, sub_name):
 def generate_one_story(
     topic_override=None,
     use_gpu=True,
+    require_gpu=False,
     refresh_kf=False,
     res="720p",
     push_github=True,
@@ -502,15 +523,19 @@ def generate_one_story(
 
     keyframes_dir = None
     if use_gpu and not smoke_test and kaggle_env.get("KAGGLE_API_TOKEN"):
-        sig = hashlib.sha1(json.dumps([s["sdxl_prompt"] for s in story_data["scenes"]]).encode()).hexdigest()[:10]
+        sig = hashlib.sha1(json.dumps([b["sdxl_prompt"] for b in (story_data.get("beats") or story_data["scenes"])]).encode()).hexdigest()[:10]
         ep_cache = os.path.join(CACHE_DIR, f"{slugify(topic)}_{sig}")
         try:
             keyframes_dir = obtain_story_keyframes(story_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf)
-            model_used = f"{model_used}+Kaggle2xT4"
+            model_used = f"{model_used}+Kaggle2xT4-Beats"
         except Exception as e:
+            if require_gpu:
+                raise RuntimeError(f"ANB Kaggle GPU keyframe generation failed (--require-gpu set): {e}") from e
             print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); falling back to 2D storybook vector engine!", flush=True)
             keyframes_dir = None
             model_used = f"{model_used}+VectorFallback"
+    elif require_gpu and not smoke_test:
+        raise RuntimeError("Missing KAGGLE_API_TOKEN for ANB Films (--require-gpu set).")
 
     out_dir = os.path.join(BASE_DIR, "output")
     sr.render_story_video(story_data, audio_meta, keyframes_dir, ASSETS_DIR, WORK_DIR, out_dir, out_path, res=res)
@@ -551,6 +576,7 @@ if __name__ == "__main__":
     ap.add_argument("--topic", type=str, default=None)
     ap.add_argument("--res", choices=("720p", "1080p"), default=os.environ.get("ANB_RES", "720p"))
     ap.add_argument("--no-gpu", action="store_true")
+    ap.add_argument("--require-gpu", action="store_true", help="Abort instead of using offline vector fallback if Kaggle fails")
     ap.add_argument("--refresh-kf", action="store_true")
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--bundle-only", action="store_true")
@@ -564,6 +590,7 @@ if __name__ == "__main__":
             generate_one_story(
                 topic_override=(args.topic if i == 0 else None),
                 use_gpu=(not args.no_gpu),
+                require_gpu=args.require_gpu,
                 refresh_kf=args.refresh_kf,
                 res=args.res,
                 push_github=(not args.no_push and not args.bundle_only),

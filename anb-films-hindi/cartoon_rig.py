@@ -143,6 +143,70 @@ def _draw_mouth(draw, mx, my, mouth_level, mood="happy"):
         draw.chord([mx - open_w + 5, my + 2, mx + open_w - 5, my + open_h - 1], start=0, end=180, fill=(238, 108, 122, 255))
 
 
+def _draw_character_head(d, hx, hy, pal, mouth_level=0.0, is_blink=False, speaking=False, mood="happy"):
+    """Draw shared Indian cartoon head, ears, hair/turban, eyes, mouth, and mustache."""
+    d.ellipse([hx - 64, hy - 8, hx - 44, hy + 20], fill=pal["skin_shadow"], outline=INK, width=4)
+    d.ellipse([hx + 44, hy - 8, hx + 64, hy + 20], fill=pal["skin_shadow"], outline=INK, width=4)
+    if pal.get("bun"):
+        d.ellipse([hx - 68, hy - 28, hx - 30, hy + 10], fill=pal["hair"], outline=INK, width=4)
+    d.ellipse([hx - 54, hy - 56, hx + 54, hy + 54], fill=pal["skin"], outline=INK, width=5)
+
+    if pal.get("blush"):
+        d.ellipse([hx - 40, hy + 12, hx - 20, hy + 24], fill=(246, 146, 146, 140))
+        d.ellipse([hx + 22, hy + 12, hx + 42, hy + 24], fill=(246, 146, 146, 140))
+
+    if pal.get("turban"):
+        tc = pal["turban"]
+        d.chord([hx - 60, hy - 82, hx + 60, hy - 10], start=175, end=365, fill=tc, outline=INK, width=5)
+        d.arc([hx - 48, hy - 66, hx + 46, hy - 22], start=190, end=350, fill=INK, width=3)
+        d.arc([hx - 38, hy - 78, hx + 36, hy - 34], start=190, end=350, fill=INK, width=3)
+    else:
+        d.chord([hx - 56, hy - 68, hx + 56, hy - 10], start=180, end=360, fill=pal["hair"], outline=INK, width=5)
+
+    brow_lift = -4 if (speaking or mood == "excited") else (3 if mood == "worried" else 0)
+    look_off = 3.0
+    d.arc([hx - 38 + look_off, hy - 26 + brow_lift, hx - 6 + look_off, hy - 12 + brow_lift], start=190, end=350, fill=pal["hair"], width=5)
+    d.arc([hx + 6 + look_off, hy - 26 + brow_lift, hx + 38 + look_off, hy - 12 + brow_lift], start=190, end=350, fill=pal["hair"], width=5)
+
+    _draw_eye(d, int(hx - 21 + look_off), hy - 4, blink=is_blink, look_x=2.5, mood=mood)
+    _draw_eye(d, int(hx + 21 + look_off), hy - 4, blink=is_blink, look_x=2.5, mood=mood)
+    d.arc([hx - 4 + look_off, hy + 5, hx + 8 + look_off, hy + 18], start=290, end=90, fill=INK, width=3)
+
+    my = hy + 30
+    _draw_mouth(d, int(hx + look_off), my, mouth_level, mood=mood)
+    if pal.get("mustache"):
+        mc = pal["hair"]
+        mx = hx + look_off
+        d.chord([mx - 24, my - 13, mx + 2, my - 1], start=175, end=365, fill=mc, outline=INK, width=3)
+        d.chord([mx - 2, my - 13, mx + 24, my - 1], start=175, end=365, fill=mc, outline=INK, width=3)
+
+
+def render_speaker_portrait(char_key, t, mouth_level=0.0, size=116, border_rgb=(255, 201, 60)):
+    """Render an audio-synced talking/blinking circular portrait medallion for full-screen scenes."""
+    pal = CHARACTER_PALETTES.get(char_key, CHARACTER_PALETTES["kid_hero"])
+    cw, ch = 220, 220
+    im = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+
+    cx, cy = cw // 2, ch // 2
+    d.ellipse([6, 6, cw - 6, ch - 6], fill=(24, 30, 52, 235), outline=(*border_rgb, 255), width=8)
+    d.ellipse([16, 16, cw - 16, ch - 16], fill=(42, 62, 108, 220))
+
+    bob_y = math.sin(t * 5.2) * -3.0
+    is_blink = ((t + (hash(char_key) % 7) * 0.41) % 3.4) < 0.14
+    d.rounded_rectangle([cx - 50, 152 + bob_y, cx + 50, 212], radius=22, fill=pal["shirt"], outline=INK, width=4)
+    if pal.get("sash"):
+        d.rectangle([cx - 26, 152 + bob_y, cx - 10, 210], fill=pal["sash"], outline=INK, width=2)
+    d.rounded_rectangle([cx - 14, 134 + bob_y, cx + 14, 164 + bob_y], radius=8, fill=pal["skin_shadow"], outline=INK, width=4)
+    _draw_character_head(d, cx, int(104 + bob_y), pal, mouth_level=mouth_level, is_blink=is_blink, speaking=True)
+
+    # Mask cleanly to circular outer badge
+    mask = Image.new("L", (cw, ch), 0)
+    ImageDraw.Draw(mask).ellipse([6, 6, cw - 6, ch - 6], fill=255)
+    im.putalpha(Image.composite(im.getchannel("A"), Image.new("L", (cw, ch), 0), mask))
+    return im.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def _draw_eye(draw, ex, ey, blink=False, look_x=2.0, mood="happy"):
     # Warm Indian-cartoon almond oval eye with smaller natural iris & soft upper eyelid
     if blink or mood == "sleeping":
@@ -285,44 +349,7 @@ def render_character_sprite(
     head_tilt = math.sin(t * 5.0) * 3.5 if speaking else math.sin(t * 2.0) * 1.2
     hx, hy = cx, int(134 + bob_y + abs(head_tilt) * 0.4)
     d.rounded_rectangle([hx - 15, hy + 38, hx + 15, sh_y + 12], radius=8, fill=pal["skin_shadow"], outline=INK, width=4)
-    d.ellipse([hx - 64, hy - 8, hx - 44, hy + 20], fill=pal["skin_shadow"], outline=INK, width=4)
-    d.ellipse([hx + 44, hy - 8, hx + 64, hy + 20], fill=pal["skin_shadow"], outline=INK, width=4)
-    if pal.get("bun"):
-        d.ellipse([hx - 68, hy - 28, hx - 30, hy + 10], fill=pal["hair"], outline=INK, width=4)
-    d.ellipse([hx - 54, hy - 56, hx + 54, hy + 54], fill=pal["skin"], outline=INK, width=5)
-
-    # Blush on kids' cheeks
-    if pal.get("blush"):
-        d.ellipse([hx - 40, hy + 12, hx - 20, hy + 24], fill=(246, 146, 146, 140))
-        d.ellipse([hx + 22, hy + 12, hx + 42, hy + 24], fill=(246, 146, 146, 140))
-
-    # Hair or Village Turban Pagdi
-    if pal.get("turban"):
-        tc = pal["turban"]
-        d.chord([hx - 60, hy - 82, hx + 60, hy - 10], start=175, end=365, fill=tc, outline=INK, width=5)
-        d.arc([hx - 48, hy - 66, hx + 46, hy - 22], start=190, end=350, fill=INK, width=3)
-        d.arc([hx - 38, hy - 78, hx + 36, hy - 34], start=190, end=350, fill=INK, width=3)
-    else:
-        d.chord([hx - 56, hy - 68, hx + 56, hy - 10], start=180, end=360, fill=pal["hair"], outline=INK, width=5)
-
-    # Eyebrows & Warm Almond Eyes
-    brow_lift = -4 if (speaking or mood == "excited") else (3 if mood == "worried" else 0)
-    look_off = 3.0
-    d.arc([hx - 38 + look_off, hy - 26 + brow_lift, hx - 6 + look_off, hy - 12 + brow_lift], start=190, end=350, fill=pal["hair"], width=5)
-    d.arc([hx + 6 + look_off, hy - 26 + brow_lift, hx + 38 + look_off, hy - 12 + brow_lift], start=190, end=350, fill=pal["hair"], width=5)
-
-    _draw_eye(d, int(hx - 21 + look_off), hy - 4, blink=is_blink, look_x=2.5, mood=mood)
-    _draw_eye(d, int(hx + 21 + look_off), hy - 4, blink=is_blink, look_x=2.5, mood=mood)
-    d.arc([hx - 4 + look_off, hy + 5, hx + 8 + look_off, hy + 18], start=290, end=90, fill=INK, width=3)
-
-    # Audio-synced Mouth + Mustache
-    my = hy + 30
-    _draw_mouth(d, int(hx + look_off), my, mouth_level, mood=mood)
-    if pal.get("mustache"):
-        mc = pal["hair"]
-        mx = hx + look_off
-        d.chord([mx - 24, my - 13, mx + 2, my - 1], start=175, end=365, fill=mc, outline=INK, width=3)
-        d.chord([mx - 2, my - 13, mx + 24, my - 1], start=175, end=365, fill=mc, outline=INK, width=3)
+    _draw_character_head(d, hx, hy, pal, mouth_level=mouth_level, is_blink=is_blink, speaking=speaking, mood=mood)
 
     if pose == "sleep":
         im = im.rotate(90, resample=Image.Resampling.BICUBIC, expand=True)
