@@ -11,6 +11,18 @@
       "description": "देखिए कैसे चिंटू और बब्लू ने बारिश में चाउमीन चाचा के साथ मिलकर पूरे पीपलपुर गाँव की मदद की। एक प्यारी कहानी। #ANBFilms #HindiStories #KidsStories #MoralStory",
       "model": "kaggle-proxy/google/gemini-3-flash-preview+2Stage+VectorFallback",
       "created_at": "2026-12-04T21:54:43.429330+05:30"
+    },
+    {
+      "file": "2026-12-04-Story2.mp4",
+      "tag": "2026-12-04-Story2",
+      "date": "2026-12-04",
+      "number": 2,
+      "duration_sec": 628.5,
+      "topic": "Baarish mein Chatpati Chowmein Wala aur Peepalpur Gaon ki Madad",
+      "title": "Baarish, Dosti aur Chatpati Chowmein | Peepalpur Ki Kahani | ANB Films",
+      "description": "Peepalpur mein huyi jhamajham baarish! Kya Chintu aur Bablu milkar bacha payenge Chatpata Chacha ka nuksaan? Dekhiye dosti aur swaad ki ye anokhi kahani. #ANBFilms #HindiStories #KidsStories #MoralStory",
+      "model": "kaggle-proxy/google/gemini-3-flash-preview+2Stage+Kaggle2xT4-Beats",
+      "created_at": "2026-12-04T22:51:55.506959+05:30"
     }
   ]
 }

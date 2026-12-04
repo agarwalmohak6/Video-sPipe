@@ -1,0 +1,2974 @@
+{
+  "topic": "Baarish mein Chatpati Chowmein Wala aur Peepalpur Gaon ki Madad",
+  "title": "Baarish, Dosti aur Chatpati Chowmein | Peepalpur Ki Kahani | ANB Films",
+  "thumb_title_hi": "बारिश और चटपटी चाउमीन",
+  "description": "Peepalpur mein huyi jhamajham baarish! Kya Chintu aur Bablu milkar bacha payenge Chatpata Chacha ka nuksaan? Dekhiye dosti aur swaad ki ye anokhi kahani. #ANBFilms #HindiStories #KidsStories #MoralStory",
+  "cast": {
+    "kid_hero": "A cheerful 8-year-old Indian boy named Chintu, wearing a bright yellow t-shirt with a small tiger icon, blue denim shorts, red sneakers, messy black hair, and an energetic smile.",
+    "kid_funny": "A chubby 9-year-old Indian boy named Bablu, wearing a green and white striped polo shirt, brown cargo shorts, round spectacles, always seen with a playful hungry expression.",
+    "uncle": "A kind 50-year-old Indian vendor named Chatpata Chacha, wearing a white cotton kurta, a bright red waist-apron, a small white Gandhi cap, and a thin friendly mustache.",
+    "elder_female": "A graceful 65-year-old woman named Dadi Maa, wearing a light purple cotton saree with a thin gold border, silver hair tied in a neat bun, wearing round spectacles and a red bindi."
+  },
+  "speaker_names": {
+    "kid_hero": "चिंटू",
+    "kid_funny": "बब्लू",
+    "uncle": "चटपटा चाचा",
+    "elder_female": "दादी माँ"
+  },
+  "render_mode": "cinematic_fx",
+  "thumb_prompt": "Vibrant Indian village scene in light rain, a colorful street food cart with steam rising from a wok of chowmein, a happy boy in a yellow shirt holding a red umbrella, joyful chubby friend eating, lush green trees and puddles, bright mist in top-right corner, 3D animation style.",
+  "thumb_sdxl_prompt": "Vibrant Indian village scene in light rain, a colorful street food cart with steam rising from a wok of chowmein, a happy boy in a yellow shirt holding a red umbrella, joyful chubby friend eating, lush green trees and puddles, bright mist in top-right corner, 3D animation style, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+  "neg_prompt": "text, letters, typography, watermark, logo, signature, photorealistic, realistic photo, photography, 3d render, cgi, empty flat blank minimalist background, plain pastel green hill, empty landscape without characters, western suburban house, blurry, deformed face, extra limbs, mutated hands, ugly",
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "key": "s00",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "खूबसूरत पीपलपुर गाँव में मानसून की पहली फुहारें गिर रही थीं और चारों तरफ सुंदर हरियाली छा गई थी।",
+          "pause_after": 0.22,
+          "visual_prompt": "Wide panoramic shot of Peepalpur village with lush green fields, mud houses with clay tiles, and gentle monsoon rain falling under a soft grey sky, no text.",
+          "camera": "zoom_out",
+          "fx": "rain"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "देखो बब्लू! काले बादलों ने तो आज कमाल कर दिया है, अब बाहर चलकर बारिश में खूब मस्ती करते हैं!",
+          "pause_after": 0.22,
+          "visual_prompt": "Inside a colorful mud house, Chintu in yellow tiger t-shirt points excitedly out a wooden window toward the pouring rain, messy black hair framing his energetic smile.",
+          "camera": "pan_right",
+          "fx": "rain"
+        }
+      ],
+      "visual_prompt": "Cozy Indian mud house interior with Chintu pointing out a wooden window at the rainy Peepalpur landscape, warm lantern light glowing inside.",
+      "sdxl_prompt": "Cozy Indian mud house interior with Chintu pointing out a wooden window at the rainy Peepalpur landscape, warm lantern light glowing inside, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "laugh_pop",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s01",
+      "lines": [
+        {
+          "speaker": "kid_funny",
+          "text": "हाँ चिंटू! बारिश के ठंडे पानी में छपाक-छपाक करने से बढ़कर और क्या खुशी हो सकती है भला?",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu in green striped polo shirt and round spectacles jumps up and down inside the house, his face glowing with a playful and hungry expression.",
+          "camera": "zoom_in",
+          "fx": "none"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "जल्दी करो! अपनी चप्पलें पहन लो और फिर हम दोनों मिलकर इन पानी के गहरे गड्ढों में कूदेंगे।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu grabs his red sneakers near the door while Bablu struggles to put on his brown cargo shorts, both kids laughing in the middle of the room.",
+          "camera": "pan_left",
+          "fx": "none"
+        }
+      ],
+      "visual_prompt": "Chintu and Bablu excitedly getting ready inside their mud house, colorful clothes bright against the earthen walls, rainy doorway visible in background.",
+      "sdxl_prompt": "Chintu and Bablu excitedly getting ready inside their mud house, colorful clothes bright against the earthen walls, rainy doorway visible in background, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "laugh_pop",
+      "camera": "pan_right",
+      "weather": "rain",
+      "action": "walk",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s02",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "दोनों दोस्त बारिश का आनंद लेने लगे, पर तभी ठंडी हवा के साथ एक सौंधी खुशबू हवा में घुली।",
+          "pause_after": 0.22,
+          "visual_prompt": "Outside on a cobblestone street, Chintu and Bablu jump into a large puddle, splashing water everywhere while colorful houses line the rain-washed path.",
+          "camera": "zoom_out",
+          "fx": "rain"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "चिंटू, मुझे लगता है कि मेरी भूख जाग गई है! क्या तुम्हें भी चटपटी चाउमीन की याद आई?",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu stops jumping and sniffs the air deeply, his round spectacles fogging up slightly as he holds his tummy with a wide, hopeful grin.",
+          "camera": "zoom_in",
+          "fx": "aroma_swirl"
+        }
+      ],
+      "visual_prompt": "Chintu and Bablu standing in a rainy village street, Bablu sniffing the air with a hungry look while Chintu laughs beside him.",
+      "sdxl_prompt": "Chintu and Bablu standing in a rainy village street, Bablu sniffing the air with a hungry look while Chintu laughs beside him, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "rain_thunder",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s03",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "तुमने सही पकड़ा बब्लू! बारिश के इस सुहावने मौसम में गरमा-गरम चाउमीन खाना सबसे बेहतरीन काम होगा।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu wipes rain from his forehead, smiling at Bablu as they stand near a large ancient Peepal tree with thick hanging roots in the village center.",
+          "camera": "pan_right",
+          "fx": "rain"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "चलो जल्दी से चटपटा चाचा की दुकान की तरफ दौड़ते हैं, वरना कहीं सारा सामान खत्म न हो जाए!",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu starts running down the slippery cobblestone street toward the marketplace, his brown cargo shorts getting wet as he leads the way eagerly.",
+          "camera": "pan_left",
+          "fx": "none"
+        }
+      ],
+      "visual_prompt": "The two kids running through the rain-washed village street towards the small marketplace, vibrant green trees and mud houses in the background.",
+      "sdxl_prompt": "The two kids running through the rain-washed village street towards the small marketplace, vibrant green trees and mud houses in the background, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "whoosh",
+      "camera": "pan_right",
+      "weather": "rain",
+      "action": "walk",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s04",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "वे पीपल के पुराने पेड़ के पास चटपटा चाचा के ठेले पर पहुँचे, जो सुंदर रोशनी से सजा था।",
+          "pause_after": 0.22,
+          "visual_prompt": "A small wooden food stall with a colorful tin roof stands under the giant Peepal tree, steam rising from a large iron wok, no text.",
+          "camera": "zoom_in",
+          "fx": "none"
+        },
+        {
+          "speaker": "uncle",
+          "text": "नमस्ते बच्चों! आज तो भारी बारिश ने पूरा बाज़ार ही खाली कर दिया है, कोई ग्राहक नहीं आया।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha in a white kurta and red waist-apron stands behind his stall, looking sadly at the empty village square while rain pours around him.",
+          "camera": "zoom_in",
+          "fx": "rain"
+        }
+      ],
+      "visual_prompt": "Chatpata Chacha standing behind his brightly lit chowmein stall under the Peepal tree, looking disappointed as he stares at the empty street.",
+      "sdxl_prompt": "Chatpata Chacha standing behind his brightly lit chowmein stall under the Peepal tree, looking disappointed as he stares at the empty street, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s05",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "अरे चाचा, आप इतने उदास क्यों लग रहे हैं? आपकी दुकान तो हमेशा लोगों की भीड़ से भरी रहती थी।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu leans against the wooden counter of the stall, looking up at Chatpata Chacha with concern, his yellow tiger t-shirt soaked from the rain.",
+          "camera": "zoom_in",
+          "fx": "none"
+        },
+        {
+          "speaker": "uncle",
+          "text": "बेटा, आज की तेज़ बारिश में कोई घर से बाहर नहीं निकला, मेरा सारा सामान यूँ ही रखा रह गया।",
+          "pause_after": 0.22,
+          "visual_prompt": "Close up of Chatpata Chacha's face, his thin mustache drooping slightly as he gestures toward the rows of unused bowls and plates on his cart.",
+          "camera": "zoom_in",
+          "fx": "none"
+        }
+      ],
+      "visual_prompt": "Chintu talking to Chatpata Chacha at the chowmein stall, the glowing light of the stall reflecting in the raindrops on the counter.",
+      "sdxl_prompt": "Chintu talking to Chatpata Chacha at the chowmein stall, the glowing light of the stall reflecting in the raindrops on the counter, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "uncle"
+      ]
+    },
+    {
+      "key": "s06",
+      "lines": [
+        {
+          "speaker": "uncle",
+          "text": "मुझे डर है कि ये ताज़ा सब्जियाँ और कटी हुई पत्तागोभी शाम तक खराब हो सकती हैं, बहुत नुकसान होगा।",
+          "pause_after": 0.22,
+          "visual_prompt": "Uncle shows a basket filled with freshly chopped bright green cabbage, red carrots, and onions, looking worried about the wastage under the stall light.",
+          "camera": "zoom_in",
+          "fx": "none"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "चाचा, आप फिक्र मत कीजिए! हम यहाँ आ गए हैं और आपकी चाउमीन की महक हमें यहाँ लाई है।",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu adjusts his spectacles and points to his stomach, trying to make the uncle laugh while standing under the edge of the stall's roof.",
+          "camera": "zoom_in",
+          "fx": "none"
+        }
+      ],
+      "visual_prompt": "Chatpata Chacha showing the fresh vegetables to the kids, Bablu making a funny face to cheer him up inside the stall area.",
+      "sdxl_prompt": "Chatpata Chacha showing the fresh vegetables to the kids, Bablu making a funny face to cheer him up inside the stall area, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "laugh_pop",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s07",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "चाचा, उदासी छोड़िए! अपनी कढ़ाई में आग जलाइये और हमें अपनी सबसे बेहतरीन और तीखी चाउमीन खिलाइये।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu claps his hands together, encouraging the uncle as the blue gas flame under the iron kadhai starts to flicker and glow brightly.",
+          "camera": "zoom_in",
+          "fx": "wok_flame_toss"
+        },
+        {
+          "speaker": "uncle",
+          "text": "तुम सही कहते हो बेटा, काम करने से ही मन खुश होगा, मैं अभी चूल्हा जलाकर कढ़ाई गर्म करता हूँ।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha smiles broadly, his white Gandhi cap sitting straight as he grabs a large spatula and prepares to start cooking.",
+          "camera": "zoom_in",
+          "fx": "none"
+        }
+      ],
+      "visual_prompt": "Chatpata Chacha lighting the burner under his large iron wok, the bright blue flames illuminating his face and the kids' excited expressions.",
+      "sdxl_prompt": "Chatpata Chacha lighting the burner under his large iron wok, the bright blue flames illuminating his face and the kids' excited expressions, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "kitchen_sizzle",
+      "sfx": "wok_sizzle",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "cook_stir",
+      "characters": [
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "s08",
+      "lines": [
+        {
+          "speaker": "kid_funny",
+          "text": "चाचा, मुझे तो पहले एक छोटी टेस्टिंग प्लेट चाहिए ताकि मैं बता सकूँ कि मसाला एकदम सही है!",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu leans over the counter, eyes wide behind his round spectacles as he watches the noodles toss in the air over the wok flames.",
+          "camera": "zoom_in",
+          "fx": "aroma_swirl"
+        },
+        {
+          "speaker": "narrator",
+          "text": "बब्लू की बातें सुनकर चाचा के चेहरे पर मुस्कान आ गई और उन्होंने चाउमीन उछालना शुरू कर दिया।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha tosses a huge mountain of noodles in the air with skill, steam and spicy aromas swirling around the brightly lit food cart.",
+          "camera": "zoom_out",
+          "fx": "wok_flame_toss"
+        }
+      ],
+      "visual_prompt": "Close up of Bablu watching the cooking with anticipation while Chatpata Chacha expertly tosses noodles in the glowing iron wok.",
+      "sdxl_prompt": "Close up of Bablu watching the cooking with anticipation while Chatpata Chacha expertly tosses noodles in the glowing iron wok, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "wok_sizzle",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "action": "cook_stir",
+      "characters": [
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "s09",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "अचानक आसमान में घने काले बादल छा गए और बारिश बहुत तेज़ होने लगी।",
+          "pause_after": 0.22,
+          "visual_prompt": "Heavy monsoon rain pouring over a small village market, Chatpata Chacha’s colorful chowmein stall under a large ancient Peepal tree with rain splashing everywhere, no text"
+        },
+        {
+          "speaker": "uncle",
+          "text": "अरे बाप रे! इतनी तेज़ बारिश में तो मेरा सारा सामान भीग जाएगा बच्चों।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha in white kurta and red waist-apron looking worriedly at the sky, standing under the thatched roof of his cart with steam rising, no text"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "चचा, हमें जल्दी से कुछ करना होगा वरना आपकी चटपटी चाऊमीन खराब हो जाएगी!",
+          "pause_after": 0.22,
+          "visual_prompt": "Chubby Bablu in green and white striped polo shirt and round spectacles looking worriedly at the plates of noodles, rain blurring the background, no text"
+        }
+      ],
+      "visual_prompt": "Heavy rain drenching Peepalpur marketplace, Chatpata Chacha’s stall under the Peepal tree, Chintu and Bablu standing close to the cart for shelter, no text",
+      "sdxl_prompt": "Heavy rain drenching Peepalpur marketplace, Chatpata Chacha’s stall under the Peepal tree, Chintu and Bablu standing close to the cart for shelter, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "rain_thunder",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s10",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "तभी गाँव के मंदिर की तरफ से कुछ लोगों के चिल्लाने की आवाज़ आई।",
+          "pause_after": 0.22,
+          "visual_prompt": "Rainy village street leading toward an old temple, villagers seen as blurry silhouettes in the distance through the heavy downpour, no text"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "सुनो दोस्तों! लगता है मंदिर के पुराने पुल पर कोई बड़ी मुसीबत आ गई है।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu in yellow tiger t-shirt and blue denim shorts cupping his ear to listen, standing next to the colorful chowmein cart, no text"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "मुझे तो बहुत डर लग रहा है चिंटू, वहाँ पानी बहुत भर गया होगा!",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu looking scared, adjusting his round spectacles while rain drips from the cart's edge onto his cargo shorts, no text"
+        }
+      ],
+      "visual_prompt": "Chintu and Bablu looking down the muddy street toward the temple, rain pouring heavily, Chatpata Chacha’s cart in the foreground, no text",
+      "sdxl_prompt": "Chintu and Bablu looking down the muddy street toward the temple, rain pouring heavily, Chatpata Chacha’s cart in the foreground, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_right",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s11",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "चचा, देखिए! गाँव का पुराना पुल पूरी तरह से पानी में डूब गया है!",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu pointing toward a distant scene of a stone bridge over a small river, water splashing over the sides of the ancient structure, no text"
+        },
+        {
+          "speaker": "uncle",
+          "text": "ओह नहीं! वहाँ तो दादी माँ और बहुत से लोग फँसे हुए होंगे बच्चों।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha touching his white Gandhi cap in distress, looking toward the flooded bridge area through the rain curtains, no text"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "इतनी ठंड में सब लोग भूखे-प्यासे होंगे, हमें उनकी मदद करनी ही होगी!",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu shivering slightly in his striped polo, looking determinedly at Chintu and Chacha under the stall roof, no text"
+        }
+      ],
+      "visual_prompt": "Chintu, Bablu, and Chacha looking toward the flooded temple bridge from their stall, the village street filled with rushing water, no text",
+      "sdxl_prompt": "Chintu, Bablu, and Chacha looking toward the flooded temple bridge from their stall, the village street filled with rushing water, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s12",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "मंदिर के पास दादी माँ और गाँव वाले भीगते हुए मदद का इंतज़ार कर रहे थे।",
+          "pause_after": 0.22,
+          "visual_prompt": "Dadi Maa in light purple saree with gold border standing under a small stone alcove near the temple, looking cold and worried, no text"
+        },
+        {
+          "speaker": "elder_female",
+          "text": "बेटा, बारिश रुकने का नाम नहीं ले रही और बच्चे भूख से रो रहे हैं।",
+          "pause_after": 0.22,
+          "visual_prompt": "Dadi Maa with silver hair bun and round spectacles, talking to other worried villagers under the temple's rain-soaked stone overhang, no text"
+        },
+        {
+          "speaker": "narrator",
+          "text": "पुल के चारों तरफ कीचड़ ही कीचड़ था और रास्ता बहुत मुश्किल हो गया था।",
+          "pause_after": 0.22,
+          "visual_prompt": "Close-up of thick brown slippery mud around the temple stairs and the entrance to the flooded stone bridge, rain hitting the puddles, no text"
+        }
+      ],
+      "visual_prompt": "Dadi Maa and a group of villagers huddled under a stone shelter near the temple, looking at the waterlogged bridge, no text",
+      "sdxl_prompt": "Dadi Maa and a group of villagers huddled under a stone shelter near the temple, looking at the waterlogged bridge, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "elder_female"
+      ]
+    },
+    {
+      "key": "s13",
+      "lines": [
+        {
+          "speaker": "uncle",
+          "text": "मेरे पास यहाँ ढेर सारी चाऊमीन और गरम सब्जियाँ हैं, पर मैं वहाँ कैसे जाऊँ?",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha looking at his large iron wok full of vegetables and noodles, steam rising into the rainy air, no text"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "चचा, आपका ठेला बहुत भारी है और रास्ता बहुत ही ज़्यादा फिसलन भरा है!",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu looking down at the cart's wooden wheels sinking into the mud outside the stall area, rain pouring on his yellow t-shirt, no text"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "अगर ठेला कीचड़ में फँस गया तो हमारा सारा खाना मिट्टी में मिल जाएगा।",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu gesturing to the wide muddy street, looking worriedly at the heavy wooden chowmein cart and the overflowing drain nearby, no text"
+        }
+      ],
+      "visual_prompt": "The trio standing by the heavy wooden food cart, surrounded by thick mud and heavy rain, Chacha looking helpless, no text",
+      "sdxl_prompt": "The trio standing by the heavy wooden food cart, surrounded by thick mud and heavy rain, Chacha looking helpless, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "wok_sizzle",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s14",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "एक मिनट रुको! अगर हम सब मिलकर ज़ोर लगाएँ तो शायद हम पहुँच सकें।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu’s face lighting up with a bright energetic smile, a small 'lightbulb' moment, messy black hair wet from the rain, no text"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "चिंटू, क्या तुम पागल हो गए हो? यह ठेला हम बच्चों से नहीं हिलेगा!",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu looking skeptical and holding his stomach, standing in the rain-washed marketplace with his spectacles fogged up, no text"
+        },
+        {
+          "speaker": "narrator",
+          "text": "चिंटू के दिमाग में एक बहुत ही समझदारी वाला उपाय आया था।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu looking at some wooden planks lying near a house and then back at the heavy cart wheels in the mud, no text"
+        }
+      ],
+      "visual_prompt": "Chintu looking determined while Bablu and Chacha watch him, rain falling steadily over the village market scene, no text",
+      "sdxl_prompt": "Chintu looking determined while Bablu and Chacha watch him, rain falling steadily over the village market scene, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "magic_chime",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s15",
+      "lines": [
+        {
+          "speaker": "kid_funny",
+          "text": "चिंटू, देखो कितना ज़्यादा कीचड़ है, हमारे जूते भी इसमें धँस रहे हैं!",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu’s red sneakers sinking into deep brown mud, rain making the ground look like a chocolate river, no text"
+        },
+        {
+          "speaker": "uncle",
+          "text": "बिल्कुल सही बब्लू, ठेला हिलाना तो दूर, हम खुद भी यहाँ ठीक से खड़े नहीं पा रहे।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha slipping slightly on the wet cobblestone and catching himself on the side of the wooden cart, no text"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "यही तो चुनौती है चचा, पर हमें दादी माँ के पास खाना पहुँचाना ही होगा।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu looking toward the distant temple silhouette through the rain, eyes full of determination and kindness, no text"
+        }
+      ],
+      "visual_prompt": "Close-up of the ground showing mud and puddles, then panning up to Chintu’s determined face in the rain, no text",
+      "sdxl_prompt": "Close-up of the ground showing mud and puddles, then panning up to Chintu’s determined face in the rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "rain_thunder",
+      "camera": "pan_left",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_funny",
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "s16",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "हमें इस कीचड़ के ऊपर से एक रास्ता बनाना होगा ताकि ठेला आसानी से निकल सके।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu pointing at the long wooden planks leaning against a nearby mud house wall, rain splashing off the wood, no text"
+        },
+        {
+          "speaker": "uncle",
+          "text": "चिंटू बेटा, तुम्हारी हिम्मत देखकर मुझे बहुत गर्व महसूस हो रहा है!",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha smiling warmly at Chintu, placing a hand on his shoulder while the red apron gets soaked in the rain, no text"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "ठीक है! अगर दादी माँ को चाऊमीन खिलानी है, तो मैं भी पूरी ताकत लगाऊँगा!",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu rolling up his green and white striped sleeves, showing his muscles with a funny but determined expression, no text"
+        }
+      ],
+      "visual_prompt": "Chintu, Bablu, and Chacha standing in a circle, hands joined together near the chowmein cart in the pouring rain, no text",
+      "sdxl_prompt": "Chintu, Bablu, and Chacha standing in a circle, hands joined together near the chowmein cart in the pouring rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "laugh_pop",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s17",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "बारिश और तेज़ हो गई थी, लेकिन इन तीनों का हौसला अब और भी बढ़ गया था।",
+          "pause_after": 0.22,
+          "visual_prompt": "Wide shot of the village square, rain coming down in sheets, with the trio beginning to gather materials around the cart, no text"
+        },
+        {
+          "speaker": "uncle",
+          "text": "चलो बच्चों, भगवान का नाम लेकर इस खाने को ज़रूरत मंदों तक पहुँचाते हैं!",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha grabbing the handles of the heavy wooden cart, muscles tensed under his white kurta, preparing to move, no text"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "हाँ चचा, एक, दो, तीन... ज़ोर लगा के हईशा! चलिए मंदिर की ओर!",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu and Bablu getting into position behind the cart, hands pressed against the wooden frame, rain dripping from their hair, no text"
+        }
+      ],
+      "visual_prompt": "Chacha pulling and the kids pushing the heavy colorful chowmein cart out of the stall area into the muddy street, no text",
+      "sdxl_prompt": "Chacha pulling and the kids pushing the heavy colorful chowmein cart out of the stall area into the muddy street, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "whoosh",
+      "camera": "pan_right",
+      "weather": "rain",
+      "action": "push_cart",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s18",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "बारिश बहुत तेज़ थी पर चिंटू के पास एक शानदार तरकीब थी।",
+          "pause_after": 0.22,
+          "visual_prompt": "Heavy rain falling on Peepalpur village street with mud puddles, Chintu in yellow tiger t-shirt pointing towards a pile of long wooden planks near a shed, no text"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "बब्लू, वो लकड़ी के तख्ते देखो! हम उनसे कीचड़ में रास्ता बनाएंगे और चाचा का ठेला आगे ले जाएंगे।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu wearing red sneakers standing in rain next to Bablu in green striped shirt, pointing at wooden planks behind a village house with clay tile roof, no text"
+        }
+      ],
+      "visual_prompt": "Rainy village street with Chintu pointing at wooden planks while Bablu looks on with wide eyes near a mud house, no text",
+      "sdxl_prompt": "Rainy village street with Chintu pointing at wooden planks while Bablu looks on with wide eyes near a mud house, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "rain_thunder",
+      "camera": "pan_right",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s19",
+      "lines": [
+        {
+          "speaker": "kid_funny",
+          "text": "पर चिंटू, ये ठेला बहुत भारी है और रास्ता बहुत फिसलन भरा!",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu in green striped polo shirt and spectacles looking worried at the heavy wooden chowmein cart stuck in thick brown mud, rain pouring down, no text"
+        },
+        {
+          "speaker": "uncle",
+          "text": "बेटा, अगर इरादा नेक और हौसला बुलंद हो, तो हर मुश्किल राह आसान हो जाती है।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha in white kurta and red apron placing a hand on Bablu's shoulder near the colorful chowmein cart, rain droplets on his white Gandhi cap, no text"
+        }
+      ],
+      "visual_prompt": "Chatpata Chacha talking to Bablu and Chintu next to the wooden food stall under the heavy monsoon rain in Peepalpur, no text",
+      "sdxl_prompt": "Chatpata Chacha talking to Bablu and Chintu next to the wooden food stall under the heavy monsoon rain in Peepalpur, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "kid_funny",
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "s20",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "तीनों ने मिलकर एक बड़ी नीली तिरपाल से ठेले को अच्छी तरह ढक दिया ताकि खाना खराब ना हो।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu, Bablu, and Chacha stretching a large blue waterproof tarpaulin over the roof of the chowmein cart to protect the stove and vegetables, no text"
+        },
+        {
+          "speaker": "uncle",
+          "text": "शाबाश बच्चों! अब बारिश से हमारा सारा कीमती सामान और चाउमीन का मसाला बिल्कुल सुरक्षित रहेगा।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha tying a rope to secure the tarpaulin while Chintu holds the edge, the bright red apron visible against the blue plastic sheet, no text"
+        }
+      ],
+      "visual_prompt": "The trio working together to cover the wooden food cart with a blue plastic sheet in the village rain, no text",
+      "sdxl_prompt": "The trio working together to cover the wooden food cart with a blue plastic sheet in the village rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "action": "help_bicycle",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "s21",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "बब्लू, यहाँ अगला तख्ता रखो! अब पहिए कीचड़ में नहीं फिसलेंगे।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu in yellow t-shirt bending down to place a long wooden plank over deep mud in the village street, creating a temporary wooden path, no text"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "अरे वाह चिंटू! ये तो रेल की पटरी जैसा बन गया। चलो जल्दी धक्का लगाते हैं!",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu carrying another wooden plank towards the cart, his spectacles fogged up from the rain, smiling at the wooden bridge they are making, no text"
+        }
+      ],
+      "visual_prompt": "Chintu and Bablu laying wooden planks on a muddy village road to create a path for the heavy food cart, no text",
+      "sdxl_prompt": "Chintu and Bablu laying wooden planks on a muddy village road to create a path for the heavy food cart, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "whoosh",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "action": "push_cart",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s22",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "भीगते हुए और कीचड़ के बीच, तीनों ने पूरी ताकत लगाकर भारी ठेले को आगे धकेला।",
+          "pause_after": 0.22,
+          "visual_prompt": "Side view of Chintu and Bablu pushing the back of the chowmein cart while Chacha steers the front handle through the rainy village street, no text"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "ज़ोर लगा के... हईशा! बस थोड़ा और दोस्तों, हम पहुँचने ही वाले हैं!",
+          "pause_after": 0.22,
+          "visual_prompt": "Close up of Chintu's determined face with messy wet hair, pushing the wooden frame of the cart, rain splashing off his yellow t-shirt, no text"
+        }
+      ],
+      "visual_prompt": "Chintu, Bablu, and Chacha pushing the food cart over wooden planks in a muddy, rain-washed Peepalpur street, no text",
+      "sdxl_prompt": "Chintu, Bablu, and Chacha pushing the food cart over wooden planks in a muddy, rain-washed Peepalpur street, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "laugh_pop",
+      "camera": "pan_right",
+      "weather": "rain",
+      "action": "push_cart",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "s23",
+      "lines": [
+        {
+          "speaker": "uncle",
+          "text": "देखो बच्चों, हम मंदिर के पास पहुँच गए! वहाँ पुल के पास सब परेशान लग रहे हैं।",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha pointing ahead towards an ancient stone temple and a waterlogged bridge where a group of villagers are standing under a tin roof, no text"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "दादी माँ घबराइए मत, हम सही समय पर गरमा-गरम खाना लेकर आ गए हैं!",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu waving his hand excitedly at the distant villagers while standing next to the blue-covered cart in the heavy rain, no text"
+        }
+      ],
+      "visual_prompt": "View from behind the cart showing the village temple and stranded people in the distance through the grey monsoon rain, no text",
+      "sdxl_prompt": "View from behind the cart showing the village temple and stranded people in the distance through the grey monsoon rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "wave",
+      "characters": [
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "s24",
+      "lines": [
+        {
+          "speaker": "elder_female",
+          "text": "अरे देखो, चिंटू और बब्लू आ गए! साथ में नेक दिल चाटपाटा चाचा भी हैं।",
+          "pause_after": 0.22,
+          "visual_prompt": "Dadi Maa in a light purple saree and silver hair bun standing under a temple porch, looking out at the arriving cart with relief, no text"
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "दादी माँ, बस पाँच मिनट! अब किसी को भी इस ठंड में भूखा नहीं रहना पड़ेगा।",
+          "pause_after": 0.22,
+          "visual_prompt": "Bablu reaching the temple porch, wiping his spectacles and smiling at Dadi Maa, the cart stopped safely behind him under the rain, no text"
+        }
+      ],
+      "visual_prompt": "Dadi Maa and other villagers gathered under a temple shed as Chintu and Bablu arrive with the food cart, no text",
+      "sdxl_prompt": "Dadi Maa and other villagers gathered under a temple shed as Chintu and Bablu arrive with the food cart, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "magic_chime",
+      "camera": "pan_left",
+      "weather": "rain",
+      "action": "talk",
+      "characters": [
+        "elder_female",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s25",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "चाचा ने तुरंत अपनी लोहे की कड़ाही चढ़ाई और ताज़ा सब्ज़ियाँ भूननी शुरू कर दीं।",
+          "pause_after": 0.22,
+          "visual_prompt": "Close up of a large iron wok on a gas stove inside the cart, Chatpata Chacha tossing noodles and colorful vegetables with a spatula, no text"
+        },
+        {
+          "speaker": "uncle",
+          "text": "लो बच्चों और गाँव वालों, ज़ायकेदार और गरमा-गरम चटपटी चाउमीन बिल्कुल तैयार है!",
+          "pause_after": 0.22,
+          "visual_prompt": "Chatpata Chacha smiling as steam and aroma swirls rise from the sizzling wok, blue flames glowing underneath in the dim rainy light, no text"
+        }
+      ],
+      "visual_prompt": "Chatpata Chacha cooking chowmein under the tarpaulin cover of his cart, steam rising against the backdrop of falling rain, no text",
+      "sdxl_prompt": "Chatpata Chacha cooking chowmein under the tarpaulin cover of his cart, steam rising against the backdrop of falling rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "wok_sizzle",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "action": "cook_stir",
+      "characters": [
+        "uncle"
+      ]
+    },
+    {
+      "key": "s26",
+      "lines": [
+        {
+          "speaker": "elder_female",
+          "text": "तुम दोनों बच्चों ने आज बहुत बड़ा और नेक काम किया है, मेरी दुआएँ तुम्हारे साथ हैं।",
+          "pause_after": 0.22,
+          "visual_prompt": "Dadi Maa holding a leaf plate of steaming noodles, placing her hand on Chintu's head in blessing while rain falls in the background, no text"
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "सच में दादी माँ, इस बारिश में गरमा-गरम चाउमीन खाने का मज़ा ही कुछ और है!",
+          "pause_after": 0.22,
+          "visual_prompt": "Chintu and Bablu holding their own plates of chowmein, steam rising, smiling happily under the temple roof while villagers eat behind them, no text"
+        }
+      ],
+      "visual_prompt": "Dadi Maa blessing Chintu while Bablu eats chowmein happily under the temple shelter during the monsoon rain, no text",
+      "sdxl_prompt": "Dadi Maa blessing Chintu while Bablu eats chowmein happily under the temple shelter during the monsoon rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "bell",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "action": "eat",
+      "characters": [
+        "elder_female",
+        "kid_hero",
+        "kid_funny",
+        "villager_a",
+        "villager_b"
+      ]
+    },
+    {
+      "key": "s27",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "देखो बब्लू, बारिश रुक गई और सूरज निकल आया है! अब मौसम कितना साफ़ और सुंदर लग रहा है ना? चारों तरफ ताज़गी ही ताज़गी महसूस हो रही है, सब कुछ कितना चमक रहा है!",
+          "pause_after": 0.22,
+          "visual_prompt": "Wet village street with sunbeams through clouds, kid_hero in yellow tiger t-shirt and kid_funny in striped polo pointing at sky near puddles, sparkling droplets on leaves."
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "हाँ चिंटू, ताज़ी हवा में गीली मिट्टी की महक कितनी अच्छी लग रही है! देखो, पंछी भी चहकने लगे हैं! ऐसा लग रहा है जैसे पूरा पीपलपुर गाँव मुस्कुरा रहा है!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_funny with round spectacles looking at birds on tree, kid_hero smiling beside him, village mud houses with clean rain-washed walls in background, golden sunlight."
+        }
+      ],
+      "visual_prompt": "Clean Peepalpur village street after rain, sunlight reflecting on puddles, Chintu and Bablu standing near the ancient Peepal tree looking at the clearing sky.",
+      "sdxl_prompt": "Clean Peepalpur village street after rain, sunlight reflecting on puddles, Chintu and Bablu standing near the ancient Peepal tree looking at the clearing sky, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "laugh_pop",
+      "camera": "pan_right",
+      "weather": "sunbeams",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s28",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "आसमान में सात रंगों का एक अद्भुत और विशाल इंद्रधनुष खिल उठा! आज प्रकृति भी इन छोटे बहादुर बच्चों और उनकी नेक दिली की इस छोटी सी जीत का बड़ा जश्न मना रही थी!",
+          "pause_after": 0.22,
+          "visual_prompt": "Gigantic colorful rainbow over huge ancient Peepal tree, bright blue sky with soft white clouds, vibrant green grass and mud houses looking refreshed after monsoon rain."
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "अरे वाह! आसमान में देखो कितना प्यारा इंद्रधनुष निकला है! इसके सुंदर रंग पीपल के पेड़ के पीछे कितने अच्छे लग रहे हैं! ये दिन तो सच में जादू जैसा बन गया है!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_hero looking up with wide eyes and energetic smile, pointing towards the rainbow, yellow tiger t-shirt glowing in sunlight, ancient Peepal tree leaves swaying gently."
+        }
+      ],
+      "visual_prompt": "Panoramic view of Peepalpur with a bright rainbow arching over the village, villagers looking up from their doorsteps, Chintu and Bablu in foreground staring in awe.",
+      "sdxl_prompt": "Panoramic view of Peepalpur with a bright rainbow arching over the village, villagers looking up from their doorsteps, Chintu and Bablu in foreground staring in awe, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "magic_chime",
+      "camera": "zoom_out",
+      "weather": "none",
+      "action": "establishing",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s29",
+      "lines": [
+        {
+          "speaker": "elder_female",
+          "text": "बच्चों, तुम दोनों ने आज बहुत नेक काम किया है! इस मुश्किल घड़ी में गरम खाना खिलाकर तुमने सबका दिल जीत लिया! तुम दोनों पीपलपुर के असली छोटे हीरो हो!",
+          "pause_after": 0.22,
+          "visual_prompt": "elder_female Dadi Maa in purple saree placing hands on kid_hero and kid_funny's heads, smiling warmly with round spectacles, wet cobblestone street in village marketplace."
+        },
+        {
+          "speaker": "uncle",
+          "text": "दादी माँ सही कह रही हैं! इन बच्चों की वजह से ही मैं आप सब तक पहुँच सका! आज इनकी हिम्मत ने मुझे भी नई उम्मीद और बहुत सारी खुशियाँ दी हैं!",
+          "pause_after": 0.22,
+          "visual_prompt": "uncle Chatpata Chacha in white kurta and red apron standing beside his chowmein cart, looking at kids with gratitude, steaming iron kadhai on the cart."
+        }
+      ],
+      "visual_prompt": "Dadi Maa blessing Chintu and Bablu in the marketplace, Chatpata Chacha standing proudly next to his cart, colorful village background with bright sunbeams.",
+      "sdxl_prompt": "Dadi Maa blessing Chintu and Bablu in the marketplace, Chatpata Chacha standing proudly next to his cart, colorful village background with bright sunbeams, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "sunbeams",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle",
+        "elder_female"
+      ]
+    },
+    {
+      "key": "s30",
+      "lines": [
+        {
+          "speaker": "elder_female",
+          "text": "हमेशा याद रखना बच्चों, स्वाद तब दुगना हो जाता है जब वो किसी की मदद के काम आए! तुम्हारी दोस्ती और मेहनत ने आज इस बारिश वाली मुसीबत को यादगार बना दिया!",
+          "pause_after": 0.22,
+          "visual_prompt": "Close up of elder_female Dadi Maa smiling kindly, red bindi and silver hair bun visible, soft golden light on her face, kids nodding in front of her."
+        },
+        {
+          "speaker": "kid_hero",
+          "text": "दादी माँ, हमने तो बस वही किया जो आपने सिखाया था! दूसरों की मदद करने में जो मज़ा है, वो किसी और चीज़ में नहीं! हम हमेशा ऐसे ही सबकी सेवा करेंगे!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_hero in yellow t-shirt looking up at Dadi Maa with a determined and happy expression, kid_funny beside him with a playful satisfied look, bright marketplace."
+        }
+      ],
+      "visual_prompt": "Dadi Maa sharing wisdom with the kids, a glowing aura around the group, the wet mud-brick houses of Peepalpur framing the cozy village scene.",
+      "sdxl_prompt": "Dadi Maa sharing wisdom with the kids, a glowing aura around the group, the wet mud-brick houses of Peepalpur framing the cozy village scene, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "sparkles",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "elder_female"
+      ]
+    },
+    {
+      "key": "s31",
+      "lines": [
+        {
+          "speaker": "kid_funny",
+          "text": "यहाँ तो मेला लग गया है, हर कोई चाचा की चाऊमीन माँग रहा है! चिंटू देखो, चाचा की दुकान पर कितनी भीड़ है! खुशबू से तो पूरी गली महक उठी है!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_funny with hungry expression pointing at a crowd of villagers around uncle's stall, aroma swirls rising from the cart, people holding empty plates happily."
+        },
+        {
+          "speaker": "uncle",
+          "text": "चिंटू बेटा, तुम्हारी चतुराई से आज मेरी सारी सब्ज़ियाँ काम आ गईं और मेरी दुकान भी चमक उठी! मुझे तुम दोनों बच्चों पर आज बहुत ज़्यादा गर्व महसूस हो रहा है!",
+          "pause_after": 0.22,
+          "visual_prompt": "uncle Chatpata Chacha tossing noodles in a sizzling iron wok over blue flames, sparks flying, villagers waiting eagerly, bright red waist-apron visible, kid_hero smiling."
+        }
+      ],
+      "visual_prompt": "Bustling marketplace with villagers crowding around Chatpata Chacha's chowmein cart, steam and aroma filling the air, colorful clothes of the villagers creating a mela feel.",
+      "sdxl_prompt": "Bustling marketplace with villagers crowding around Chatpata Chacha's chowmein cart, steam and aroma filling the air, colorful clothes of the villagers creating a mela feel, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "wok_sizzle",
+      "camera": "pan_left",
+      "weather": "none",
+      "action": "cook_stir",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "s32",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "चाचा, हमें आपकी मदद करके बहुत खुशी मिली! और बब्लू को तो अंत में पेट भरकर गरम चाऊमीन भी मिल गई! सच में, मिलकर काम करने से बड़ी मुश्किलें भी हल होती हैं!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_hero standing next to kid_funny who is holding a plate of chowmein, uncle Chatpata Chacha laughing while handing out a napkin, wet street reflecting colors."
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "हाँ चाचा, मेरा पेट भी खुश और मेरा दिल भी खुश! जब हम साथ होते हैं, तो हर परेशानी चटपटी चाऊमीन की तरह मज़ेदार और आसान लगने लगती है, है ना चिंटू?",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_funny wearing round spectacles taking a big bite of noodles, kid_hero patting his back, colorful village background with blue sky, Peepal tree in distance."
+        }
+      ],
+      "visual_prompt": "Chintu and Bablu sharing a happy moment with Chatpata Chacha near the food cart, steam rising from fresh plates of chowmein, lively village atmosphere.",
+      "sdxl_prompt": "Chintu and Bablu sharing a happy moment with Chatpata Chacha near the food cart, steam rising from fresh plates of chowmein, lively village atmosphere, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "laugh_pop",
+      "camera": "zoom_in",
+      "weather": "sunbeams",
+      "action": "eat",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle",
+        "villager_a",
+        "villager_b"
+      ]
+    },
+    {
+      "key": "s33",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "पीपल के पेड़ की ठंडी छाँव में बैठकर बच्चों ने अपनी मेहनत का फल चखा! ये चाऊमीन आज पहले से भी ज़्यादा चटपटी और बहुत ज़्यादा मज़ेदार लग रही थी!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_hero and kid_funny sitting on a wooden bench under the massive ancient Peepal tree, eating from steel plates, sun rays filtering through green leaves above."
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "मेहनत का फल हमेशा मीठा होता है, पर आज तो ये तीखा और चटपटा है! हमारी ये दोस्ती और ये ज़ायका हमेशा ऐसे ही सलामत रहे! मज़ा आ गया दोस्तों!",
+          "pause_after": 0.22,
+          "visual_prompt": "Close up of kid_funny's face with a wide grin and noodle sauce on cheek, kid_hero laughing next to him, green and yellow clothes looking vibrant."
+        }
+      ],
+      "visual_prompt": "Kids enjoying their reward under the Peepal tree, plates of steaming chowmein, the rainbow still faintly visible in the clear blue sky over the village.",
+      "sdxl_prompt": "Kids enjoying their reward under the Peepal tree, plates of steaming chowmein, the rainbow still faintly visible in the clear blue sky over the village, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "none",
+      "action": "eat",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "villager_a",
+        "villager_b"
+      ]
+    },
+    {
+      "key": "s34",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "आज हमने सीखा कि टीमवर्क और दयालुता से हम किसी भी परेशानी को खुशियों के त्यौहार में बदल सकते हैं! पीपलपुर का ये दिन हम कभी भी नहीं भूलेंगे!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_hero in bright yellow t-shirt standing tall, golden sunbeams illuminating him, beautiful mud houses and flowering plants in the background, kid_funny nodding along."
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "बिल्कुल सही! जब हम मिलकर काम करते हैं, तो बारिश की मुसीबत भी एक शानदार दावत बन जाती है! हम दोनों की दोस्ती ने आज सबका दिल जीत लिया!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_funny putting an arm around kid_hero's shoulder, both smiling at the camera, clean marketplace with vibrant colors, lush greenery after the rain, no text."
+        }
+      ],
+      "visual_prompt": "Final reflection shot of Chintu and Bablu standing together as heroes of the village, sunset starting to cast a warm glow over Peepalpur's houses.",
+      "sdxl_prompt": "Final reflection shot of Chintu and Bablu standing together as heroes of the village, sunset starting to cast a warm glow over Peepalpur's houses, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "sunset",
+      "sfx": "magic_chime",
+      "camera": "zoom_in",
+      "weather": "sparkles",
+      "action": "talk",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "s35",
+      "lines": [
+        {
+          "speaker": "kid_hero",
+          "text": "उम्मीद है आपको हमारी कहानी पसंद आई होगी! चलो बब्लू, अब घर चलते हैं! हमारी और मज़ेदार कहानियों के लिए ANB Films को लाइक और सब्सक्राइब ज़रूर करें!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_hero and kid_funny waving energetically at camera, wide shot of village with rainbow and Peepal tree, kids wearing yellow and green clothes, bright energetic smiles."
+        },
+        {
+          "speaker": "kid_funny",
+          "text": "हाँ दोस्तों, भूलना मत! अगली बार फिर मिलेंगे एक नई कहानी के साथ, तब तक के लिए नमस्ते और अलविदा! अपना ख्याल रखना और हमेशा खुश रहना!",
+          "pause_after": 0.22,
+          "visual_prompt": "kid_funny blowing a kiss and waving, uncle and Dadi Maa waving in the background near the chowmein cart, golden sunset light over the entire village scene."
+        }
+      ],
+      "visual_prompt": "Entire cast waving at the audience from the Peepalpur village square, sun setting behind the hills, bright and joyful atmosphere, lush green landscape, no text.",
+      "sdxl_prompt": "Entire cast waving at the audience from the Peepalpur village square, sun setting behind the hills, bright and joyful atmosphere, lush green landscape, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "sunset",
+      "sfx": "laugh_pop",
+      "camera": "zoom_out",
+      "weather": "petals",
+      "action": "wave",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle",
+        "elder_female"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "key": "b000",
+      "scene_idx": 0,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "खूबसूरत पीपलपुर गाँव में मानसून की पहली फुहारें गिर रही थीं और चारों तरफ सुंदर हरियाली छा गई थी।",
+      "speaker": "narrator",
+      "visual_prompt": "Wide panoramic shot of Peepalpur village with lush green fields, mud houses with clay tiles, and gentle monsoon rain falling under a soft grey sky, no text.",
+      "sdxl_prompt": "Wide panoramic shot of Peepalpur village with lush green fields, mud houses with clay tiles, and gentle monsoon rain falling under a soft grey sky, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "laugh_pop",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b001",
+      "scene_idx": 0,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "देखो बब्लू! काले बादलों ने तो आज कमाल कर दिया है, अब बाहर चलकर बारिश में खूब मस्ती करते हैं!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Inside a colorful mud house, Chintu in yellow tiger t-shirt points excitedly out a wooden window toward the pouring rain, messy black hair framing his energetic smile.",
+      "sdxl_prompt": "Inside a colorful mud house, Chintu in yellow tiger t-shirt points excitedly out a wooden window toward the pouring rain, messy black hair framing his energetic smile, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b002",
+      "scene_idx": 1,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "हाँ चिंटू! बारिश के ठंडे पानी में छपाक-छपाक करने से बढ़कर और क्या खुशी हो सकती है भला?",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu in green striped polo shirt and round spectacles jumps up and down inside the house, his face glowing with a playful and hungry expression.",
+      "sdxl_prompt": "Bablu in green striped polo shirt and round spectacles jumps up and down inside the house, his face glowing with a playful and hungry expression, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "laugh_pop",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "none",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b003",
+      "scene_idx": 1,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "जल्दी करो! अपनी चप्पलें पहन लो और फिर हम दोनों मिलकर इन पानी के गहरे गड्ढों में कूदेंगे।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu grabs his red sneakers near the door while Bablu struggles to put on his brown cargo shorts, both kids laughing in the middle of the room.",
+      "sdxl_prompt": "Chintu grabs his red sneakers near the door while Bablu struggles to put on his brown cargo shorts, both kids laughing in the middle of the room, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "none",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b004",
+      "scene_idx": 2,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "दोनों दोस्त बारिश का आनंद लेने लगे, पर तभी ठंडी हवा के साथ एक सौंधी खुशबू हवा में घुली।",
+      "speaker": "narrator",
+      "visual_prompt": "Outside on a cobblestone street, Chintu and Bablu jump into a large puddle, splashing water everywhere while colorful houses line the rain-washed path.",
+      "sdxl_prompt": "Outside on a cobblestone street, Chintu and Bablu jump into a large puddle, splashing water everywhere while colorful houses line the rain-washed path, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "rain_thunder",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b005",
+      "scene_idx": 2,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चिंटू, मुझे लगता है कि मेरी भूख जाग गई है! क्या तुम्हें भी चटपटी चाउमीन की याद आई?",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu stops jumping and sniffs the air deeply, his round spectacles fogging up slightly as he holds his tummy with a wide, hopeful grin.",
+      "sdxl_prompt": "Bablu stops jumping and sniffs the air deeply, his round spectacles fogging up slightly as he holds his tummy with a wide, hopeful grin, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "aroma_swirl",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b006",
+      "scene_idx": 3,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "तुमने सही पकड़ा बब्लू! बारिश के इस सुहावने मौसम में गरमा-गरम चाउमीन खाना सबसे बेहतरीन काम होगा।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu wipes rain from his forehead, smiling at Bablu as they stand near a large ancient Peepal tree with thick hanging roots in the village center.",
+      "sdxl_prompt": "Chintu wipes rain from his forehead, smiling at Bablu as they stand near a large ancient Peepal tree with thick hanging roots in the village center, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "whoosh",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b007",
+      "scene_idx": 3,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चलो जल्दी से चटपटा चाचा की दुकान की तरफ दौड़ते हैं, वरना कहीं सारा सामान खत्म न हो जाए!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu starts running down the slippery cobblestone street toward the marketplace, his brown cargo shorts getting wet as he leads the way eagerly.",
+      "sdxl_prompt": "Bablu starts running down the slippery cobblestone street toward the marketplace, his brown cargo shorts getting wet as he leads the way eagerly, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "none",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b008",
+      "scene_idx": 4,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "वे पीपल के पुराने पेड़ के पास चटपटा चाचा के ठेले पर पहुँचे, जो सुंदर रोशनी से सजा था।",
+      "speaker": "narrator",
+      "visual_prompt": "A small wooden food stall with a colorful tin roof stands under the giant Peepal tree, steam rising from a large iron wok, no text.",
+      "sdxl_prompt": "A small wooden food stall with a colorful tin roof stands under the giant Peepal tree, steam rising from a large iron wok, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "none",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b009",
+      "scene_idx": 4,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "नमस्ते बच्चों! आज तो भारी बारिश ने पूरा बाज़ार ही खाली कर दिया है, कोई ग्राहक नहीं आया।",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha in a white kurta and red waist-apron stands behind his stall, looking sadly at the empty village square while rain pours around him.",
+      "sdxl_prompt": "Chatpata Chacha in a white kurta and red waist-apron stands behind his stall, looking sadly at the empty village square while rain pours around him, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b010",
+      "scene_idx": 5,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "अरे चाचा, आप इतने उदास क्यों लग रहे हैं? आपकी दुकान तो हमेशा लोगों की भीड़ से भरी रहती थी।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu leans against the wooden counter of the stall, looking up at Chatpata Chacha with concern, his yellow tiger t-shirt soaked from the rain.",
+      "sdxl_prompt": "Chintu leans against the wooden counter of the stall, looking up at Chatpata Chacha with concern, his yellow tiger t-shirt soaked from the rain, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "none",
+      "characters": [
+        "kid_hero",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b011",
+      "scene_idx": 5,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बेटा, आज की तेज़ बारिश में कोई घर से बाहर नहीं निकला, मेरा सारा सामान यूँ ही रखा रह गया।",
+      "speaker": "uncle",
+      "visual_prompt": "Close up of Chatpata Chacha's face, his thin mustache drooping slightly as he gestures toward the rows of unused bowls and plates on his cart.",
+      "sdxl_prompt": "Close up of Chatpata Chacha's face, his thin mustache drooping slightly as he gestures toward the rows of unused bowls and plates on his cart, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "none",
+      "characters": [
+        "kid_hero",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b012",
+      "scene_idx": 6,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "मुझे डर है कि ये ताज़ा सब्जियाँ और कटी हुई पत्तागोभी शाम तक खराब हो सकती हैं, बहुत नुकसान होगा।",
+      "speaker": "uncle",
+      "visual_prompt": "Uncle shows a basket filled with freshly chopped bright green cabbage, red carrots, and onions, looking worried about the wastage under the stall light.",
+      "sdxl_prompt": "Uncle shows a basket filled with freshly chopped bright green cabbage, red carrots, and onions, looking worried about the wastage under the stall light, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "laugh_pop",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "none",
+      "characters": [
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b013",
+      "scene_idx": 6,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चाचा, आप फिक्र मत कीजिए! हम यहाँ आ गए हैं और आपकी चाउमीन की महक हमें यहाँ लाई है।",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu adjusts his spectacles and points to his stomach, trying to make the uncle laugh while standing under the edge of the stall's roof.",
+      "sdxl_prompt": "Bablu adjusts his spectacles and points to his stomach, trying to make the uncle laugh while standing under the edge of the stall's roof, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "none",
+      "characters": [
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b014",
+      "scene_idx": 7,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चाचा, उदासी छोड़िए! अपनी कढ़ाई में आग जलाइये और हमें अपनी सबसे बेहतरीन और तीखी चाउमीन खिलाइये।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu claps his hands together, encouraging the uncle as the blue gas flame under the iron kadhai starts to flicker and glow brightly.",
+      "sdxl_prompt": "Chintu claps his hands together, encouraging the uncle as the blue gas flame under the iron kadhai starts to flicker and glow brightly, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "kitchen_sizzle",
+      "sfx": "wok_sizzle",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "wok_flame_toss",
+      "characters": [
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "b015",
+      "scene_idx": 7,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "तुम सही कहते हो बेटा, काम करने से ही मन खुश होगा, मैं अभी चूल्हा जलाकर कढ़ाई गर्म करता हूँ।",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha smiles broadly, his white Gandhi cap sitting straight as he grabs a large spatula and prepares to start cooking.",
+      "sdxl_prompt": "Chatpata Chacha smiles broadly, his white Gandhi cap sitting straight as he grabs a large spatula and prepares to start cooking, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "kitchen_sizzle",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "none",
+      "characters": [
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "b016",
+      "scene_idx": 8,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चाचा, मुझे तो पहले एक छोटी टेस्टिंग प्लेट चाहिए ताकि मैं बता सकूँ कि मसाला एकदम सही है!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu leans over the counter, eyes wide behind his round spectacles as he watches the noodles toss in the air over the wok flames.",
+      "sdxl_prompt": "Bablu leans over the counter, eyes wide behind his round spectacles as he watches the noodles toss in the air over the wok flames, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "wok_sizzle",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "aroma_swirl",
+      "characters": [
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b017",
+      "scene_idx": 8,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बब्लू की बातें सुनकर चाचा के चेहरे पर मुस्कान आ गई और उन्होंने चाउमीन उछालना शुरू कर दिया।",
+      "speaker": "narrator",
+      "visual_prompt": "Chatpata Chacha tosses a huge mountain of noodles in the air with skill, steam and spicy aromas swirling around the brightly lit food cart.",
+      "sdxl_prompt": "Chatpata Chacha tosses a huge mountain of noodles in the air with skill, steam and spicy aromas swirling around the brightly lit food cart, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "wok_flame_toss",
+      "characters": [
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b018",
+      "scene_idx": 9,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "अचानक आसमान में घने काले बादल छा गए और बारिश बहुत तेज़ होने लगी।",
+      "speaker": "narrator",
+      "visual_prompt": "Heavy monsoon rain pouring over a small village market, Chatpata Chacha’s colorful chowmein stall under a large ancient Peepal tree with rain splashing everywhere, no text",
+      "sdxl_prompt": "Heavy monsoon rain pouring over a small village market, Chatpata Chacha’s colorful chowmein stall under a large ancient Peepal tree with rain splashing everywhere, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "rain_thunder",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "thunder_flash",
+      "characters": [
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b019",
+      "scene_idx": 9,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "अरे बाप रे! इतनी तेज़ बारिश में तो मेरा सारा सामान भीग जाएगा बच्चों।",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha in white kurta and red waist-apron looking worriedly at the sky, standing under the thatched roof of his cart with steam rising, no text",
+      "sdxl_prompt": "Chatpata Chacha in white kurta and red waist-apron looking worriedly at the sky, standing under the thatched roof of his cart with steam rising, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "thunder_flash",
+      "characters": [
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b020",
+      "scene_idx": 9,
+      "line_idx": 2,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चचा, हमें जल्दी से कुछ करना होगा वरना आपकी चटपटी चाऊमीन खराब हो जाएगी!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Chubby Bablu in green and white striped polo shirt and round spectacles looking worriedly at the plates of noodles, rain blurring the background, no text",
+      "sdxl_prompt": "Chubby Bablu in green and white striped polo shirt and round spectacles looking worriedly at the plates of noodles, rain blurring the background, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "thunder_flash",
+      "characters": [
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b021",
+      "scene_idx": 10,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "तभी गाँव के मंदिर की तरफ से कुछ लोगों के चिल्लाने की आवाज़ आई।",
+      "speaker": "narrator",
+      "visual_prompt": "Rainy village street leading toward an old temple, villagers seen as blurry silhouettes in the distance through the heavy downpour, no text",
+      "sdxl_prompt": "Rainy village street leading toward an old temple, villagers seen as blurry silhouettes in the distance through the heavy downpour, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b022",
+      "scene_idx": 10,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "सुनो दोस्तों! लगता है मंदिर के पुराने पुल पर कोई बड़ी मुसीबत आ गई है।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu in yellow tiger t-shirt and blue denim shorts cupping his ear to listen, standing next to the colorful chowmein cart, no text",
+      "sdxl_prompt": "Chintu in yellow tiger t-shirt and blue denim shorts cupping his ear to listen, standing next to the colorful chowmein cart, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b023",
+      "scene_idx": 10,
+      "line_idx": 2,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "मुझे तो बहुत डर लग रहा है चिंटू, वहाँ पानी बहुत भर गया होगा!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu looking scared, adjusting his round spectacles while rain drips from the cart's edge onto his cargo shorts, no text",
+      "sdxl_prompt": "Bablu looking scared, adjusting his round spectacles while rain drips from the cart's edge onto his cargo shorts, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b024",
+      "scene_idx": 11,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चचा, देखिए! गाँव का पुराना पुल पूरी तरह से पानी में डूब गया है!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu pointing toward a distant scene of a stone bridge over a small river, water splashing over the sides of the ancient structure, no text",
+      "sdxl_prompt": "Chintu pointing toward a distant scene of a stone bridge over a small river, water splashing over the sides of the ancient structure, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b025",
+      "scene_idx": 11,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "ओह नहीं! वहाँ तो दादी माँ और बहुत से लोग फँसे हुए होंगे बच्चों।",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha touching his white Gandhi cap in distress, looking toward the flooded bridge area through the rain curtains, no text",
+      "sdxl_prompt": "Chatpata Chacha touching his white Gandhi cap in distress, looking toward the flooded bridge area through the rain curtains, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b026",
+      "scene_idx": 11,
+      "line_idx": 2,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "इतनी ठंड में सब लोग भूखे-प्यासे होंगे, हमें उनकी मदद करनी ही होगी!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu shivering slightly in his striped polo, looking determinedly at Chintu and Chacha under the stall roof, no text",
+      "sdxl_prompt": "Bablu shivering slightly in his striped polo, looking determinedly at Chintu and Chacha under the stall roof, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b027",
+      "scene_idx": 12,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "मंदिर के पास दादी माँ और गाँव वाले भीगते हुए मदद का इंतज़ार कर रहे थे।",
+      "speaker": "narrator",
+      "visual_prompt": "Dadi Maa in light purple saree with gold border standing under a small stone alcove near the temple, looking cold and worried, no text",
+      "sdxl_prompt": "Dadi Maa in light purple saree with gold border standing under a small stone alcove near the temple, looking cold and worried, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "elder_female"
+      ]
+    },
+    {
+      "key": "b028",
+      "scene_idx": 12,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बेटा, बारिश रुकने का नाम नहीं ले रही और बच्चे भूख से रो रहे हैं।",
+      "speaker": "elder_female",
+      "visual_prompt": "Dadi Maa with silver hair bun and round spectacles, talking to other worried villagers under the temple's rain-soaked stone overhang, no text",
+      "sdxl_prompt": "Dadi Maa with silver hair bun and round spectacles, talking to other worried villagers under the temple's rain-soaked stone overhang, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "elder_female"
+      ]
+    },
+    {
+      "key": "b029",
+      "scene_idx": 12,
+      "line_idx": 2,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "पुल के चारों तरफ कीचड़ ही कीचड़ था और रास्ता बहुत मुश्किल हो गया था।",
+      "speaker": "narrator",
+      "visual_prompt": "Close-up of thick brown slippery mud around the temple stairs and the entrance to the flooded stone bridge, rain hitting the puddles, no text",
+      "sdxl_prompt": "Close-up of thick brown slippery mud around the temple stairs and the entrance to the flooded stone bridge, rain hitting the puddles, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "elder_female"
+      ]
+    },
+    {
+      "key": "b030",
+      "scene_idx": 13,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "मेरे पास यहाँ ढेर सारी चाऊमीन और गरम सब्जियाँ हैं, पर मैं वहाँ कैसे जाऊँ?",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha looking at his large iron wok full of vegetables and noodles, steam rising into the rainy air, no text",
+      "sdxl_prompt": "Chatpata Chacha looking at his large iron wok full of vegetables and noodles, steam rising into the rainy air, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "wok_sizzle",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "wok_flame_toss",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b031",
+      "scene_idx": 13,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चचा, आपका ठेला बहुत भारी है और रास्ता बहुत ही ज़्यादा फिसलन भरा है!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu looking down at the cart's wooden wheels sinking into the mud outside the stall area, rain pouring on his yellow t-shirt, no text",
+      "sdxl_prompt": "Chintu looking down at the cart's wooden wheels sinking into the mud outside the stall area, rain pouring on his yellow t-shirt, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b032",
+      "scene_idx": 13,
+      "line_idx": 2,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "अगर ठेला कीचड़ में फँस गया तो हमारा सारा खाना मिट्टी में मिल जाएगा।",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu gesturing to the wide muddy street, looking worriedly at the heavy wooden chowmein cart and the overflowing drain nearby, no text",
+      "sdxl_prompt": "Bablu gesturing to the wide muddy street, looking worriedly at the heavy wooden chowmein cart and the overflowing drain nearby, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b033",
+      "scene_idx": 14,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "एक मिनट रुको! अगर हम सब मिलकर ज़ोर लगाएँ तो शायद हम पहुँच सकें।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu’s face lighting up with a bright energetic smile, a small 'lightbulb' moment, messy black hair wet from the rain, no text",
+      "sdxl_prompt": "Chintu’s face lighting up with a bright energetic smile, a small 'lightbulb' moment, messy black hair wet from the rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "magic_chime",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b034",
+      "scene_idx": 14,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चिंटू, क्या तुम पागल हो गए हो? यह ठेला हम बच्चों से नहीं हिलेगा!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu character with fogged spectacles and hand on stomach, standing skeptically next to a heavy wooden cart in a rain-drenched Indian marketplace, vibrant 2D Gomu-Toons animation style.",
+      "sdxl_prompt": "Bablu character with fogged spectacles and hand on stomach, standing skeptically next to a heavy wooden cart in a rain-drenched Indian marketplace, vibrant 2D Gomu-Toons animation style, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b035",
+      "scene_idx": 14,
+      "line_idx": 2,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चिंटू के दिमाग में एक बहुत ही समझदारी वाला उपाय आया था।",
+      "speaker": "narrator",
+      "visual_prompt": "Chintu looking at some wooden planks lying near a house and then back at the heavy cart wheels in the mud, no text",
+      "sdxl_prompt": "Chintu looking at some wooden planks lying near a house and then back at the heavy cart wheels in the mud, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b036",
+      "scene_idx": 15,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चिंटू, देखो कितना ज़्यादा कीचड़ है, हमारे जूते भी इसमें धँस रहे हैं!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu’s red sneakers sinking into deep brown mud, rain making the ground look like a chocolate river, no text",
+      "sdxl_prompt": "Bablu’s red sneakers sinking into deep brown mud, rain making the ground look like a chocolate river, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "rain_thunder",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "thunder_flash",
+      "characters": [
+        "kid_funny",
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "b037",
+      "scene_idx": 15,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बिल्कुल सही बब्लू, ठेला हिलाना तो दूर, हम खुद भी यहाँ ठीक से खड़े नहीं पा रहे।",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha slipping slightly on the wet cobblestone and catching himself on the side of the wooden cart, no text",
+      "sdxl_prompt": "Chatpata Chacha slipping slightly on the wet cobblestone and catching himself on the side of the wooden cart, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "thunder_flash",
+      "characters": [
+        "kid_funny",
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "b038",
+      "scene_idx": 15,
+      "line_idx": 2,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "यही तो चुनौती है चचा, पर हमें दादी माँ के पास खाना पहुँचाना ही होगा।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu looking toward the distant temple silhouette through the rain, eyes full of determination and kindness, no text",
+      "sdxl_prompt": "Chintu looking toward the distant temple silhouette through the rain, eyes full of determination and kindness, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "thunder_flash",
+      "characters": [
+        "kid_funny",
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "b039",
+      "scene_idx": 16,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "हमें इस कीचड़ के ऊपर से एक रास्ता बनाना होगा ताकि ठेला आसानी से निकल सके।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu pointing at the long wooden planks leaning against a nearby mud house wall, rain splashing off the wood, no text",
+      "sdxl_prompt": "Chintu pointing at the long wooden planks leaning against a nearby mud house wall, rain splashing off the wood, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "laugh_pop",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b040",
+      "scene_idx": 16,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चिंटू बेटा, तुम्हारी हिम्मत देखकर मुझे बहुत गर्व महसूस हो रहा है!",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha smiling warmly at Chintu, placing a hand on his shoulder while the red apron gets soaked in the rain, no text",
+      "sdxl_prompt": "Chatpata Chacha smiling warmly at Chintu, placing a hand on his shoulder while the red apron gets soaked in the rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b041",
+      "scene_idx": 16,
+      "line_idx": 2,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "ठीक है! अगर दादी माँ को चाऊमीन खिलानी है, तो मैं भी पूरी ताकत लगाऊँगा!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu rolling up his green and white striped sleeves, showing his muscles with a funny but determined expression, no text",
+      "sdxl_prompt": "Bablu rolling up his green and white striped sleeves, showing his muscles with a funny but determined expression, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "uncle",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b042",
+      "scene_idx": 17,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बारिश और तेज़ हो गई थी, लेकिन इन तीनों का हौसला अब और भी बढ़ गया था।",
+      "speaker": "narrator",
+      "visual_prompt": "Wide shot of the village square, rain coming down in sheets, with the trio beginning to gather materials around the cart, no text",
+      "sdxl_prompt": "Wide shot of the village square, rain coming down in sheets, with the trio beginning to gather materials around the cart, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "whoosh",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b043",
+      "scene_idx": 17,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चलो बच्चों, भगवान का नाम लेकर इस खाने को ज़रूरत मंदों तक पहुँचाते हैं!",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha grabbing the handles of the heavy wooden cart, muscles tensed under his white kurta, preparing to move, no text",
+      "sdxl_prompt": "Chatpata Chacha grabbing the handles of the heavy wooden cart, muscles tensed under his white kurta, preparing to move, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b044",
+      "scene_idx": 17,
+      "line_idx": 2,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "हाँ चचा, एक, दो, तीन... ज़ोर लगा के हईशा! चलिए मंदिर की ओर!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu and Bablu getting into position behind the cart, hands pressed against the wooden frame, rain dripping from their hair, no text",
+      "sdxl_prompt": "Chintu and Bablu getting into position behind the cart, hands pressed against the wooden frame, rain dripping from their hair, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "uncle",
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b045",
+      "scene_idx": 18,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बारिश बहुत तेज़ थी पर चिंटू के पास एक शानदार तरकीब थी।",
+      "speaker": "narrator",
+      "visual_prompt": "Heavy rain falling on Peepalpur village street with mud puddles, Chintu in yellow tiger t-shirt pointing towards a pile of long wooden planks near a shed, no text",
+      "sdxl_prompt": "Heavy rain falling on Peepalpur village street with mud puddles, Chintu in yellow tiger t-shirt pointing towards a pile of long wooden planks near a shed, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "rain_thunder",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "thunder_flash",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b046",
+      "scene_idx": 18,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बब्लू, वो लकड़ी के तख्ते देखो! हम उनसे कीचड़ में रास्ता बनाएंगे और चाचा का ठेला आगे ले जाएंगे।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu wearing red sneakers standing in rain next to Bablu in green striped shirt, pointing at wooden planks behind a village house with clay tile roof, no text",
+      "sdxl_prompt": "Chintu wearing red sneakers standing in rain next to Bablu in green striped shirt, pointing at wooden planks behind a village house with clay tile roof, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "thunder_flash",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b047",
+      "scene_idx": 19,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "पर चिंटू, ये ठेला बहुत भारी है और रास्ता बहुत फिसलन भरा!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu in green striped polo shirt and spectacles looking worried at the heavy wooden chowmein cart stuck in thick brown mud, rain pouring down, no text",
+      "sdxl_prompt": "Bablu in green striped polo shirt and spectacles looking worried at the heavy wooden chowmein cart stuck in thick brown mud, rain pouring down, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_funny",
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "b048",
+      "scene_idx": 19,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बेटा, अगर इरादा नेक और हौसला बुलंद हो, तो हर मुश्किल राह आसान हो जाती है।",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha in white kurta and red apron placing a hand on Bablu's shoulder near the colorful chowmein cart, rain droplets on his white Gandhi cap, no text",
+      "sdxl_prompt": "Chatpata Chacha in white kurta and red apron placing a hand on Bablu's shoulder near the colorful chowmein cart, rain droplets on his white Gandhi cap, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_funny",
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "b049",
+      "scene_idx": 20,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "तीनों ने मिलकर एक बड़ी नीली तिरपाल से ठेले को अच्छी तरह ढक दिया ताकि खाना खराब ना हो।",
+      "speaker": "narrator",
+      "visual_prompt": "Chintu, Bablu, and Chacha stretching a large blue waterproof tarpaulin over the roof of the chowmein cart to protect the stove and vegetables, no text",
+      "sdxl_prompt": "Chintu, Bablu, and Chacha stretching a large blue waterproof tarpaulin over the roof of the chowmein cart to protect the stove and vegetables, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b050",
+      "scene_idx": 20,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "शाबाश बच्चों! अब बारिश से हमारा सारा कीमती सामान और चाउमीन का मसाला बिल्कुल सुरक्षित रहेगा।",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha tying a rope to secure the tarpaulin while Chintu holds the edge, the bright red apron visible against the blue plastic sheet, no text",
+      "sdxl_prompt": "Chatpata Chacha tying a rope to secure the tarpaulin while Chintu holds the edge, the bright red apron visible against the blue plastic sheet, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b051",
+      "scene_idx": 21,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बब्लू, यहाँ अगला तख्ता रखो! अब पहिए कीचड़ में नहीं फिसलेंगे।",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu in yellow t-shirt bending down to place a long wooden plank over deep mud in the village street, creating a temporary wooden path, no text",
+      "sdxl_prompt": "Chintu in yellow t-shirt bending down to place a long wooden plank over deep mud in the village street, creating a temporary wooden path, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "whoosh",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b052",
+      "scene_idx": 21,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "अरे वाह चिंटू! ये तो रेल की पटरी जैसा बन गया। चलो जल्दी धक्का लगाते हैं!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu carrying another wooden plank towards the cart, his spectacles fogged up from the rain, smiling at the wooden bridge they are making, no text",
+      "sdxl_prompt": "Bablu carrying another wooden plank towards the cart, his spectacles fogged up from the rain, smiling at the wooden bridge they are making, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b053",
+      "scene_idx": 22,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "भीगते हुए और कीचड़ के बीच, तीनों ने पूरी ताकत लगाकर भारी ठेले को आगे धकेला।",
+      "speaker": "narrator",
+      "visual_prompt": "Side view of Chintu and Bablu pushing the back of the chowmein cart while Chacha steers the front handle through the rainy village street, no text",
+      "sdxl_prompt": "Side view of Chintu and Bablu pushing the back of the chowmein cart while Chacha steers the front handle through the rainy village street, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "laugh_pop",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b054",
+      "scene_idx": 22,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "ज़ोर लगा के... हईशा! बस थोड़ा और दोस्तों, हम पहुँचने ही वाले हैं!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Close up of Chintu's determined face with messy wet hair, pushing the wooden frame of the cart, rain splashing off his yellow t-shirt, no text",
+      "sdxl_prompt": "Close up of Chintu's determined face with messy wet hair, pushing the wooden frame of the cart, rain splashing off his yellow t-shirt, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b055",
+      "scene_idx": 23,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "देखो बच्चों, हम मंदिर के पास पहुँच गए! वहाँ पुल के पास सब परेशान लग रहे हैं।",
+      "speaker": "uncle",
+      "visual_prompt": "Chatpata Chacha pointing ahead towards an ancient stone temple and a waterlogged bridge where a group of villagers are standing under a tin roof, no text",
+      "sdxl_prompt": "Chatpata Chacha pointing ahead towards an ancient stone temple and a waterlogged bridge where a group of villagers are standing under a tin roof, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "b056",
+      "scene_idx": 23,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "दादी माँ घबराइए मत, हम सही समय पर गरमा-गरम खाना लेकर आ गए हैं!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Chintu waving his hand excitedly at the distant villagers while standing next to the blue-covered cart in the heavy rain, no text",
+      "sdxl_prompt": "Chintu waving his hand excitedly at the distant villagers while standing next to the blue-covered cart in the heavy rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "uncle",
+        "kid_hero"
+      ]
+    },
+    {
+      "key": "b057",
+      "scene_idx": 24,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "अरे देखो, चिंटू और बब्लू आ गए! साथ में नेक दिल चाटपाटा चाचा भी हैं।",
+      "speaker": "elder_female",
+      "visual_prompt": "Dadi Maa in a light purple saree and silver hair bun standing under a temple porch, looking out at the arriving cart with relief, no text",
+      "sdxl_prompt": "Dadi Maa in a light purple saree and silver hair bun standing under a temple porch, looking out at the arriving cart with relief, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "magic_chime",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "elder_female",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b058",
+      "scene_idx": 24,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "दादी माँ, बस पाँच मिनट! अब किसी को भी इस ठंड में भूखा नहीं रहना पड़ेगा।",
+      "speaker": "kid_funny",
+      "visual_prompt": "Bablu reaching the temple porch, wiping his spectacles and smiling at Dadi Maa, the cart stopped safely behind him under the rain, no text",
+      "sdxl_prompt": "Bablu reaching the temple porch, wiping his spectacles and smiling at Dadi Maa, the cart stopped safely behind him under the rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "elder_female",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b059",
+      "scene_idx": 25,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चाचा ने तुरंत अपनी लोहे की कड़ाही चढ़ाई और ताज़ा सब्ज़ियाँ भूननी शुरू कर दीं।",
+      "speaker": "narrator",
+      "visual_prompt": "Close up of a large iron wok on a gas stove inside the cart, Chatpata Chacha tossing noodles and colorful vegetables with a spatula, no text",
+      "sdxl_prompt": "Close up of a large iron wok on a gas stove inside the cart, Chatpata Chacha tossing noodles and colorful vegetables with a spatula, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "wok_sizzle",
+      "camera": "pan_left",
+      "weather": "rain",
+      "fx": "wok_flame_toss",
+      "characters": [
+        "uncle"
+      ]
+    },
+    {
+      "key": "b060",
+      "scene_idx": 25,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "लो बच्चों और गाँव वालों, ज़ायकेदार और गरमा-गरम चटपटी चाउमीन बिल्कुल तैयार है!",
+      "speaker": "uncle",
+      "visual_prompt": "Uncle Chatpata Chacha in white kurta and red apron smiling as aroma swirls rise from his chowmein cart's sizzling wok, blue flames glowing in rain.",
+      "sdxl_prompt": "Uncle Chatpata Chacha in white kurta and red apron smiling as aroma swirls rise from his chowmein cart's sizzling wok, blue flames glowing in rain, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "rain",
+      "fx": "aroma_swirl",
+      "characters": [
+        "uncle"
+      ]
+    },
+    {
+      "key": "b061",
+      "scene_idx": 26,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "तुम दोनों बच्चों ने आज बहुत बड़ा और नेक काम किया है, मेरी दुआएँ तुम्हारे साथ हैं।",
+      "speaker": "elder_female",
+      "visual_prompt": "Dadi Maa in purple saree holding a leaf plate of steaming noodles, placing her hand on Chintu's messy hair in blessing during the village rain.",
+      "sdxl_prompt": "Dadi Maa in purple saree holding a leaf plate of steaming noodles, placing her hand on Chintu's messy hair in blessing during the village rain, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "bell",
+      "camera": "pan_right",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "elder_female",
+        "kid_hero",
+        "kid_funny",
+        "villager_a",
+        "villager_b"
+      ]
+    },
+    {
+      "key": "b062",
+      "scene_idx": 26,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "सच में दादी माँ, इस बारिश में गरमा-गरम चाउमीन खाने का मज़ा ही कुछ और है!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Kid_hero Chintu and kid_funny Bablu holding plates of steaming chowmein, smiling happily under the temple roof while villagers eat behind them in the rain.",
+      "sdxl_prompt": "Kid_hero Chintu and kid_funny Bablu holding plates of steaming chowmein, smiling happily under the temple roof while villagers eat behind them in the rain, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "rain",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "rain",
+      "fx": "rain",
+      "characters": [
+        "elder_female",
+        "kid_hero",
+        "kid_funny",
+        "villager_a",
+        "villager_b"
+      ]
+    },
+    {
+      "key": "b063",
+      "scene_idx": 27,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "देखो बब्लू, बारिश रुक गई और सूरज निकल आया है! अब मौसम कितना साफ़ और सुंदर लग रहा है ना? चारों तरफ ताज़गी ही ताज़गी महसूस हो रही है, सब कुछ कितना चमक रहा है!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Kid_hero Chintu and kid_funny Bablu pointing at the sky near puddles, wet village street with sunbeams through clouds, sparkling droplets on leaves after rain.",
+      "sdxl_prompt": "Kid_hero Chintu and kid_funny Bablu pointing at the sky near puddles, wet village street with sunbeams through clouds, sparkling droplets on leaves after rain, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "laugh_pop",
+      "camera": "pan_left",
+      "weather": "sunbeams",
+      "fx": "sunbeams",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b064",
+      "scene_idx": 27,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "हाँ चिंटू, ताज़ी हवा में गीली मिट्टी की महक कितनी अच्छी लग रही है! देखो, पंछी भी चहकने लगे हैं! ऐसा लग रहा है जैसे पूरा पीपलपुर गाँव मुस्कुरा रहा है!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Kid_funny Bablu with round spectacles looking at birds on a tree, kid_hero Chintu smiling beside him, village mud houses with clean rain-washed walls, golden sunlight.",
+      "sdxl_prompt": "Kid_funny Bablu with round spectacles looking at birds on a tree, kid_hero Chintu smiling beside him, village mud houses with clean rain-washed walls, golden sunlight, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "sunbeams",
+      "fx": "aroma_swirl",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b065",
+      "scene_idx": 28,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "आसमान में सात रंगों का एक अद्भुत और विशाल इंद्रधनुष खिल उठा! आज प्रकृति भी इन छोटे बहादुर बच्चों और उनकी नेक दिली की इस छोटी सी जीत का बड़ा जश्न मना रही थी!",
+      "speaker": "narrator",
+      "visual_prompt": "A gigantic colorful rainbow arching over a huge ancient Peepal tree, bright blue sky with soft clouds, vibrant green grass and mud houses after rain.",
+      "sdxl_prompt": "A gigantic colorful rainbow arching over a huge ancient Peepal tree, bright blue sky with soft clouds, vibrant green grass and mud houses after rain, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "magic_chime",
+      "camera": "pan_right",
+      "weather": "none",
+      "fx": "none",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b066",
+      "scene_idx": 28,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "अरे वाह! आसमान में देखो कितना प्यारा इंद्रधनुष निकला है! इसके सुंदर रंग पीपल के पेड़ के पीछे कितने अच्छे लग रहे हैं! ये दिन तो सच में जादू जैसा बन गया है!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Kid_hero Chintu looking up with wide eyes and energetic smile, pointing towards the rainbow, yellow tiger t-shirt glowing in sunlight near the ancient Peepal tree.",
+      "sdxl_prompt": "Kid_hero Chintu looking up with wide eyes and energetic smile, pointing towards the rainbow, yellow tiger t-shirt glowing in sunlight near the ancient Peepal tree, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "none",
+      "fx": "none",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b067",
+      "scene_idx": 29,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बच्चों, तुम दोनों ने आज बहुत नेक काम किया है! इस मुश्किल घड़ी में गरम खाना खिलाकर तुमने सबका दिल जीत लिया! तुम दोनों पीपलपुर के असली छोटे हीरो हो!",
+      "speaker": "elder_female",
+      "visual_prompt": "Elder_female Dadi Maa in purple saree placing hands on Chintu and Bablu's heads, smiling warmly with spectacles on a wet cobblestone street in village marketplace.",
+      "sdxl_prompt": "Elder_female Dadi Maa in purple saree placing hands on Chintu and Bablu's heads, smiling warmly with spectacles on a wet cobblestone street in village marketplace, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "sunbeams",
+      "fx": "sunbeams",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle",
+        "elder_female"
+      ]
+    },
+    {
+      "key": "b068",
+      "scene_idx": 29,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "दादी माँ सही कह रही हैं! इन बच्चों की वजह से ही मैं आप सब तक पहुँच सका! आज इनकी हिम्मत ने मुझे भी नई उम्मीद और बहुत सारी खुशियाँ दी हैं!",
+      "speaker": "uncle",
+      "visual_prompt": "Uncle Chatpata Chacha in white kurta and red apron standing beside his chowmein cart, looking at kids with gratitude, steaming iron kadhai on the cart.",
+      "sdxl_prompt": "Uncle Chatpata Chacha in white kurta and red apron standing beside his chowmein cart, looking at kids with gratitude, steaming iron kadhai on the cart, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "sunbeams",
+      "fx": "sunbeams",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle",
+        "elder_female"
+      ]
+    },
+    {
+      "key": "b069",
+      "scene_idx": 30,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "हमेशा याद रखना बच्चों, स्वाद तब दुगना हो जाता है जब वो किसी की मदद के काम आए! तुम्हारी दोस्ती और मेहनत ने आज इस बारिश वाली मुसीबत को यादगार बना दिया!",
+      "speaker": "elder_female",
+      "visual_prompt": "Elder_female Dadi Maa in purple saree smiling kindly in a close-up shot, red bindi and silver hair bun visible, soft golden light on her face.",
+      "sdxl_prompt": "Elder_female Dadi Maa in purple saree smiling kindly in a close-up shot, red bindi and silver hair bun visible, soft golden light on her face, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_right",
+      "weather": "sparkles",
+      "fx": "sparkles",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "elder_female"
+      ]
+    },
+    {
+      "key": "b070",
+      "scene_idx": 30,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "दादी माँ, हमने तो बस वही किया जो आपने सिखाया था! दूसरों की मदद करने में जो मज़ा है, वो किसी और चीज़ में नहीं! हम हमेशा ऐसे ही सबकी सेवा करेंगे!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Kid_hero Chintu in yellow t-shirt looking up at Dadi Maa with a determined expression, kid_funny Bablu beside him with a playful satisfied look, bright marketplace.",
+      "sdxl_prompt": "Kid_hero Chintu in yellow t-shirt looking up at Dadi Maa with a determined expression, kid_funny Bablu beside him with a playful satisfied look, bright marketplace, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "sparkles",
+      "fx": "sparkles",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "elder_female"
+      ]
+    },
+    {
+      "key": "b071",
+      "scene_idx": 31,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "यहाँ तो मेला लग गया है, हर कोई चाचा की चाऊमीन माँग रहा है! चिंटू देखो, चाचा की दुकान पर कितनी भीड़ है! खुशबू से तो पूरी गली महक उठी है!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Kid_funny Bablu with hungry expression pointing at a crowd of villagers around uncle's chowmein cart, aroma swirls rising from the cart, people holding empty plates.",
+      "sdxl_prompt": "Kid_funny Bablu with hungry expression pointing at a crowd of villagers around uncle's chowmein cart, aroma swirls rising from the cart, people holding empty plates, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "wok_sizzle",
+      "camera": "pan_left",
+      "weather": "none",
+      "fx": "aroma_swirl",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b072",
+      "scene_idx": 31,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चिंटू बेटा, तुम्हारी चतुराई से आज मेरी सारी सब्ज़ियाँ काम आ गईं और मेरी दुकान भी चमक उठी! मुझे तुम दोनों बच्चों पर आज बहुत ज़्यादा गर्व महसूस हो रहा है!",
+      "speaker": "uncle",
+      "visual_prompt": "Uncle Chatpata Chacha tossing noodles in a sizzling iron wok over blue flames, sparks flying, villagers waiting eagerly, red waist-apron visible, kid_hero Chintu smiling nearby.",
+      "sdxl_prompt": "Uncle Chatpata Chacha tossing noodles in a sizzling iron wok over blue flames, sparks flying, villagers waiting eagerly, red waist-apron visible, kid_hero Chintu smiling nearby, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "none",
+      "fx": "wok_flame_toss",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle"
+      ]
+    },
+    {
+      "key": "b073",
+      "scene_idx": 32,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "चाचा, हमें आपकी मदद करके बहुत खुशी मिली! और बब्लू को तो अंत में पेट भरकर गरम चाऊमीन भी मिल गई! सच में, मिलकर काम करने से बड़ी मुश्किलें भी हल होती हैं!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Kid_hero Chintu standing next to kid_funny Bablu who is holding a plate of chowmein, uncle Chatpata Chacha laughing while handing out a napkin, wet street.",
+      "sdxl_prompt": "Kid_hero Chintu standing next to kid_funny Bablu who is holding a plate of chowmein, uncle Chatpata Chacha laughing while handing out a napkin, wet street, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "laugh_pop",
+      "camera": "pan_right",
+      "weather": "sunbeams",
+      "fx": "sunbeams",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle",
+        "villager_a",
+        "villager_b"
+      ]
+    },
+    {
+      "key": "b074",
+      "scene_idx": 32,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "हाँ चाचा, मेरा पेट भी खुश और मेरा दिल भी खुश! जब हम साथ होते हैं, तो हर परेशानी चटपटी चाऊमीन की तरह मज़ेदार और आसान लगने लगती है, है ना चिंटू?",
+      "speaker": "kid_funny",
+      "visual_prompt": "Kid_funny Bablu wearing round spectacles taking a big bite of noodles, kid_hero Chintu patting his back, colorful village background with blue sky and Peepal tree.",
+      "sdxl_prompt": "Kid_funny Bablu wearing round spectacles taking a big bite of noodles, kid_hero Chintu patting his back, colorful village background with blue sky and Peepal tree, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "sunbeams",
+      "fx": "sunbeams",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle",
+        "villager_a",
+        "villager_b"
+      ]
+    },
+    {
+      "key": "b075",
+      "scene_idx": 33,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "पीपल के पेड़ की ठंडी छाँव में बैठकर बच्चों ने अपनी मेहनत का फल चखा! ये चाऊमीन आज पहले से भी ज़्यादा चटपटी और बहुत ज़्यादा मज़ेदार लग रही थी!",
+      "speaker": "narrator",
+      "visual_prompt": "Kid_hero Chintu and kid_funny Bablu sitting on a wooden bench under the massive ancient Peepal tree, eating from steel plates, sun rays filtering through leaves.",
+      "sdxl_prompt": "Kid_hero Chintu and kid_funny Bablu sitting on a wooden bench under the massive ancient Peepal tree, eating from steel plates, sun rays filtering through leaves, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "pan_left",
+      "weather": "none",
+      "fx": "none",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "villager_a",
+        "villager_b"
+      ]
+    },
+    {
+      "key": "b076",
+      "scene_idx": 33,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "मेहनत का फल हमेशा मीठा होता है, पर आज तो ये तीखा और चटपटा है! हमारी ये दोस्ती और ये ज़ायका हमेशा ऐसे ही सलामत रहे! मज़ा आ गया दोस्तों!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Kid_funny Bablu with a wide grin and noodle sauce on his cheek, kid_hero Chintu laughing next to him, green and yellow clothes looking vibrant outdoors.",
+      "sdxl_prompt": "Kid_funny Bablu with a wide grin and noodle sauce on his cheek, kid_hero Chintu laughing next to him, green and yellow clothes looking vibrant outdoors, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "village_day",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "none",
+      "fx": "none",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "villager_a",
+        "villager_b"
+      ]
+    },
+    {
+      "key": "b077",
+      "scene_idx": 34,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "आज हमने सीखा कि टीमवर्क और दयालुता से हम किसी भी परेशानी को खुशियों के त्यौहार में बदल सकते हैं! पीपलपुर का ये दिन हम कभी भी नहीं भूलेंगे!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Kid_hero Chintu in bright yellow t-shirt standing tall, golden sunbeams illuminating him, beautiful mud houses and flowering plants in the background, kid_funny Bablu nodding along.",
+      "sdxl_prompt": "Kid_hero Chintu in bright yellow t-shirt standing tall, golden sunbeams illuminating him, beautiful mud houses and flowering plants in the background, kid_funny Bablu nodding along, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "sunset",
+      "sfx": "magic_chime",
+      "camera": "pan_right",
+      "weather": "sparkles",
+      "fx": "sparkles",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b078",
+      "scene_idx": 34,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "बिल्कुल सही! जब हम मिलकर काम करते हैं, तो बारिश की मुसीबत भी एक शानदार दावत बन जाती है! हम दोनों की दोस्ती ने आज सबका दिल जीत लिया!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Kid_funny Bablu putting an arm around Chintu's shoulder, both smiling at camera, clean marketplace with vibrant colors, lush greenery after the rain, no text.",
+      "sdxl_prompt": "Kid_funny Bablu putting an arm around Chintu's shoulder, both smiling at camera, clean marketplace with vibrant colors, lush greenery after the rain, no text, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "sunset",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "weather": "sparkles",
+      "fx": "sparkles",
+      "characters": [
+        "kid_hero",
+        "kid_funny"
+      ]
+    },
+    {
+      "key": "b079",
+      "scene_idx": 35,
+      "line_idx": 0,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "उम्मीद है आपको हमारी कहानी पसंद आई होगी! चलो बब्लू, अब घर चलते हैं! हमारी और मज़ेदार कहानियों के लिए ANB Films को लाइक और सब्सक्राइब ज़रूर करें!",
+      "speaker": "kid_hero",
+      "visual_prompt": "Kid_hero Chintu and kid_funny Bablu waving energetically at camera, wide shot of village with rainbow and Peepal tree, kids wearing yellow and green clothes.",
+      "sdxl_prompt": "Kid_hero Chintu and kid_funny Bablu waving energetically at camera, wide shot of village with rainbow and Peepal tree, kids wearing yellow and green clothes, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "sunset",
+      "sfx": "laugh_pop",
+      "camera": "pan_left",
+      "weather": "petals",
+      "fx": "petals",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle",
+        "elder_female"
+      ]
+    },
+    {
+      "key": "b080",
+      "scene_idx": 35,
+      "line_idx": 1,
+      "sub_slice": [
+        0.0,
+        1.0
+      ],
+      "hi_line": "हाँ दोस्तों, भूलना मत! अगली बार फिर मिलेंगे एक नई कहानी के साथ, तब तक के लिए नमस्ते और अलविदा! अपना ख्याल रखना और हमेशा खुश रहना!",
+      "speaker": "kid_funny",
+      "visual_prompt": "Kid_funny Bablu blowing a kiss and waving, uncle and Dadi Maa waving in the background near the chowmein cart, golden sunset light over the village.",
+      "sdxl_prompt": "Kid_funny Bablu blowing a kiss and waving, uncle and Dadi Maa waving in the background near the chowmein cart, golden sunset light over the village, vibrant 2D Indian village cartoon storybook art, KooKoo TV Hindi Kahaniya animated style, expressive round-eyed cartoon characters, colorful clay-tile cottages, rich foreground props, clean ink outlines, warm painterly shading, cinematic composition, no text, no letters, no watermark",
+      "ambience": "sunset",
+      "sfx": "none",
+      "camera": "zoom_in",
+      "weather": "petals",
+      "fx": "petals",
+      "characters": [
+        "kid_hero",
+        "kid_funny",
+        "uncle",
+        "elder_female"
+      ]
+    }
+  ]
+}
