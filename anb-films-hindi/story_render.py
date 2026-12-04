@@ -1,11 +1,12 @@
 """
-ANB Films — Fast 16:9 Cartoon Story Video Renderer & Branding Composer.
+ANB Films — Live Animated 16:9 2D Cartoon Renderer (24fps).
 
-Combines:
-  1. Single-session headless Chrome/Playwright rendering for crisp Devanagari captions,
-     YouTube Thumbnail, Intro, and Outro cards using bundled Baloo2-ExtraBold.ttf
-  2. Pre-rendered seamless weather overlays (monsoon rain streaks & golden sparkles)
-  3. Parallel C-native FFmpeg zoompan motion + overlay composition -> zero-copy concat + audio mux
+Features:
+  - Parallel CPU scene workers rendering audio-synced character lip-sync, eye blinks,
+    walking strides, rotating cart/bicycle wheels, flickering stove flames & rising steam
+  - Single-session Chrome/Playwright rendering for Devanagari subtitles, Cart Signboard,
+    Kahaniya-style Thumbnail, and ANB Films Intro / Outro cards
+  - Ground shadows, dual-depth monsoon rain + sparkles overlays, and stream-copy concat
 """
 import base64
 import concurrent.futures
@@ -16,14 +17,16 @@ import os
 import random
 import shutil
 import subprocess
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
+
+import cartoon_rig as rig
 
 FPS = 24
 SPEAKER_ACCENTS = {
     "narrator":     {"label": "", "border": "#FFC93C", "badge_bg": "#FFD447", "badge_fg": "#241608"},
     "kid_hero":     {"label": "चिंटू", "border": "#38B6FF", "badge_bg": "#38B6FF", "badge_fg": "#071E30"},
     "kid_funny":    {"label": "बब्लू", "border": "#FF6B6B", "badge_bg": "#FF6B6B", "badge_fg": "#2C0707"},
-    "uncle":        {"label": "चाचा", "border": "#FF9F1C", "badge_bg": "#FF9F1C", "badge_fg": "#2B1402"},
+    "uncle":        {"label": "राजू चाचा", "border": "#FF9F1C", "badge_bg": "#FF9F1C", "badge_fg": "#2B1402"},
     "elder_female": {"label": "दादी माँ", "border": "#C792EA", "badge_bg": "#C792EA", "badge_fg": "#210B33"},
 }
 
@@ -58,26 +61,28 @@ def _launch_chrome(pw):
             return pw.chromium.launch(**kw)
         except Exception as e:
             last_err = e
-    raise RuntimeError(f"Could not launch headless Chrome/Chromium for Hindi UI rendering: {last_err}")
+    raise RuntimeError(f"Could not launch headless Chrome/Chromium: {last_err}")
 
 
 def _make_fallback_scene_image(sc, out_path, width=1344, height=768):
     amb = sc.get("ambience", "village_day")
     c_top, c_bot = AMBIENCE_PALETTES.get(amb, AMBIENCE_PALETTES["village_day"])
     im = Image.new("RGB", (width, height))
-    draw = ImageDraw.Draw(im)
+    d = ImageDraw.Draw(im)
     for y in range(height):
         frac = y / max(1, height - 1)
         col = tuple(int(c_top[k] * (1 - frac) + c_bot[k] * frac) for k in range(3))
-        draw.line([(0, y), (width, y)], fill=col)
-    # Soft rolling hills silhouette
-    draw.ellipse([-200, int(height * 0.62), int(width * 0.65), int(height * 1.15)], fill=(54, 122, 68))
-    draw.ellipse([int(width * 0.35), int(height * 0.58), width + 220, int(height * 1.15)], fill=(38, 98, 52))
+        d.line([(0, y), (width, y)], fill=col)
+    # Village silhouettes + dirt ground path
+    d.ellipse([-180, int(height * 0.56), int(width * 0.62), int(height * 0.96)], fill=(54, 118, 64))
+    d.ellipse([int(width * 0.35), int(height * 0.54), width + 200, int(height * 0.96)], fill=(42, 98, 52))
+    d.rectangle([0, int(height * 0.72), width, height], fill=(116, 94, 68))
+    d.rectangle([0, int(height * 0.72), width, int(height * 0.75)], fill=(78, 126, 62))
     im.save(out_path, quality=92)
 
 
 def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, hero_bg_path, width, height):
-    """Render all Devanagari captions, thumbnail, intro card, and outro card in 1 Chrome launch."""
+    """Render Thumbnail, Intro, Outro, Cart Signboard & all Hindi Captions in 1 Chrome session."""
     from playwright.sync_api import sync_playwright
 
     font_path = os.path.join(assets_dir, "fonts", "Baloo2-ExtraBold.ttf")
@@ -98,10 +103,10 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
     hi_red = html_lib.escape(" ".join(t_words[split_at:]))
     ep_title = html_lib.escape(story_data.get("title", "ANB Films Hindi Story").split("|")[0].strip())
 
-    # 1) Render thumbnail, intro card, and outro card
     thumb_path = os.path.join(render_dir, "thumbnail.png")
     intro_path = os.path.join(render_dir, "intro_card.png")
     outro_path = os.path.join(render_dir, "outro_card.png")
+    banner_path = os.path.join(render_dir, "thela_banner.png")
 
     scale_f = width / 1280.0
     thumb_fs = int(round((58 if len(thumb_raw) > 24 else 66) * scale_f))
@@ -121,7 +126,7 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
         browser = _launch_chrome(pw)
         page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
 
-        # Thumbnail HTML (Kahaniya-style unobstructed full art + bright white feather top-right black+red Hindi headline)
+        # 1. Kahaniya-style Thumbnail
         red_span = f' <span class="red">{hi_red}</span>' if hi_red else ""
         page.set_content(f"""<!DOCTYPE html><html><head><style>{base_css}
         .wrap {{ position: relative; width: {width}px; height: {height}px;
@@ -145,7 +150,7 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
         </div></body></html>""")
         page.screenshot(path=thumb_path)
 
-        # Studio Intro Card (3.5s)
+        # 2. Intro Card
         page.set_content(f"""<!DOCTYPE html><html><head><style>{base_css}
         .wrap {{ position: relative; width: {width}px; height: {height}px;
                  background: radial-gradient(circle at 50% 42%, #243C78 0%, #0E1733 78%);
@@ -153,8 +158,7 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
         .logo {{ width: {int(260*scale_f)}px; height: {int(260*scale_f)}px; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.5)); }}
         .pres {{ color: #AEE2FF; font-weight: 700; font-size: {int(26*scale_f)}px; letter-spacing: 2px; text-transform: uppercase; }}
         .title {{ max-width: {int(width*0.84)}px; text-align: center; color: #FFD94A; font-weight: 800;
-                  font-size: {int(48*scale_f)}px; line-height: 1.3;
-                  text-shadow: 0 {int(4*scale_f)}px 0 #1B0F02; }}
+                  font-size: {int(48*scale_f)}px; line-height: 1.3; text-shadow: 0 {int(4*scale_f)}px 0 #1B0F02; }}
         </style></head><body><div class="wrap">
         <img class="logo" src="{logo_uri}" />
         <div class="pres">ANB Films Presents</div>
@@ -162,7 +166,7 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
         </div></body></html>""")
         page.screenshot(path=intro_path)
 
-        # Studio Outro Card (4.0s)
+        # 3. Outro Card
         page.set_content(f"""<!DOCTYPE html><html><head><style>{base_css}
         .wrap {{ position: relative; width: {width}px; height: {height}px;
                  background: radial-gradient(circle at 50% 45%, #2B2464 0%, #10142D 80%);
@@ -182,7 +186,23 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
         </div></body></html>""")
         page.screenshot(path=outro_path)
 
-        # Batch render all subtitle pill PNGs cleanly inside one HTML session
+        # 4. Cart Front Signboard ("गरमा गरम • [Noodles] • तीखी मज़ेदार")
+        page.set_viewport_size({"width": 570, "height": 104})
+        page.set_content(f"""<!DOCTYPE html><html><head><style>{base_css}
+        body {{ width: 570px; height: 104px; background: linear-gradient(180deg, #1E75EC 0%, #1250B5 100%);
+                display: flex; align-items: center; justify-content: space-between; padding: 0 24px; color: #FFF; }}
+        .txt {{ font-size: 32px; font-weight: 800; line-height: 1.05; text-align: center;
+                text-shadow: 0 3px 0 #0A2558; }}
+        .plate {{ width: 112px; height: 82px; border-radius: 50%; background: #FFF; border: 4px solid #1E140B;
+                  display: flex; align-items: center; justify-content: center; font-size: 46px; }}
+        </style></head><body>
+        <div class="txt" style="color:#FFF;">गरमा<br>गरम</div>
+        <div class="plate">🍜</div>
+        <div class="txt" style="color:#FFE047;">तीखी<br>मज़ेदार</div>
+        </body></html>""")
+        page.screenshot(path=banner_path)
+
+        # 5. All Devanagari Subtitle Pills
         page.set_viewport_size({"width": width, "height": int(240 * scale_f)})
         cap_paths = []
         for idx, sub in enumerate(subtitles):
@@ -211,39 +231,7 @@ def _render_ui_pack_via_chrome(story_data, subtitles, assets_dir, render_dir, he
 
         browser.close()
 
-    return thumb_path, intro_path, outro_path, cap_paths
-
-
-def _make_rain_loop_clip(out_mov, width, height):
-    """Pre-render a dual-layer 2-second monsoon rain streak loop clip once."""
-    tmp_dir = os.path.join(os.path.dirname(out_mov), "rain_frames")
-    os.makedirs(tmp_dir, exist_ok=True)
-    n_frames = FPS * 2
-    rng = random.Random(101)
-    fg_drops = [
-        (rng.randint(0, width), rng.randint(0, height), rng.randint(24, 42), rng.randint(28, 42))
-        for _ in range(135)
-    ]
-    bg_drops = [
-        (rng.randint(0, width), rng.randint(0, height), rng.randint(12, 22), rng.randint(18, 28))
-        for _ in range(95)
-    ]
-    for f_i in range(n_frames):
-        im = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-        d = ImageDraw.Draw(im)
-        for drops, alpha, w_px in ((bg_drops, 75, 1), (fg_drops, 145, 2)):
-            for x0, y0, ln, spd in drops:
-                y = (y0 + f_i * spd) % (height + 48) - 24
-                x = (x0 - f_i * int(spd * 0.20)) % width
-                d.line([(x, y), (x - int(ln * 0.22), y + ln)], fill=(220, 240, 255, alpha), width=w_px)
-        im.save(os.path.join(tmp_dir, f"r_{f_i:03d}.png"), "PNG")
-
-    subprocess.run([
-        "ffmpeg", "-y", "-framerate", str(FPS),
-        "-i", os.path.join(tmp_dir, "r_%03d.png"),
-        "-c:v", "png", "-pix_fmt", "rgba", out_mov,
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    shutil.rmtree(tmp_dir, ignore_errors=True)
+    return thumb_path, intro_path, outro_path, banner_path, cap_paths
 
 
 def _make_still_card_video(img_path, dur_sec, out_mp4, width, height):
@@ -262,73 +250,246 @@ def _make_still_card_video(img_path, dur_sec, out_mp4, width, height):
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def _active_speech_state(t, speech_segs):
+    for seg in speech_segs:
+        if seg["start"] <= t <= seg["end"]:
+            env = seg.get("env") or [0.4]
+            idx = min(len(env) - 1, max(0, int((t - seg["start"]) * FPS)))
+            return seg["speaker"], float(env[idx])
+    return None, 0.0
+
+
+def _build_rain_tile(width, height):
+    """Build 24 reusable seamless RGBA rain frames once per scene worker if raining."""
+    rng = random.Random(101)
+    fg = [(rng.randint(0, width), rng.randint(0, height), rng.randint(24, 42), rng.randint(28, 40)) for _ in range(120)]
+    bg = [(rng.randint(0, width), rng.randint(0, height), rng.randint(12, 22), rng.randint(18, 28)) for _ in range(85)]
+    tiles = []
+    for f_i in range(FPS):
+        im = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        for drops, alpha, wp in ((bg, 72, 1), (fg, 140, 2)):
+            for x0, y0, ln, spd in drops:
+                y = (y0 + f_i * spd) % (height + 44) - 22
+                x = (x0 - f_i * int(spd * 0.20)) % width
+                d.line([(x, y), (x - int(ln * 0.22), y + ln)], fill=(220, 240, 255, alpha), width=wp)
+        tiles.append(im)
+    return tiles
+
+
+def _paste_shadow(frame, cx, gy, rad_x=44, rad_y=12):
+    d = ImageDraw.Draw(frame, "RGBA")
+    d.ellipse([cx - rad_x, gy - rad_y, cx + rad_x, gy + rad_y], fill=(16, 14, 12, 85))
+
+
 def _render_scene_clip(job):
     (
-        idx, sc, src_img, win_start, win_end, n_frames, scene_subs,
-        badge_path, rain_mov, width, height, out_mp4,
+        idx, sc, src_img_path, win_start, win_end, n_frames, scene_subs, speech_segs,
+        badge_path, banner_path, width, height, out_mp4,
     ) = job
 
     n_frames = max(1, int(n_frames))
-    exact_dur = n_frames / FPS
+    scale_f = width / 1280.0
+    ground_y = int(round(height * 0.925))
+
+    # Load & slightly oversize stage background once for smooth 24fps camera pan/zoom
+    bg_raw = Image.open(src_img_path).convert("RGB")
+    bg_big = bg_raw.resize((int(width * 1.12), int(height * 1.12)), Image.Resampling.LANCZOS)
+    max_dx = bg_big.width - width
+    max_dy = bg_big.height - height
     cam = sc.get("camera", "zoom_in")
 
-    if cam == "zoom_out":
-        zp = f"zoompan=z='max(1.0,1.10-0.10*on/{n_frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-    elif cam == "pan_right":
-        zp = f"zoompan=z='1.08':x='(iw-iw/zoom)*on/{n_frames}':y='ih/2-(ih/zoom/2)'"
-    elif cam == "pan_left":
-        zp = f"zoompan=z='1.08':x='(iw-iw/zoom)*(1-on/{n_frames})':y='ih/2-(ih/zoom/2)'"
-    else:
-        zp = f"zoompan=z='min(1.10,1.0+0.10*on/{n_frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+    badge = Image.open(badge_path).convert("RGBA")
+    sign_banner = Image.open(banner_path).convert("RGBA") if os.path.exists(banner_path) else None
+    sub_cache = [(c0, c1, Image.open(cp).convert("RGBA")) for c0, c1, cp in scene_subs]
+    rain_tiles = _build_rain_tile(width, height) if sc.get("weather") == "rain" else None
 
-    inputs = ["-loop", "1", "-i", src_img, "-i", badge_path]
-    filter_parts = [
-        f"[0:v]scale={width * 2}:{height * 2}:flags=lanczos,{zp}:d={n_frames}:s={width}x{height}:fps={FPS}[base0]"
-    ]
-    cur = "base0"
-    in_idx = 2
+    action = sc.get("action", "talk")
+    chars = sc.get("characters") or []
+    char_h = int(round(275 * scale_f))
+    cart_w = int(round(460 * scale_f))
+    margin = max(14, int(round(18 * scale_f)))
+    bot_pad = max(18, int(round(22 * scale_f)))
 
-    if rain_mov and sc.get("weather") == "rain":
-        inputs += ["-stream_loop", "-1", "-i", rain_mov]
-        filter_parts.append(f"[{cur}][{in_idx}:v]overlay=0:0:shortest=1[rainv]")
-        cur = "rainv"
-        in_idx += 1
-
-    # Top-right persistent ANB Films badge
-    margin = max(14, int(18 * (width / 1280.0)))
-    filter_parts.append(f"[{cur}][1:v]overlay=W-w-{margin}:{margin}[withlogo]")
-    cur = "withlogo"
-
-    bottom_pad = max(18, int(24 * (height / 720.0)))
-    for s_idx, (c0, c1, cp_path) in enumerate(scene_subs):
-        rel0 = max(0.0, c0 - win_start)
-        rel1 = min(exact_dur, c1 - win_start)
-        if rel1 <= rel0:
-            continue
-        inputs += ["-i", cp_path]
-        nxt = f"cap{s_idx}"
-        filter_parts.append(
-            f"[{cur}][{in_idx}:v]overlay=(W-w)/2:H-h-{bottom_pad}:enable='between(t,{rel0:.3f},{rel1:.3f})'[{nxt}]"
-        )
-        cur = nxt
-        in_idx += 1
-
-    filter_parts.append(f"[{cur}]format=yuv420p[vout]")
-    subprocess.run([
-        "ffmpeg", "-y",
-        *inputs,
-        "-filter_complex", ";".join(filter_parts),
-        "-map", "[vout]",
-        "-t", f"{exact_dur:.4f}",
+    proc = subprocess.Popen([
+        "ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+        "-s", f"{width}x{height}", "-r", str(FPS), "-i", "pipe:0",
         "-r", str(FPS), "-video_track_timescale", "24000",
         "-c:v", "libx264", "-profile:v", "high", "-preset", "veryfast", "-crf", "23",
-        out_mp4,
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        "-pix_fmt", "yuv420p", out_mp4,
+    ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+    for lf in range(n_frames):
+        frac = lf / max(1, n_frames - 1)
+        t_abs = win_start + lf / FPS
+
+        # Camera crop slice
+        if cam == "pan_right":
+            cx0, cy0 = int(max_dx * frac), max_dy // 2
+        elif cam == "pan_left":
+            cx0, cy0 = int(max_dx * (1.0 - frac)), max_dy // 2
+        elif cam == "zoom_out":
+            zoom = 1.0 + 0.08 * (1.0 - frac)
+            cw, ch = int(bg_big.width / zoom), int(bg_big.height / zoom)
+            cx0, cy0 = (bg_big.width - cw) // 2, (bg_big.height - ch) // 2
+            frame = bg_big.crop((cx0, cy0, cx0 + cw, cy0 + ch)).resize((width, height), Image.Resampling.BILINEAR).convert("RGBA")
+        else:
+            zoom = 1.0 + 0.08 * frac
+            cw, ch = int(bg_big.width / zoom), int(bg_big.height / zoom)
+            cx0, cy0 = (bg_big.width - cw) // 2, (bg_big.height - ch) // 2
+            frame = bg_big.crop((cx0, cy0, cx0 + cw, cy0 + ch)).resize((width, height), Image.Resampling.BILINEAR).convert("RGBA")
+
+        if cam in ("pan_right", "pan_left"):
+            frame = bg_big.crop((cx0, cy0, cx0 + width, cy0 + height)).convert("RGBA")
+
+        spk_now, mouth_lvl = _active_speech_state(t_abs, speech_segs)
+
+        # Stage Action Blocking & Articulated Animation
+        if action == "push_cart":
+            travel_x = int(round((width * 0.22) + frac * (width * 0.24)))
+            wheel_deg = frac * 540.0
+            u_sp = rig.render_character_sprite(
+                "uncle", t_abs, mouth_level=(mouth_lvl if spk_now == "uncle" else 0.0),
+                pose="push_cart", facing=1, speaking=(spk_now == "uncle"), target_height=char_h + 10
+            )
+            kh_sp = rig.render_character_sprite(
+                "kid_hero", t_abs + 0.2, mouth_level=(mouth_lvl if spk_now == "kid_hero" else 0.0),
+                pose="walk", facing=1, speaking=(spk_now == "kid_hero"), target_height=char_h
+            )
+            cart_sp = rig.render_chowmein_thela_sprite(t_abs, wheel_angle_deg=wheel_deg, cooking=False, sign_banner=sign_banner, target_width=cart_w)
+            _paste_shadow(frame, travel_x - int(110 * scale_f), ground_y)
+            _paste_shadow(frame, travel_x + cart_w // 2, ground_y, int(190 * scale_f), 16)
+            frame.paste(u_sp, (travel_x - int(125 * scale_f), ground_y - u_sp.height), u_sp)
+            frame.paste(cart_sp, (travel_x, ground_y - cart_sp.height), cart_sp)
+            frame.paste(kh_sp, (travel_x - int(250 * scale_f), ground_y - kh_sp.height), kh_sp)
+
+        elif action == "cook_stir":
+            cart_x = int(width * 0.50 - cart_w * 0.5)
+            u_sp = rig.render_character_sprite(
+                "uncle", t_abs, mouth_level=(mouth_lvl if spk_now == "uncle" else 0.0),
+                pose="cook_stir", facing=1, speaking=(spk_now == "uncle"), target_height=int(char_h * 1.12)
+            )
+            cart_sp = rig.render_chowmein_thela_sprite(t_abs, wheel_angle_deg=0.0, cooking=True, sign_banner=sign_banner, target_width=cart_w)
+            _paste_shadow(frame, cart_x + cart_w // 2, ground_y, int(200 * scale_f), 16)
+            frame.paste(u_sp, (cart_x + int(cart_w * 0.24), ground_y - u_sp.height), u_sp)
+            frame.paste(cart_sp, (cart_x, ground_y - cart_sp.height), cart_sp)
+            side_cast = [c for c in chars if c != "uncle"][:3]
+            slots = [
+                (int(width * 0.14), 1),
+                (int(width * 0.80), -1),
+                (int(width * 0.26), 1),
+            ]
+            for ci, ck in enumerate(side_cast):
+                sx, fc = slots[ci]
+                is_sp = (spk_now == ck)
+                sp = rig.render_character_sprite(
+                    ck, t_abs + ci * 0.3, mouth_level=(mouth_lvl if is_sp else 0.0),
+                    pose=("wave" if is_sp else "talk"), facing=fc, speaking=is_sp, target_height=char_h
+                )
+                _paste_shadow(frame, sx + sp.width // 2, ground_y)
+                frame.paste(sp, (sx, ground_y - sp.height), sp)
+
+        elif action == "eat":
+            cart_x = int(width * 0.50 - cart_w * 0.5)
+            u_sp = rig.render_character_sprite(
+                "uncle", t_abs, mouth_level=(mouth_lvl if spk_now == "uncle" else 0.0),
+                pose="cook_stir", facing=1, speaking=(spk_now == "uncle"), target_height=int(char_h * 1.12)
+            )
+            cart_sp = rig.render_chowmein_thela_sprite(t_abs, wheel_angle_deg=0.0, cooking=True, sign_banner=sign_banner, target_width=cart_w)
+            _paste_shadow(frame, cart_x + cart_w // 2, ground_y, int(200 * scale_f), 16)
+            frame.paste(u_sp, (cart_x + int(cart_w * 0.24), ground_y - u_sp.height), u_sp)
+            frame.paste(cart_sp, (cart_x, ground_y - cart_sp.height), cart_sp)
+
+            eaters = [c for c in chars if c != "uncle"]
+            for extra_v in ("villager_a", "villager_b", "kid_hero", "kid_funny"):
+                if extra_v not in eaters and len(eaters) < 4:
+                    eaters.append(extra_v)
+            eat_slots = [
+                (int(width * 0.03), 1),
+                (int(width * 0.16), 1),
+                (int(width * 0.69), -1),
+                (int(width * 0.87), -1),
+            ]
+            for ci, ck in enumerate(eaters[:4]):
+                sx, fc = eat_slots[ci]
+                is_sp = (spk_now == ck)
+                sp = rig.render_character_sprite(
+                    ck, t_abs + ci * 0.5, mouth_level=(mouth_lvl if is_sp else 0.0),
+                    pose=("talk" if is_sp else "eat"), facing=fc, speaking=is_sp, target_height=char_h
+                )
+                _paste_shadow(frame, sx + sp.width // 2, ground_y)
+                frame.paste(sp, (sx, ground_y - sp.height), sp)
+
+        elif action == "help_bicycle":
+            tilt = max(0.0, -16.0 * (1.0 - frac * 1.4))
+            bike_sp = rig.render_bicycle_sprite(wheel_angle_deg=frac * 140, tilted_deg=tilt, target_width=int(250 * scale_f))
+            bx = int(width * 0.44)
+            _paste_shadow(frame, bx + bike_sp.width // 2, ground_y, 110, 14)
+            frame.paste(bike_sp, (bx, ground_y - bike_sp.height), bike_sp)
+            cast_list = chars or ["elder_female", "uncle", "kid_hero"]
+            hb_slots = [(int(width * 0.22), 1), (int(width * 0.68), -1), (int(width * 0.11), 1)]
+            for ci, ck in enumerate(cast_list[:3]):
+                sx, fc = hb_slots[ci]
+                is_sp = (spk_now == ck)
+                sp = rig.render_character_sprite(
+                    ck, t_abs + ci * 0.35, mouth_level=(mouth_lvl if is_sp else 0.0),
+                    pose="talk", facing=fc, speaking=is_sp, target_height=char_h
+                )
+                _paste_shadow(frame, sx + sp.width // 2, ground_y)
+                frame.paste(sp, (sx, ground_y - sp.height), sp)
+
+        elif action == "sleep":
+            cot_sp = rig.render_charpai_cot(target_width=int(460 * scale_f))
+            cx = int(width * 0.50 - cot_sp.width * 0.5)
+            cy = ground_y - cot_sp.height - int(25 * scale_f)
+            _paste_shadow(frame, width // 2, ground_y - 18, 220, 18)
+            frame.paste(cot_sp, (cx, cy), cot_sp)
+            sleeper = chars[0] if chars else "uncle"
+            sl_sp = rig.render_character_sprite(sleeper, t_abs, mouth_level=0.0, pose="sleep", mood="sleeping", target_height=int(char_h * 0.95))
+            frame.paste(sl_sp, (cx + int(40 * scale_f), cy + int(18 * scale_f) - sl_sp.height // 2), sl_sp)
+
+        elif action in ("walk", "talk", "wave"):
+            cast_list = chars or ["kid_hero", "kid_funny"]
+            walk_shift = int(frac * 140 * scale_f) if action == "walk" else 0
+            n_c = len(cast_list)
+            base_xs = [int(width * (0.24 + 0.52 * (ci / max(1, n_c - 1)))) for ci in range(n_c)] if n_c > 1 else [int(width * 0.45)]
+            for ci, ck in enumerate(cast_list):
+                fc = 1 if (action == "walk" or ci < n_c / 2) else -1
+                is_sp = (spk_now == ck)
+                p_kind = "walk" if action == "walk" else ("wave" if (action == "wave" or is_sp) else "talk")
+                sp = rig.render_character_sprite(
+                    ck, t_abs + ci * 0.4, mouth_level=(mouth_lvl if is_sp else 0.0),
+                    pose=p_kind, facing=fc, speaking=is_sp, target_height=char_h
+                )
+                px = base_xs[ci] + walk_shift - sp.width // 2
+                _paste_shadow(frame, px + sp.width // 2, ground_y)
+                frame.paste(sp, (px, ground_y - sp.height), sp)
+
+        # Rain streaks overlay
+        if rain_tiles is not None:
+            rt = rain_tiles[lf % len(rain_tiles)]
+            frame.paste(rt, (0, 0), rt)
+
+        # Top-left persistent ANB Films logo badge
+        frame.paste(badge, (margin, margin), badge)
+
+        # Active Hindi subtitle card
+        for c0, c1, cap_im in sub_cache:
+            if c0 <= t_abs <= c1:
+                frame.paste(cap_im, ((width - cap_im.width) // 2, height - cap_im.height - bot_pad), cap_im)
+                break
+
+        proc.stdin.write(frame.convert("RGB").tobytes())
+
+    proc.stdin.close()
+    err = proc.stderr.read().decode(errors="ignore")
+    if proc.wait() != 0:
+        raise RuntimeError(f"FFmpeg encode failed scene {idx}:\n{err[-800:]}")
     return idx, out_mp4
 
 
 def render_story_video(story_data, audio_meta, keyframes_dir, assets_dir, work_dir, out_dir, out_mp4_path, res="720p"):
-    """Render full 16:9 cartoon video (intro + all scenes + outro) + storyboard & thumbnail."""
+    """Render live animated 16:9 cartoon video (intro + parallel animated scenes + outro)."""
     width, height = (1920, 1080) if res == "1080p" else (1280, 720)
     render_dir = os.path.join(work_dir, "render")
     clips_dir = os.path.join(render_dir, "clips")
@@ -353,29 +514,29 @@ def render_story_video(story_data, audio_meta, keyframes_dir, assets_dir, work_d
         else src_images[0]
     )
 
-    # Small circular ANB Films corner watermark badge
     badge_size = max(72, int(round(88 * (width / 1280.0))))
     badge_path = os.path.join(render_dir, "anb_badge.png")
-    logo_im = Image.open(os.path.join(assets_dir, "logo.png")).convert("RGBA")
-    logo_im.resize((badge_size, badge_size), Image.Resampling.LANCZOS).save(badge_path, "PNG")
+    Image.open(os.path.join(assets_dir, "logo.png")).convert("RGBA").resize(
+        (badge_size, badge_size), Image.Resampling.LANCZOS
+    ).save(badge_path, "PNG")
 
     subtitles = audio_meta["subtitles"]
-    thumb_path, intro_img, outro_img, cap_paths = _render_ui_pack_via_chrome(
+    thumb_path, intro_img, outro_img, banner_path, cap_paths = _render_ui_pack_via_chrome(
         story_data, subtitles, assets_dir, render_dir, hero_bg, width, height
     )
 
-    rain_mov = None
-    if any(sc.get("weather") == "rain" for sc in scenes):
-        rain_mov = os.path.join(render_dir, "rain_loop.mov")
-        _make_rain_loop_clip(rain_mov, width, height)
-
-    # Render intro & outro cards
     intro_mp4 = os.path.join(clips_dir, "000_intro.mp4")
     outro_mp4 = os.path.join(clips_dir, "999_outro.mp4")
     _make_still_card_video(intro_img, audio_meta["intro_dur"], intro_mp4, width, height)
     _make_still_card_video(outro_img, audio_meta["outro_dur"], outro_mp4, width, height)
 
-    # Assign cumulative frame-quantized durations & subtitle overlays per scene (0 drift over 10m!)
+    speaker_timeline = audio_meta.get("speaker_timeline", [])
+    by_scene_speech = {i: [] for i in range(len(scenes))}
+    for seg in speaker_timeline:
+        s_i = seg.get("scene_idx")
+        if s_i in by_scene_speech:
+            by_scene_speech[s_i].append(seg)
+
     scene_windows = audio_meta["scene_windows"]
     scene_jobs = []
     for i, sc in enumerate(scenes):
@@ -387,14 +548,15 @@ def render_story_video(story_data, audio_meta, keyframes_dir, assets_dir, work_d
             if sub["end"] > w0 and sub["start"] < w1
         ]
         scene_jobs.append((
-            i, sc, src_images[i], w0, w1, sc_frames, sc_subs,
-            badge_path, rain_mov, width, height,
+            i, sc, src_images[i], w0, w1, sc_frames, sc_subs, by_scene_speech[i],
+            badge_path, banner_path, width, height,
             os.path.join(clips_dir, f"scene_{i:03d}.mp4"),
         ))
 
-    print(f"Rendering {len(scene_jobs)} animated 16:9 cartoon scenes @ {width}x{height} ({FPS}fps)...", flush=True)
+    max_workers = min(4, max(2, os.cpu_count() or 2), len(scene_jobs))
+    print(f"Animating {len(scene_jobs)} live lip-synced scenes @ {width}x{height} ({FPS}fps, {max_workers} workers)...", flush=True)
     rendered_clips = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
         for idx_done, clip_p in pool.map(_render_scene_clip, scene_jobs):
             rendered_clips[idx_done] = clip_p
             if (idx_done + 1) % 6 == 0 or (idx_done + 1) == len(scene_jobs):
@@ -423,7 +585,6 @@ def render_story_video(story_data, audio_meta, keyframes_dir, assets_dir, work_d
         out_mp4_path,
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # Save thumbnail & storyboard contact sheet alongside out_dir
     shutil.copy2(thumb_path, os.path.join(out_dir, "thumbnail.png"))
     step = max(1, len(src_images) // 16)
     thumbs = [Image.open(p).convert("RGB") for p in src_images[::step][:16]]

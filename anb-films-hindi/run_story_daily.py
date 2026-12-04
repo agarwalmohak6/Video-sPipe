@@ -487,9 +487,9 @@ def generate_one_story(
     print(f"Story Topic: {topic}")
 
     if smoke_test:
-        # Fast 2-scene local validation smoke test cleanly verifying the full pipeline
+        # Fast 2-scene animated smoke test covering multi-speaker lip-sync, cart cooking & villagers eating
         base = json.loads(json.dumps(sd.BUILTIN_FALLBACK_STORY))
-        base["scenes"] = base["scenes"][:2]
+        base["scenes"] = [base["scenes"][7], base["scenes"][21]]
         story_data = sd.sanitize_story(base, topic)
         model_used = "smoke-test/offline"
         audio_meta = ha.synthesize_story_audio(story_data, WORK_DIR, intro_dur=1.5, outro_dur=1.5)

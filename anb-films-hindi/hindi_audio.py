@@ -135,9 +135,22 @@ def _render_single_line(job):
         "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", wav_norm,
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    dur = get_duration(wav_norm)
+    samples, wav_sr = sf.read(wav_norm, dtype="float32")
+    if samples.ndim > 1:
+        samples = samples.mean(axis=1)
+    dur = len(samples) / max(1, wav_sr)
+    fps_lip = 24
+    spf = max(1, int(wav_sr / fps_lip))
+    n_env = max(1, int(round(dur * fps_lip)))
+    raw_rms = []
+    for k in range(n_env):
+        chunk = samples[k * spf:(k + 1) * spf]
+        raw_rms.append(float(np.sqrt(np.mean(chunk * chunk))) if len(chunk) else 0.0)
+    env_np = np.array(raw_rms, dtype=np.float32)
+    norm_ref = max(1e-4, float(np.percentile(env_np, 94)))
+    env_24fps = [round(float(min(1.0, max(0.0, v / norm_ref))), 2) for v in env_np]
     cues = parse_srt_cues(srt_path, text, dur)
-    return scene_i, line_i, speaker, wav_norm, dur, cues
+    return scene_i, line_i, speaker, wav_norm, dur, cues, env_24fps
 
 
 def _make_sfx_bank(audio_dir):
@@ -273,7 +286,7 @@ def synthesize_story_audio(story_data, work_dir, intro_dur=3.5, outro_dur=4.0):
     with open(concat_list, "w") as f:
         f.write(f"file '{intro_wav}'\n")
         for s_i in range(len(scenes)):
-            for _, _, _, wf, _, _ in by_scene[s_i]:
+            for _, _, _, wf, _, _, _ in by_scene[s_i]:
                 f.write(f"file '{wf}'\n")
         f.write(f"file '{outro_wav}'\n")
 
@@ -286,6 +299,7 @@ def synthesize_story_audio(story_data, work_dir, intro_dur=3.5, outro_dur=4.0):
     scene_windows = []
     scene_durations = []
     subtitles = []
+    speaker_timeline = []
     sfx_events = [("magic_chime", 0.35)]
 
     t_cursor = intro_dur
@@ -296,7 +310,14 @@ def synthesize_story_audio(story_data, work_dir, intro_dur=3.5, outro_dur=4.0):
         elif s_i > 0:
             sfx_events.append(("whoosh", max(0.0, sc_start - 0.05)))
 
-        for _, _, spk, _, dur, cues in by_scene[s_i]:
+        for _, _, spk, _, dur, cues, env_24fps in by_scene[s_i]:
+            speaker_timeline.append({
+                "scene_idx": s_i,
+                "start": round(t_cursor, 3),
+                "end": round(t_cursor + dur, 3),
+                "speaker": spk,
+                "env": env_24fps,
+            })
             for c0, c1, c_txt in cues:
                 subtitles.append({
                     "start": round(t_cursor + c0, 3),
@@ -389,6 +410,7 @@ def synthesize_story_audio(story_data, work_dir, intro_dur=3.5, outro_dur=4.0):
         "scene_durations": scene_durations,
         "scene_windows": scene_windows,
         "subtitles": subtitles,
+        "speaker_timeline": speaker_timeline,
         "master_audio": final_audio,
     }
     with open(os.path.join(work_dir, "audio_meta.json"), "w") as f:

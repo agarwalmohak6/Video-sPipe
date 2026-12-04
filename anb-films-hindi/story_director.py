@@ -68,6 +68,7 @@ ALLOWED_AMBIENCES = {"rain", "village_day", "mela_night", "sunset", "kitchen_siz
 ALLOWED_SFX = {"rain_thunder", "wok_sizzle", "bell", "laugh_pop", "magic_chime", "whoosh", "none"}
 ALLOWED_CAMERAS = {"zoom_in", "zoom_out", "pan_right", "pan_left"}
 ALLOWED_WEATHERS = {"rain", "sparkles", "petals", "sunbeams", "none"}
+ALLOWED_ACTIONS = {"establishing", "talk", "walk", "push_cart", "cook_stir", "eat", "sleep", "help_bicycle", "wave"}
 
 DEFAULT_CAST = {
     "kid_hero": "cheerful 9-year-old Indian village boy Chintu with bright round eyes, spiky black hair, yellow cotton kurta shirt and blue shorts",
@@ -77,8 +78,10 @@ DEFAULT_CAST = {
 }
 
 
-def compile_sdxl_prompt(visual_prompt, topic="", extra=""):
+def compile_sdxl_prompt(visual_prompt, topic="", extra="", action="establishing"):
     clean = re.sub(r"\s+", " ", (visual_prompt or "").strip().strip("."))
+    if action and action != "establishing":
+        clean += ", empty uninhabited scenic village background with open clear dirt path at bottom for animated stage, no people, no humans, no figures"
     if "no text" not in clean.lower():
         clean += ", clean borderless illustration, no text, no letters"
     return f"{SDXL_STYLE_PREFIX}{clean}"
@@ -214,6 +217,7 @@ Allowed enums:
 - sfx: {sorted(ALLOWED_SFX)}
 - camera: {sorted(ALLOWED_CAMERAS)}
 - weather: {sorted(ALLOWED_WEATHERS)}
+- action: {sorted(ALLOWED_ACTIONS)}
 
 Return ONLY valid JSON:
 {{
@@ -223,7 +227,9 @@ Return ONLY valid JSON:
         {{"speaker": "narrator", "text": "सुहावने पीपलपुर गाँव में..."}},
         {{"speaker": "kid_hero", "text": "अरे बब्लू, जल्दी चलो!"}}
       ],
-      "visual_prompt": "20-32 concrete English cartoon scene words matching lines and cast outfits, sunny/rainy village lighting, no text",
+      "visual_prompt": "24-36 concrete English Indian village background words matching lines and ambience, no text",
+      "action": "talk",
+      "characters": ["kid_hero", "kid_funny"],
       "ambience": "{act_info.get('ambience', 'village_day')}",
       "sfx": "laugh_pop",
       "camera": "zoom_in",
@@ -310,13 +316,51 @@ def audit_story_visuals(story_data, proxy_cfg):
             idx = int(k)
             if 0 <= idx < len(story_data["scenes"]) and isinstance(vp, str) and len(vp.split()) >= 10:
                 story_data["scenes"][idx]["visual_prompt"] = vp.strip()
-                story_data["scenes"][idx]["sdxl_prompt"] = compile_sdxl_prompt(vp.strip())
+                act_kind = story_data["scenes"][idx].get("action", "talk")
+                story_data["scenes"][idx]["sdxl_prompt"] = compile_sdxl_prompt(vp.strip(), action=act_kind)
                 fixed += 1
         if fixed:
             print(f"Story Director refined {fixed} visual prompt(s) before Kaggle GPU run.")
     except Exception as e:
         print(f"  Visual prompt audit skipped: {str(e)[:100]}")
     return story_data
+
+
+def _infer_action_and_cast(sc, clean_lines, idx):
+    txt_all = " ".join(l["text"] for l in clean_lines)
+    speakers = [l["speaker"] for l in clean_lines if l["speaker"] != "narrator"]
+    chars = []
+    for c in sc.get("characters") or speakers:
+        if c in ("kid_hero", "kid_funny", "uncle", "elder_female", "villager_a", "villager_b") and c not in chars:
+            chars.append(c)
+
+    explicit = sc.get("action")
+    if explicit in ALLOWED_ACTIONS:
+        action = explicit
+    elif not speakers and any(k in txt_all for k in ("इंद्रधनुष", "बादल", "आसमान", "बसा था", "खुशबू")):
+        action = "establishing"
+    elif any(k in txt_all for k in ("साइकिल", "कीचड़", "टमाटर")):
+        action = "help_bicycle"
+    elif any(k in txt_all for k in ("तिरपाल", "ठेला", "गाड़ी")):
+        action = "push_cart" if "ले आए" in txt_all or "तान" in txt_all else "cook_stir"
+    elif any(k in txt_all for k in ("खाई", "चम्मच", "सुर्प", "दावत", "कटोरियों", "लड्डू")):
+        action = "eat"
+    elif any(k in txt_all for k in ("कड़ाही", "तड़का", "भूनने", "उबाल", "प्याज़")):
+        action = "cook_stir"
+    elif any(k in txt_all for k in ("सो ", "नींद", "चारपाई")):
+        action = "sleep"
+    elif any(k in txt_all for k in ("सब्सक्राइब", "अलविदा", "मिलते हैं")):
+        action = "wave"
+    elif any(k in txt_all for k in ("भाग", "दौड़", "चल", "स्कूल")):
+        action = "walk"
+    else:
+        action = "talk"
+
+    if action != "establishing" and not chars:
+        chars = ["kid_hero", "kid_funny"]
+    if action == "eat" and "villager_a" not in chars and len(chars) < 4:
+        chars.extend(["villager_a", "villager_b"])
+    return action, chars[:5]
 
 
 def sanitize_scene(sc, idx=0):
@@ -350,16 +394,19 @@ def sanitize_scene(sc, idx=0):
     weather = sc.get("weather", "rain" if amb == "rain" else "none")
     if weather not in ALLOWED_WEATHERS:
         weather = "none"
+    action, chars = _infer_action_and_cast(sc, clean_lines, idx)
 
     return {
         "key": sc.get("key") or f"s{idx:02d}",
         "lines": clean_lines,
         "visual_prompt": vp,
-        "sdxl_prompt": compile_sdxl_prompt(vp),
+        "sdxl_prompt": compile_sdxl_prompt(vp, action=action),
         "ambience": amb,
         "sfx": sfx,
         "camera": cam,
         "weather": weather,
+        "action": action,
+        "characters": chars,
     }
 
 
