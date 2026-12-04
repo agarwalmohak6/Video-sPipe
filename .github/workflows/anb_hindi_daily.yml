@@ -25,8 +25,8 @@ on:
           - "720p"
           - "1080p"
   schedule:
-    - cron: "25 6 * * *"   # 11:55 IST (2 hrs after WhatIfShorts 09:55 IST)
-    - cron: "25 15 * * *"  # 20:55 IST (2 hrs after WhatIfShorts 18:55 IST)
+    - cron: "47 2 * * *"   # 08:17 IST (+2h after WhatIfShorts, off-peak Kaggle GPU #1)
+    - cron: "53 9 * * *"   # 15:23 IST (+2h after WhatIfShorts, off-peak Kaggle GPU #2)
 
 permissions:
   contents: write
