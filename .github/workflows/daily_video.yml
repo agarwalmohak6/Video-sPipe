@@ -17,8 +17,8 @@ on:
           - "1"
           - "2"
   schedule:
-    - cron: "25 4 * * *"   # 09:55 IST (cloud fallback after 09:00 IST Mac run)
-    - cron: "25 13 * * *"  # 18:55 IST (cloud fallback after 18:00 IST Mac run)
+    - cron: "30 8 * * *"   # 14:00 IST (2:00 PM daily)
+    - cron: "30 14 * * *"  # 20:00 IST (8:00 PM daily)
 
 permissions:
   contents: write
@@ -60,7 +60,8 @@ jobs:
           fi
           python3 whatif-shorts/cloud_notify.py should-skip-slot \
             --event "${{ github.event_name }}" \
-            --daily-runs-dir daily_runs
+            --daily-runs-dir daily_runs \
+            --always-run
 
       - name: Send Triggered email notification
         if: steps.gate.outputs.should_run == 'true'

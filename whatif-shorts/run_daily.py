@@ -147,6 +147,7 @@ def pick_unique_topic(used_topics, proxy_cfg):
         client = openai.OpenAI(
             api_key=proxy_cfg["MODEL_PROXY_API_KEY"],
             base_url=proxy_cfg["MODEL_PROXY_URL"].rstrip("/") + "/openapi",
+            timeout=90.0,
         )
         prompt = (
             "Invent ONE brand-new, visually vivid 'What If' science YouTube Shorts question "
@@ -171,6 +172,7 @@ def _proxy_client(proxy_cfg):
     return openai.OpenAI(
         api_key=proxy_cfg["MODEL_PROXY_API_KEY"],
         base_url=proxy_cfg["MODEL_PROXY_URL"].rstrip("/") + "/openapi",
+        timeout=90.0,
     )
 
 

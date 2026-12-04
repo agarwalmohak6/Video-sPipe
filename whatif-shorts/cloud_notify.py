@@ -203,6 +203,7 @@ def main():
     p_slot = sub.add_parser("should-skip-slot")
     p_slot.add_argument("--event", required=True)
     p_slot.add_argument("--daily-runs-dir", required=True)
+    p_slot.add_argument("--always-run", action="store_true", help="Run scheduled triggers even if prior videos exist today")
 
     p_mail = sub.add_parser("send-email")
     p_mail.add_argument("--stage", choices=("triggered", "completed", "failed"), required=True)
@@ -225,7 +226,10 @@ def main():
     args = ap.parse_args()
 
     if args.cmd == "should-skip-slot":
-        should_run, reason = check_slot(args.event, args.daily_runs_dir)
+        if args.always_run:
+            should_run, reason = True, f"Primary cloud schedule active ({args.event})"
+        else:
+            should_run, reason = check_slot(args.event, args.daily_runs_dir)
         print(reason)
         _write_gh_output({"should_run": "true" if should_run else "false"})
         return

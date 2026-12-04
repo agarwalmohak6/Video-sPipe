@@ -92,6 +92,7 @@ def _proxy_client(proxy_cfg):
     return openai.OpenAI(
         api_key=proxy_cfg["MODEL_PROXY_API_KEY"],
         base_url=proxy_cfg["MODEL_PROXY_URL"].rstrip("/") + "/openapi",
+        timeout=90.0,
     )
 
 
