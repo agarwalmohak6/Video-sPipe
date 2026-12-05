@@ -478,7 +478,7 @@ def run_local_mps_keyframes(spec_payload, out_dir, cands=2):
     return os.path.join(out_dir, "raw")
 
 
-def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, force_local=False):
+def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, force_local=False, require_gpu=False):
     winners_dir = os.path.join(cache_dir, "winners")
     expected_keys = ["hero"] + [f"s{i:02d}" for i in range(len(script_data["scenes"]))]
     if not refresh_kf and all(os.path.exists(os.path.join(winners_dir, f"{k}.jpg")) for k in expected_keys):
@@ -514,6 +514,8 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
         if os.path.exists(MPS_PYTHON):
             extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
             used_local = True
+        elif require_gpu:
+            raise RuntimeError("Kaggle GPU keyframe generation required (--require-gpu), but KAGGLE_API_TOKEN and local MPS GPU are missing.")
         else:
             print("No Kaggle token or local MPS GPU available — using 2D vector fallback.", flush=True)
             return None
@@ -527,6 +529,8 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
                 print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); switching to Local Apple MPS GPU!", flush=True)
                 extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
                 used_local = True
+            elif require_gpu:
+                raise RuntimeError(f"Kaggle GPU keyframe generation failed (--require-gpu set): {e}") from e
             else:
                 print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); falling back to 2D vector engine!", flush=True)
                 return None
@@ -658,7 +662,7 @@ def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, m
         print(f"GitHub daily push warning (local files preserved): {e}")
 
 
-def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, force_local=False, push_github=True, bundle_only=False):
+def generate_one_video(topic_override=None, use_gpu=True, require_gpu=False, refresh_kf=False, force_local=False, push_github=True, bundle_only=False):
     hist = load_history()
     used_topics = [v["topic"] for v in hist["videos"]]
     date_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
@@ -707,14 +711,18 @@ def generate_one_video(topic_override=None, use_gpu=True, refresh_kf=False, forc
     if use_gpu and (kaggle_env.get("KAGGLE_API_TOKEN") or os.path.exists(MPS_PYTHON)):
         sig = hashlib.sha1(json.dumps([s["sdxl_prompt"] for s in script_data["scenes"]]).encode()).hexdigest()[:10]
         ep_cache = os.path.join(CACHE_DIR, f"{slugify(topic)}_{sig}")
-        winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local)
+        winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local, require_gpu=require_gpu)
         if winners_dir:
             shutil.copytree(winners_dir, kf_work_dir)
             script_data["keyframes_dir"] = kf_work_dir
             model_used = f"{model_used}+GPU-VisionQA"
+        elif require_gpu:
+            raise RuntimeError("No GPU keyframes obtained while --require-gpu is set.")
         else:
             script_data["keyframes_dir"] = None
             model_used = f"{model_used}+VectorFallback"
+    elif require_gpu:
+        raise RuntimeError("Missing KAGGLE_API_TOKEN or local MPS GPU (--require-gpu set).")
     else:
         script_data["keyframes_dir"] = None
 
@@ -768,6 +776,7 @@ if __name__ == "__main__":
     ap.add_argument("--count", type=int, default=1, help="Number of new videos to generate")
     ap.add_argument("--topic", type=str, default=None, help="Optional topic override")
     ap.add_argument("--no-gpu", action="store_true", help="Disable GPU keyframes (use vector fallback)")
+    ap.add_argument("--require-gpu", action="store_true", help="Fail instead of falling back to vector shapes if GPU keyframes are unavailable")
     ap.add_argument("--local-gpu", action="store_true", help="Skip Kaggle queue and render directly on Apple M1 MPS")
     ap.add_argument("--refresh-kf", action="store_true", help="Ignore cached keyframes and re-generate on GPU")
     ap.add_argument("--no-push", action="store_true", help="Skip automatic GitHub commit/push and daily bundle")
@@ -779,6 +788,7 @@ if __name__ == "__main__":
             generate_one_video(
                 topic_override=(args.topic if i == 0 else None),
                 use_gpu=(not args.no_gpu),
+                require_gpu=args.require_gpu,
                 refresh_kf=args.refresh_kf,
                 force_local=args.local_gpu,
                 push_github=(not args.no_push and not args.bundle_only),

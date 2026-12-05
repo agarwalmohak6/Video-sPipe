@@ -31,11 +31,11 @@ jobs:
   generate:
     name: Generate & Publish Video
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 105
     env:
       TZ: Asia/Kolkata
       WHATIF_OUTPUT_DIR: /tmp/whatif_out
-      WHATIF_KAGGLE_WAIT_MINS: "45"
+      WHATIF_KAGGLE_WAIT_MINS: "55"
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       GMAIL_USER: ${{ secrets.GMAIL_USER }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -111,7 +111,7 @@ jobs:
           python3 cloud_notify.py snapshot-history \
             --history-path data/history.json \
             --out /tmp/whatif_hist_before.json
-          ARGS=(run_daily.py --count "$RUN_COUNT" --bundle-only)
+          ARGS=(run_daily.py --count "$RUN_COUNT" --bundle-only --require-gpu)
           if [ -n "$CUSTOM_TOPIC" ]; then
             ARGS+=(--topic "$CUSTOM_TOPIC")
           fi
