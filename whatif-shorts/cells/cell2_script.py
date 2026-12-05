@@ -14,42 +14,46 @@ os.makedirs(OUT_DIR, exist_ok=True)
 USED_TOPICS_FILE = os.path.join(OUT_DIR, "used_topics.json")
 
 TOPIC_POOL = [
-    # Space
-    "What if the Moon disappeared tonight?",
-    "What if Earth stopped spinning for 10 seconds?",
-    "What if you fell into a black hole feet first?",
-    "What if the Sun suddenly turned off?",
-    "What if Jupiter became a second sun?",
-    "What if you were dropped on Mars with no suit?",
-    # Human body
-    "What if you never slept again?",
-    "What if you stopped eating sugar for a year?",
-    "What if humans could photosynthesize?",
-    "What if you had no sense of pain?",
-    "What if your heart stopped for 60 seconds?",
-    "What if humans lived to 300 years?",
-    # Earth and nature
-    "What if all the bees vanished?",
-    "What if the ocean level rose by 100 meters?",
-    "What if Yellowstone erupted tomorrow?",
-    "What if all the ice on Earth melted?",
-    "What if trees disappeared for a day?",
-    "What if the Amazon rainforest was gone?",
-    # Technology and future
-    "What if the internet shut down for a week?",
-    "What if AI took over all jobs?",
-    "What if everyone had a personal teleporter?",
-    "What if phones never existed?",
-    "What if electricity disappeared worldwide?",
-    # History and society
-    "What if the dinosaurs never went extinct?",
-    "What if money was abolished?",
-    "What if every country had the same language?",
-    "What if humans could read each other's minds?",
-    "What if there was no gravity for one minute?",
-    # Wild and weird
-    "What if you could shrink to the size of an ant?",
-    "What if all the insects on Earth disappeared?",
+    # Cosmic & Space Spectacles
+    "What if Saturn drifted right beside the Moon?",
+    "What if Earth had Saturn's giant rings?",
+    "What if Earth suddenly had two glowing moons?",
+    "What if you stepped inside a cosmic wormhole?",
+    "What if you fell from the edge of space?",
+    "What if a meteor made of solid gold hit Earth?",
+    "What if Earth drifted out of the solar system?",
+    "What if a giant solar flare hit Earth tonight?",
+    # Earth, Ocean & Extreme Weather Wonders
+    "What if the Pacific Ocean drained in one night?",
+    "What if diamonds rained down from storm clouds?",
+    "What if every desert turned into a lush jungle?",
+    "What if a mega tsunami swallowed Mount Everest?",
+    "What if Earth spun backwards starting tonight?",
+    "What if gravity reversed for ten seconds?",
+    "What if clouds turned solid like giant mountains?",
+    "What if lightning struck nonstop for seven days?",
+    "What if the Sahara Desert froze into solid ice?",
+    "What if volcanoes erupted freezing ice instead of lava?",
+    "What if you rode an elevator down to Earth's core?",
+    # Superhuman, Sci-Fi & Reality Twists
+    "What if you woke up trapped inside a video game?",
+    "What if time froze for everyone except you?",
+    "What if you turned completely invisible for one day?",
+    "What if humans grew giant eagle wings overnight?",
+    "What if you became five hundred feet tall overnight?",
+    "What if humans could breathe fire like dragons?",
+    "What if you could walk straight through solid walls?",
+    "What if gravity turned off inside every house?",
+    "What if your exact clone knocked on your door?",
+    "What if human shadows came alive at midnight?",
+    "What if your dreams projected onto the night sky?",
+    # Creatures & Wild Nature
+    "What if giant megalodons still hunted in our oceans?",
+    "What if blue whales could fly through the clouds?",
+    "What if woolly mammoths roamed modern snowy cities?",
+    "What if all trees grew as tall as skyscrapers overnight?",
+    "What if humans built underwater glass cities?",
+    "What if glowing bioluminescent plants replaced streetlights?",
 ]
 
 ALLOWED_BGS = {
