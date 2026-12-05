@@ -894,6 +894,8 @@ def sanitize_script(data, topic):
     data["thumb_headline"] = normalize_thumb_headline(data.get("thumb_headline"), topic, data.get("title", ""))
     if not data.get("thumb_prompt"):
         data["thumb_prompt"] = (bv["thumb"] if bv else f"{HERO_CHAR} looking shocked reacting dramatically to {topic.rstrip('?!')}, clear open space at top and bottom")
+    elif "orange hoodie" not in data["thumb_prompt"].lower():
+        data["thumb_prompt"] = f"{HERO_CHAR}, {data['thumb_prompt']}"
     data["thumb_sdxl_prompt"] = compile_sdxl_prompt(data["thumb_prompt"], topic)
     data["art_style"] = ART_STYLE_SHORT
     data["neg_prompt"] = NEG_PROMPT_SDXL

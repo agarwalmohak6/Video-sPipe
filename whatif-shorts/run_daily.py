@@ -714,6 +714,10 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=False, ref
         winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local, require_gpu=require_gpu)
         if winners_dir:
             shutil.copytree(winners_dir, kf_work_dir)
+            req_files = ["hero.jpg"] + [f"s{idx:02d}.jpg" for idx in range(len(script_data["scenes"]))]
+            missing_kf = [fn for fn in req_files if not os.path.exists(os.path.join(kf_work_dir, fn))]
+            if require_gpu and missing_kf:
+                raise RuntimeError(f"Missing GPU keyframes while --require-gpu is set: {missing_kf}")
             script_data["keyframes_dir"] = kf_work_dir
             model_used = f"{model_used}+GPU-VisionQA"
         elif require_gpu:
