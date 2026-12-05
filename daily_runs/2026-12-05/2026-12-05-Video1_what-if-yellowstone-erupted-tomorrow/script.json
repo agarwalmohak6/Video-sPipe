@@ -1,0 +1,355 @@
+{
+  "thumb_headline": [
+    "YELLOWSTONE",
+    "ERUPTS",
+    "TOMORROW?"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie screaming in terror as a massive volcano explodes behind him.",
+  "title": "What If Yellowstone Erupted Tomorrow?",
+  "description": "Imagine a supervolcano burying three states in lava. Here is the science of a Yellowstone eruption.\n\n#WhatIfShorts #Geology #Science #Volcano #Survival",
+  "scenes": [
+    {
+      "narration": "Yellowstone isn't just a park; it's a supervolcano that would bury three states in lava immediately.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking terrified as a giant volcano erupts behind him.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": "pollen",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "name": "volcano",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking terrified as a giant volcano erupts behind him, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "First, the Wyoming ground rises as molten magma pushes against the thin Earth crust.",
+      "visual_prompt": "A grassy field with a large dome-shaped earthen mound rising upward, showing glowing orange molten magma through jagged yellow ground cracks.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "MAGMA RISE",
+      "props": [
+        {
+          "name": "mountain",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 5.196689
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A grassy field with a large dome-shaped earthen mound rising upward, showing glowing orange molten magma through jagged yellow ground cracks, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "A massive explosion blasts ten thousand cubic miles of rock and ash into the atmosphere.",
+      "visual_prompt": "A jagged mountain peak exploding into a massive billowy plume of dark gray ash and rock debris reaching high into the sky.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": "sparks",
+      "header_badge": "THE BLAST",
+      "props": [
+        {
+          "name": "cloud",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 9.710951999999999
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A jagged mountain peak exploding into a massive billowy plume of dark gray ash and rock debris reaching high into the sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Thick gray ash blankets the United States, turning sunny days into pitch black nights.",
+      "visual_prompt": "A top-down view of a large land map covered in a thick layer of gray ash, with a dark sky turning the day pitch black.",
+      "bg": "space_void",
+      "camera": "pan_right",
+      "particles": "pollen",
+      "header_badge": "ASH FALL",
+      "props": [
+        {
+          "name": "earth",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 14.204467
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A top-down view of a large land map covered in a thick layer of gray ash, with a dark sky turning the day pitch black, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Within days, houses near the park collapse under the heavy weight of falling dust.",
+      "visual_prompt": "A simple 2D cartoon suburban house with a red roof collapsing under a two foot thick pile of gray ash.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": "pollen",
+      "header_badge": "COLLAPSE",
+      "props": [
+        {
+          "name": "house",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 18.477346999999998
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "ASH WEIGHT",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "weight",
+        "enter_time": 20.98
+      },
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A simple 2D cartoon suburban house with a red roof collapsing under a two foot thick pile of gray ash, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Jet engines suck in sharp glass ash, causing airplanes in the sky to fail.",
+      "visual_prompt": "A white commercial airplane with two engines flying through a thick gray cloud, its engines sparking with orange fire.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "particles": "sparks",
+      "header_badge": "NO FLIGHT",
+      "props": [
+        {
+          "name": "lightning",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 22.495237999999997
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A white commercial airplane with two engines flying through a thick gray cloud, its engines sparking with orange fire, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Ash clogs water reservoirs, leaving millions of people without any clean drinking water.",
+      "visual_prompt": "A concrete water dam and reservoir filled with thick, muddy gray sludge instead of blue water, surrounded by gray trees.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "NO WATER",
+      "props": [
+        {
+          "name": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.474375999999996
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A concrete water dam and reservoir filled with thick, muddy gray sludge instead of blue water, surrounded by gray trees, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "In the Midwest, thick dust covers corn fields, destroying the national food supply quickly.",
+      "visual_prompt": "A vast field of green corn plants completely buried under a thick layer of gray ash, a small red barn behind.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": "pollen",
+      "header_badge": "NO FOOD",
+      "props": [
+        {
+          "name": "stump",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 31.245282999999997
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A vast field of green corn plants completely buried under a thick layer of gray ash, a small red barn behind, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Billions of tons of sulfur gas rise up and block out the warm sunlight.",
+      "visual_prompt": "Bright yellow sun at the top of the frame being covered by a thick layer of purple and gray gas.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "DARK SKY",
+      "props": [
+        {
+          "name": "sun",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.068343999999996
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Bright yellow sun at the top of the frame being covered by a thick layer of purple and gray gas, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Global temperatures drop ten degrees, triggering a brutal volcanic winter across the entire world.",
+      "visual_prompt": "A frozen 2D cartoon city street with icicles hanging from a street lamp, covered in deep snow and gray ash.",
+      "bg": "night_city",
+      "camera": "zoom_pulse",
+      "particles": "pollen",
+      "header_badge": "WINTER",
+      "props": [
+        {
+          "name": "ice",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 39.755100999999996
+        }
+      ],
+      "meter": {
+        "label": "TEMP DROP",
+        "from": 0,
+        "to": 80,
+        "suffix": "%",
+        "enter_word": "drop",
+        "enter_time": 40.4
+      },
+      "pills": [],
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A frozen 2D cartoon city street with icicles hanging from a street lamp, covered in deep snow and gray ash, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Power grids fail as ash shorts out transformers, leaving cities in freezing, total darkness.",
+      "visual_prompt": "A metal electrical transformer on a wooden pole sparking with blue electricity, a dark city skyline in the background.",
+      "bg": "night_city",
+      "camera": "pan_left",
+      "particles": "sparks",
+      "header_badge": "BLACKOUT",
+      "props": [
+        {
+          "name": "city_buildings",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.192220999999996
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A metal electrical transformer on a wooden pole sparking with blue electricity, a dark city skyline in the background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "People wear rubber masks to breathe as tiny glass shards tear through human lungs.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair wearing a gray rubber gas mask and a bright orange hoodie, breathing heavily.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": "pollen",
+      "header_badge": "SURVIVAL",
+      "props": [
+        {
+          "name": "eye",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.111971999999994
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair wearing a gray rubber gas mask and a bright orange hoodie, breathing heavily, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "This disaster would change Earth forever, but experts monitor the ground for movement.",
+      "visual_prompt": "Three scientists in white lab coats looking at a glowing green computer monitor displaying a flat seismograph line representing stable ground movement.",
+      "bg": "lab_clean",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "MONITORING",
+      "props": [
+        {
+          "name": "earth",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 53.978933
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Three scientists in white lab coats looking at a glowing green computer monitor displaying a flat seismograph line representing stable ground movement, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "We are safe today. Follow WhatIfShorts for more what-ifs.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie smiling and giving a thumbs up.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "THE END",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 58.248275
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie smiling and giving a thumbs up, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie screaming in terror as a massive volcano explodes behind him, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if Yellowstone erupted tomorrow?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": null
+}
