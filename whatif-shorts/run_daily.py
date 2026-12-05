@@ -293,17 +293,21 @@ def run_kaggle_keyframe_farm(spec_payload, env, download_dir, max_queue_mins=35,
             break
         time.sleep(4)
 
-    print(f"Pushing Dual-GPU Keyframe Kernel ({kn_id})...")
-    rk = _run_cli(["kaggle", "kernels", "push", "-p", KERNEL_DIR], env)
-    rk_out = (rk.stdout or "").strip()
-    print(rk_out)
-    if rk.returncode != 0:
-        raise RuntimeError(f"Kernel push failed for {kn_id}")
+    for attempt in range(1, 3):
+        print(f"Pushing Dual-GPU Keyframe Kernel ({kn_id}, attempt {attempt}/2)...")
+        rk = _run_cli(["kaggle", "kernels", "push", "-p", KERNEL_DIR], env)
+        rk_out = (rk.stdout or "").strip()
+        print(rk_out)
+        if rk.returncode == 0:
+            break
+        if attempt == 2:
+            raise RuntimeError(f"Kernel push failed for {kn_id}")
+        time.sleep(20)
     m_slug = re.search(r"kaggle\.com/code/([a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+)", rk_out)
     if m_slug:
         kn_id = m_slug.group(1)
 
-    print("Waiting for Dual-GPU 2x T4 keyframe generation (polling every 15s)...", flush=True)
+    print(f"Waiting up to {max_queue_mins}m for Dual-GPU 2x T4 keyframe generation (polling every 15s)...", flush=True)
     t_push = time.time()
     t_run_start = None
     while True:
@@ -478,7 +482,7 @@ def run_local_mps_keyframes(spec_payload, out_dir, cands=2):
     return os.path.join(out_dir, "raw")
 
 
-def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, force_local=False, require_gpu=False):
+def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, force_local=False, require_gpu=True, kaggle_only=False):
     winners_dir = os.path.join(cache_dir, "winners")
     expected_keys = ["hero"] + [f"s{i:02d}" for i in range(len(script_data["scenes"]))]
     if not refresh_kf and all(os.path.exists(os.path.join(winners_dir, f"{k}.jpg")) for k in expected_keys):
@@ -508,9 +512,15 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
         ],
     }
 
-    kaggle_wait_mins = max(3, int(os.environ.get("WHATIF_KAGGLE_WAIT_MINS", "3") or "3"))
+    kaggle_wait_mins = max(15, int(os.environ.get("WHATIF_KAGGLE_WAIT_MINS", "240") or "240"))
     used_local = False
-    if force_local or not env.get("KAGGLE_API_TOKEN"):
+    if kaggle_only:
+        if not env.get("KAGGLE_API_TOKEN"):
+            raise RuntimeError("Kaggle GPU required (--kaggle-only set), but KAGGLE_API_TOKEN is missing.")
+        extract_dir = run_kaggle_keyframe_farm(
+            spec_payload, env, dl_dir, max_queue_mins=kaggle_wait_mins, max_run_mins=30
+        )
+    elif force_local or not env.get("KAGGLE_API_TOKEN"):
         if os.path.exists(MPS_PYTHON):
             extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
             used_local = True
@@ -522,10 +532,10 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
     else:
         try:
             extract_dir = run_kaggle_keyframe_farm(
-                spec_payload, env, dl_dir, max_queue_mins=kaggle_wait_mins, max_run_mins=15
+                spec_payload, env, dl_dir, max_queue_mins=kaggle_wait_mins, max_run_mins=30
             )
         except Exception as e:
-            if os.path.exists(MPS_PYTHON):
+            if os.path.exists(MPS_PYTHON) and not require_gpu:
                 print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); switching to Local Apple MPS GPU!", flush=True)
                 extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
                 used_local = True
@@ -580,10 +590,10 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
                 else:
                     try:
                         retry_ex = run_kaggle_keyframe_farm(
-                            retry_spec, env, retry_dl, max_queue_mins=kaggle_wait_mins, max_run_mins=12
+                            retry_spec, env, retry_dl, max_queue_mins=min(kaggle_wait_mins, 45), max_run_mins=20
                         )
                     except Exception:
-                        if os.path.exists(MPS_PYTHON):
+                        if os.path.exists(MPS_PYTHON) and not kaggle_only:
                             retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
                         else:
                             retry_ex = None
@@ -662,7 +672,7 @@ def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, m
         print(f"GitHub daily push warning (local files preserved): {e}")
 
 
-def generate_one_video(topic_override=None, use_gpu=True, require_gpu=False, refresh_kf=False, force_local=False, push_github=True, bundle_only=False):
+def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kaggle_only=False, refresh_kf=False, force_local=False, push_github=True, bundle_only=False):
     hist = load_history()
     used_topics = [v["topic"] for v in hist["videos"]]
     date_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
@@ -708,10 +718,16 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=False, ref
     if os.path.exists(kf_work_dir):
         shutil.rmtree(kf_work_dir)
 
-    if use_gpu and (kaggle_env.get("KAGGLE_API_TOKEN") or os.path.exists(MPS_PYTHON)):
+    if not use_gpu:
+        require_gpu = False
+    if kaggle_only:
+        require_gpu = True
+        force_local = False
+
+    if use_gpu and (kaggle_env.get("KAGGLE_API_TOKEN") or (not kaggle_only and os.path.exists(MPS_PYTHON))):
         sig = hashlib.sha1(json.dumps([s["sdxl_prompt"] for s in script_data["scenes"]]).encode()).hexdigest()[:10]
         ep_cache = os.path.join(CACHE_DIR, f"{slugify(topic)}_{sig}")
-        winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local, require_gpu=require_gpu)
+        winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local, require_gpu=require_gpu, kaggle_only=kaggle_only)
         if winners_dir:
             shutil.copytree(winners_dir, kf_work_dir)
             req_files = ["hero.jpg"] + [f"s{idx:02d}.jpg" for idx in range(len(script_data["scenes"]))]
@@ -719,6 +735,7 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=False, ref
             if require_gpu and missing_kf:
                 raise RuntimeError(f"Missing GPU keyframes while --require-gpu is set: {missing_kf}")
             script_data["keyframes_dir"] = kf_work_dir
+            os.environ["WHATIF_REQUIRE_AI_FRAMES"] = "1"
             model_used = f"{model_used}+GPU-VisionQA"
         elif require_gpu:
             raise RuntimeError("No GPU keyframes obtained while --require-gpu is set.")
@@ -781,6 +798,7 @@ if __name__ == "__main__":
     ap.add_argument("--topic", type=str, default=None, help="Optional topic override")
     ap.add_argument("--no-gpu", action="store_true", help="Disable GPU keyframes (use vector fallback)")
     ap.add_argument("--require-gpu", action="store_true", help="Fail instead of falling back to vector shapes if GPU keyframes are unavailable")
+    ap.add_argument("--kaggle-only", action="store_true", help="Run keyframe generation strictly on Kaggle GPU (never fallback to local MPS or vectors)")
     ap.add_argument("--local-gpu", action="store_true", help="Skip Kaggle queue and render directly on Apple M1 MPS")
     ap.add_argument("--refresh-kf", action="store_true", help="Ignore cached keyframes and re-generate on GPU")
     ap.add_argument("--no-push", action="store_true", help="Skip automatic GitHub commit/push and daily bundle")
@@ -792,7 +810,8 @@ if __name__ == "__main__":
             generate_one_video(
                 topic_override=(args.topic if i == 0 else None),
                 use_gpu=(not args.no_gpu),
-                require_gpu=args.require_gpu,
+                require_gpu=(not args.no_gpu),
+                kaggle_only=args.kaggle_only,
                 refresh_kf=args.refresh_kf,
                 force_local=args.local_gpu,
                 push_github=(not args.no_push and not args.bundle_only),

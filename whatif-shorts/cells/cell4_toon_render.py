@@ -1507,6 +1507,10 @@ for s_i, s in enumerate(scenes):
 
 kf_count = sum(1 for c in scene_caches if c[0] is not None)
 print(f"Scene Art Mode: {kf_count}/{len(scenes)} crisp AI keyframes active", flush=True)
+if os.environ.get("WHATIF_REQUIRE_AI_FRAMES") == "1" and kf_count < len(scenes):
+    raise RuntimeError(
+        f"Strict Kaggle AI mode blocked render: only {kf_count}/{len(scenes)} AI keyframes active (expected {len(scenes)})."
+    )
 
 out_dir = script_data.get("out_dir", "/tmp/video_out")
 os.makedirs(out_dir, exist_ok=True)
