@@ -17,8 +17,8 @@ on:
           - "1"
           - "2"
   schedule:
-    - cron: "37 0 * * *"   # 06:07 IST (off-peak Kaggle GPU window #1)
-    - cron: "43 7 * * *"   # 13:13 IST (off-peak Kaggle GPU window #2)
+    - cron: "23 4 * * *"   # 09:53 IST / 04:23 UTC (deep off-peak Kaggle GPU window #1: post-reset, US & EU asleep)
+    - cron: "19 12 * * *"  # 17:49 IST / 12:19 UTC (off-peak Kaggle GPU window #2: before 14:00-22:00 UTC US+EU peak)
 
 permissions:
   contents: write

@@ -293,16 +293,26 @@ def run_kaggle_keyframe_farm(spec_payload, env, download_dir, max_queue_mins=35,
             break
         time.sleep(4)
 
-    for attempt in range(1, 3):
-        print(f"Pushing Dual-GPU Keyframe Kernel ({kn_id}, attempt {attempt}/2)...")
+    rk_out = ""
+    for attempt in range(1, 7):
+        print(f"Pushing Dual-GPU Keyframe Kernel ({kn_id}, attempt {attempt}/6)...")
         rk = _run_cli(["kaggle", "kernels", "push", "-p", KERNEL_DIR], env)
         rk_out = (rk.stdout or "").strip()
         print(rk_out)
-        if rk.returncode == 0:
+        low_rk = rk_out.lower()
+        push_failed = (
+            rk.returncode != 0
+            or "kernel push error" in low_rk
+            or "maximum batch gpu session" in low_rk
+            or "successfully" not in low_rk
+        )
+        if not push_failed:
             break
-        if attempt == 2:
-            raise RuntimeError(f"Kernel push failed for {kn_id}")
-        time.sleep(20)
+        if attempt == 6:
+            raise RuntimeError(f"Kernel push failed for {kn_id}: {rk_out}")
+        wait_s = 60 if "maximum batch gpu session" in low_rk else 20
+        print(f"Push blocked/failed ({rk_out}); retrying in {wait_s}s...")
+        time.sleep(wait_s)
     m_slug = re.search(r"kaggle\.com/code/([a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+)", rk_out)
     if m_slug:
         kn_id = m_slug.group(1)
