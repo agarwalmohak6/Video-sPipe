@@ -1,0 +1,481 @@
+{
+  "thumb_headline": [
+    "WHAT IF",
+    "GRAVITY",
+    "LEFT HOME?"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating helplessly inside a living room, furniture floating around him, clean sky background.",
+  "title": "What if gravity turned off inside every house?",
+  "description": "Your morning coffee is a sphere and your bed is on the ceiling. This is life without home gravity. #WhatIfShorts #Science #Animation #Space #Physics",
+  "scenes": [
+    {
+      "narration": "You wake up floating three meters above your mattress because gravity just vanished inside your home.",
+      "visual_prompt": "2D cel-shaded cartoon, person floating high above a bed in a bedroom, zero gravity, clean outlines, flat anime colors.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "name": "bed",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "name": "house",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D cel-shaded cartoon, person floating high above a bed in a bedroom, zero gravity, clean outlines, flat anime colors, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The cute cartoon guy in an orange hoodie bumps his head against the white bedroom ceiling.",
+      "visual_prompt": "Flat 2D cartoon, guy in orange hoodie jumping, head touching white bedroom ceiling, expressive face, simple lines, solid colors.",
+      "bg": "city_day",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "SECOND 1",
+      "props": [
+        {
+          "name": "clock",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.551973
+        },
+        {
+          "name": "speech_bubble",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.551973
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Flat 2D cartoon, guy in orange hoodie jumping, head touching white bedroom ceiling, expressive face, simple lines, solid colors, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Hot coffee drifts out of the mug in twenty tiny brown spheres across the kitchen.",
+      "visual_prompt": "Simple 2D vector art kitchen. Several small brown liquid spheres drift upward from a ceramic coffee cup on counter.",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "particles": "bubbles",
+      "header_badge": "FLOATING LIQUID",
+      "props": [
+        {
+          "name": "coffee",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.656531000000001
+        },
+        {
+          "name": "sugar_cube",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.656531000000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Simple 2D vector art kitchen. Several small brown liquid spheres drift upward from a ceramic coffee cup on counter, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Without gravity, hot air never rises, creating a bubble of carbon dioxide around your face.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie surrounded by a faint grey translucent gas bubble around his head.",
+      "bg": "lab_clean",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "NO AIRFLOW",
+      "props": [
+        {
+          "name": "lungs",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.192064000000002
+        },
+        {
+          "name": "atom",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.192064000000002
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "OXYGEN",
+        "from": 100,
+        "to": 40,
+        "suffix": "%",
+        "enter_word": "bubble",
+        "enter_time": 14.72
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie surrounded by a faint grey translucent gas bubble around his head, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You must fan the air with a pillow to move oxygen toward your mouth and nose.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving a white pillow frantically in the air, bedroom background.",
+      "bg": "city_day",
+      "camera": "zoom_pulse",
+      "particles": "pollen",
+      "header_badge": "CHOKING RISK",
+      "props": [
+        {
+          "name": "heart",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 17.265488
+        },
+        {
+          "name": "wavy_rise",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 17.265488
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving a white pillow frantically in the air, bedroom background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Dust and crumbs that were on the floor now float directly into your open eyes.",
+      "visual_prompt": "Tiny grey specks of dust and brown crumbs floating near the face of a cute 2D cartoon guy with messy dark hair.",
+      "bg": "city_day",
+      "camera": "pan_left",
+      "particles": "pollen",
+      "header_badge": "DIRTY AIR",
+      "props": [
+        {
+          "name": "eye",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.754536
+        },
+        {
+          "name": "bacteria",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.754536
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Tiny grey specks of dust and brown crumbs floating near the face of a cute 2D cartoon guy with messy dark hair, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Pushing a heavy refrigerator is easy, but stopping the massive machine is almost impossible now.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie pushing a large silver refrigerator through the air, kitchen floor below.",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "particles": "sparks",
+      "header_badge": "MOMENTUM",
+      "props": [
+        {
+          "name": "magnet",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 24.476894
+        },
+        {
+          "name": "arrow_flow",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 24.476894
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie pushing a large silver refrigerator through the air, kitchen floor below, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Water leaks from the sink and forms a single wobbling blue ball in the air.",
+      "visual_prompt": "2D flat cel-shaded cartoon. A single round blue water ball floats in the air above a kitchen sink faucet.",
+      "bg": "city_day",
+      "camera": "pull_out",
+      "particles": "bubbles",
+      "header_badge": "WATER BALLS",
+      "props": [
+        {
+          "name": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 29.594626
+        },
+        {
+          "name": "ice",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 29.594626
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon. A single round blue water ball floats in the air above a kitchen sink faucet, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You have to swim through the air by pulling yourself along the hallway picture frames.",
+      "visual_prompt": "2D flat cel-shaded cartoon. Boy floats horizontally in hallway, pulling himself forward by grabbing wooden picture frames on walls.",
+      "bg": "city_day",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "AIR SWIMMING",
+      "props": [
+        {
+          "name": "loop_arrow",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 33.095284
+        },
+        {
+          "name": "network_web",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 33.095284
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon. Boy floats horizontally in hallway, pulling himself forward by grabbing wooden picture frames on walls, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Opening the front door is dangerous because Earth's gravity will instantly pull you down hard.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking out an open wooden door at green grass outside.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "THE EXIT",
+      "props": [
+        {
+          "name": "earth",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.808572
+        },
+        {
+          "name": "lightning",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.808572
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking out an open wooden door at green grass outside, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "One foot in the house floats while the other foot on the porch weighs fifty kilograms.",
+      "visual_prompt": "2D cartoon man in doorway. One foot inside floats high. Other foot pressed firmly on the porch floor. Flat style.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "GRAVITY SNAP",
+      "props": [
+        {
+          "name": "shield",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 41.22313
+        },
+        {
+          "name": "mountain",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 41.22313
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "WEIGHT",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "kilograms",
+        "enter_time": 44.12
+      },
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of 2D cartoon man in doorway. One foot inside floats high. Other foot pressed firmly on the porch floor. Flat style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Your home is now a chaotic orbital zone while the outside world stays perfectly normal.",
+      "visual_prompt": "A small wooden house with a glowing blue outline sitting on a green lawn under a bright blue sky with white clouds.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": "pollen",
+      "header_badge": "THE HOUSE",
+      "props": [
+        {
+          "name": "sun",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.041815
+        },
+        {
+          "name": "trees",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.041815
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A small wooden house with a glowing blue outline sitting on a green lawn under a bright blue sky with white clouds, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Living inside a zero gravity house would be a messy nightmare of floating trash.",
+      "visual_prompt": "A room filled with floating papers, a floating black trash can, and various household items drifting in the air, messy room background.",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "particles": "pollen",
+      "header_badge": "THE RESULT",
+      "props": [
+        {
+          "name": "ant",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 49.603629
+        },
+        {
+          "name": "fire",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 49.603629
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A room filled with floating papers, a floating black trash can, and various household items drifting in the air, messy room background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Follow WhatIfShorts for more what-ifs.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving at the viewer, standing on a green grass lawn.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "WHAT NEXT?",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 53.612745
+        },
+        {
+          "name": "phone",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 53.612745
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving at the viewer, standing on a green grass lawn, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating helplessly inside a living room, furniture floating around him, clean sky background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if gravity turned off inside every house?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
