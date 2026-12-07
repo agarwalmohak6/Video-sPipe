@@ -17,8 +17,8 @@ on:
           - "1"
           - "2"
   schedule:
-    - cron: "23 4 * * *"   # 09:53 IST / 04:23 UTC (deep off-peak Kaggle GPU window #1: post-reset, US & EU asleep)
-    - cron: "19 12 * * *"  # 17:49 IST / 12:19 UTC (off-peak Kaggle GPU window #2: before 14:00-22:00 UTC US+EU peak)
+    - cron: "37 22 * * *"  # 04:07 IST / 22:37 UTC (deep overnight Kaggle GPU window #1: 15s alloc proven)
+    - cron: "23 4 * * *"   # 09:53 IST / 04:23 UTC (morning off-peak Kaggle GPU window #2: 15s alloc proven)
 
 permissions:
   contents: write
@@ -166,7 +166,7 @@ jobs:
               fi
             done
             git fetch origin main
-            git pull --ff-only origin main
+            git pull --rebase --autostash origin main
             python3 whatif-shorts/cloud_notify.py merge-history \
               --history-path whatif-shorts/data/history.json \
               --catalog-path whatif-shorts/generated_videos.md \

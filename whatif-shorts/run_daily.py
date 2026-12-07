@@ -198,10 +198,10 @@ def generate_script_via_proxy(topic, proxy_cfg):
                 print(f"  Proxy {model} skipped: no JSON object (len={len(raw)}, finish={choice.finish_reason})")
                 continue
             data = json.loads(m.group(0))
-            scenes = data.get("scenes") or []
-            if len(scenes) >= 8:
+            scenes = data.get("scenes") if isinstance(data, dict) else None
+            if isinstance(scenes, list) and len(scenes) >= 8:
                 return data, f"kaggle-proxy/{model}"
-            print(f"  Proxy {model} skipped: only {len(scenes)} scenes (finish={choice.finish_reason})")
+            print(f"  Proxy {model} skipped: invalid/short scenes (finish={choice.finish_reason})")
         except Exception as e:
             print(f"  Proxy {model} skipped: {str(e)[:140]}")
     return None, None
@@ -293,9 +293,14 @@ def run_kaggle_keyframe_farm(spec_payload, env, download_dir, max_queue_mins=35,
             break
         time.sleep(4)
 
+    t_wait_start = time.time()
+    deadline = t_wait_start + max_queue_mins * 60
     rk_out = ""
-    for attempt in range(1, 7):
-        print(f"Pushing Dual-GPU Keyframe Kernel ({kn_id}, attempt {attempt}/6)...")
+    attempt = 0
+    non_slot_failures = 0
+    while True:
+        attempt += 1
+        print(f"Pushing Dual-GPU Keyframe Kernel ({kn_id}, attempt {attempt})...")
         rk = _run_cli(["kaggle", "kernels", "push", "-p", KERNEL_DIR], env)
         rk_out = (rk.stdout or "").strip()
         print(rk_out)
@@ -308,17 +313,22 @@ def run_kaggle_keyframe_farm(spec_payload, env, download_dir, max_queue_mins=35,
         )
         if not push_failed:
             break
-        if attempt == 6:
+        slot_busy = "maximum batch gpu session" in low_rk
+        if not slot_busy:
+            non_slot_failures += 1
+            if non_slot_failures >= 5:
+                raise RuntimeError(f"Kernel push failed for {kn_id}: {rk_out}")
+        remaining_s = deadline - time.time()
+        wait_s = 60 if slot_busy else 20
+        if remaining_s <= wait_s:
             raise RuntimeError(f"Kernel push failed for {kn_id}: {rk_out}")
-        wait_s = 60 if "maximum batch gpu session" in low_rk else 20
-        print(f"Push blocked/failed ({rk_out}); retrying in {wait_s}s...")
+        print(f"Push blocked/failed ({rk_out}); retrying in {wait_s}s ({int(remaining_s // 60)}m budget left)...", flush=True)
         time.sleep(wait_s)
     m_slug = re.search(r"kaggle\.com/code/([a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+)", rk_out)
     if m_slug:
         kn_id = m_slug.group(1)
 
     print(f"Waiting up to {max_queue_mins}m for Dual-GPU 2x T4 keyframe generation (polling every 15s)...", flush=True)
-    t_push = time.time()
     t_run_start = None
     while True:
         st = _run_cli(["kaggle", "kernels", "status", kn_id], env)
@@ -336,7 +346,7 @@ def run_kaggle_keyframe_farm(spec_payload, env, download_dir, max_queue_mins=35,
                 print("--- Kernel Log Tail ---")
                 print("".join(open(log_f, errors="ignore").readlines()[-60:]))
             raise RuntimeError(f"Kaggle keyframe farm error: {txt}")
-        if t_run_start is None and (time.time() - t_push > max_queue_mins * 60):
+        if t_run_start is None and time.time() > deadline:
             raise TimeoutError("Kaggle GPU queue timed out waiting for worker slot.")
         if t_run_start is not None and (time.time() - t_run_start > max_run_mins * 60):
             raise TimeoutError("Kaggle keyframe active run exceeded timeout.")
@@ -369,7 +379,7 @@ def _img_to_b64_thumb(path, max_dim=560):
 
 
 def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
-    """Use Gemini Vision to inspect Candidate A vs B against story narration and pick winners."""
+    """Use Gemini Vision to inspect top candidates (A/B/C) against story narration and pick winners."""
     os.makedirs(winners_dir, exist_ok=True)
     with open(os.path.join(extract_dir, "manifest.json")) as f:
         manifest = json.load(f)
@@ -378,99 +388,70 @@ def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
     has_vision = bool(proxy_cfg.get("MODEL_PROXY_API_KEY"))
     client = _proxy_client(proxy_cfg) if has_vision else None
     scenes = script_data["scenes"]
-    bad_items = []
 
     def evaluate_item(item):
         key = item["key"]
-        cands = item["candidates"]
+        cands = item["candidates"][:3]
+        if not cands:
+            raise RuntimeError(f"No GPU keyframe candidates generated for {key}")
         best_file = cands[0]["file"]
         narration = script_data["title"] if key == "hero" else scenes[int(key[1:])]["narration"]
-        vis_prompt = script_data["thumb_prompt"] if key == "hero" else scenes[int(key[1:])]["visual_prompt"]
 
-        if not has_vision or not cands:
-            return key, best_file, 8, False, None
+        if not has_vision:
+            return key, best_file, 8
 
-        b64_a = _img_to_b64_thumb(os.path.join(extract_dir, cands[0]["file"]))
+        labels = [chr(65 + idx) for idx in range(len(cands))]
         if len(cands) == 1:
             prompt = (
                 f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\n"
                 "Evaluate this image STRICTLY against what a viewer expects from the SPOKEN NARRATION above.\n"
                 "Score 1-10 on: (1) unmistakable story match (no absurd literalism or off-topic visuals), "
                 "(2) clean 2D flat cel-shaded cartoon art (score <= 3 if duplicated/cloned heads inside mouths/bodies, photos, 3D renders, mutated faces/limbs, garbled text, or abstract swirls).\n"
-                "Set retry=true if score <= 5. If retry=true, write a foolproof 20-word 2D cartoon prompt in `better_prompt`.\n"
-                "Return JSON ONLY: {\"score\":int,\"retry\":bool,\"better_prompt\":str}"
+                "Return JSON ONLY: {\"winner\":\"A\",\"score\":int}"
             )
-            try:
-                r = client.chat.completions.create(
-                    model="google/gemini-3-flash-preview",
-                    messages=[{
-                        "role": "user",
-                        "content": [
-                            {"type": "text", "text": prompt},
-                            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_a}"}},
-                        ],
-                    }],
-                    max_tokens=900,
-                )
-                raw = (r.choices[0].message.content or "").strip()
-                m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
-                if m:
-                    res = json.loads(m.group(0))
-                    sc = int(res.get("score", 7))
-                    return key, best_file, sc, bool(res.get("retry", False)), res.get("better_prompt")
-            except Exception:
-                pass
-            return key, best_file, 7, False, None
-
-        b64_b = _img_to_b64_thumb(os.path.join(extract_dir, cands[1]["file"]))
-        prompt = (
-            f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\n"
-            "Compare Image A (first) vs Image B (second).\n"
-            "Judge STRICTLY against what a viewer expects from the SPOKEN NARRATION above.\n"
-            "Score each 1-10 on: (1) unmistakable story match to the narration (penalize absurd/mistaken literalism like a food donut instead of medical machine, or wrong physical action/subject), "
-            "(2) clean 2D flat cel-shaded cartoon art (DISQUALIFY/score<=3 if duplicated/cloned heads or bodies appear, photorealistic photos, 3D renders, color-bled orange robots/blue kids, mutated faces/limbs, garbled text overlays, or abstract swirls).\n"
-            "Pick winner ('A' or 'B'). Set retry=true if the BETTER image STILL scores <= 5 on narration fit or clean 2D cartoon look.\n"
-            "If retry=true, write a foolproof, literal 20-word 2D cartoon scene prompt in `better_prompt` with ZERO metaphors or color bleed.\n"
-            "Return JSON ONLY: {\"winner\":\"A\"|\"B\",\"score_a\":int,\"score_b\":int,\"retry\":bool,\"better_prompt\":str}"
-        )
+        else:
+            label_list = "/".join(labels)
+            choices_txt = ", ".join(f"Image {lb}" for lb in labels)
+            prompt = (
+                f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\n"
+                f"Compare {choices_txt} (in order shown).\n"
+                "Judge STRICTLY against what a viewer expects from the SPOKEN NARRATION above.\n"
+                "Score the BEST image 1-10 on: (1) unmistakable story match to the narration (penalize absurd/mistaken literalism or wrong physical action/subject), "
+                "(2) clean 2D flat cel-shaded cartoon art (DISQUALIFY if duplicated/cloned heads or bodies appear, photorealistic photos, 3D renders, color bleed, mutated faces/limbs, garbled text overlays, or abstract swirls).\n"
+                f"Pick single winner ({label_list}).\n"
+                f"Return JSON ONLY: {{\"winner\":\"{'|'.join(labels)}\",\"score\":int}}"
+            )
+        content = [{"type": "text", "text": prompt}]
+        for cand in cands:
+            b64_img = _img_to_b64_thumb(os.path.join(extract_dir, cand["file"]))
+            content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_img}"}})
         try:
             r = client.chat.completions.create(
                 model="google/gemini-3-flash-preview",
-                messages=[{
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": prompt},
-                        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_a}"}},
-                        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_b}"}},
-                    ],
-                }],
-                max_tokens=1500,
+                messages=[{"role": "user", "content": content}],
+                max_tokens=900,
             )
             raw = (r.choices[0].message.content or "").strip()
             m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
             if m:
                 res = json.loads(m.group(0))
-                pick = 1 if str(res.get("winner", "A")).upper().startswith("B") else 0
-                score = int(res.get("score_b" if pick else "score_a", 7))
-                return key, cands[pick]["file"], score, bool(res.get("retry", False)), res.get("better_prompt")
+                w_char = str(res.get("winner", "A")).strip().upper()[:1]
+                pick = labels.index(w_char) if w_char in labels else 0
+                raw_score = res.get("score") or res.get(f"score_{labels[pick].lower()}") or 7
+                return key, cands[pick]["file"], int(raw_score)
         except Exception:
             pass
-        return key, best_file, 7, False, None
+        return key, best_file, 7
 
     print(f"Running Vision-LLM story & quality check across {len(items)} scenes...", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         results = list(ex.map(evaluate_item, items))
 
-    for key, win_file, score, retry, better_p in results:
+    for key, win_file, score in results:
         src = os.path.join(extract_dir, win_file)
         dst = os.path.join(winners_dir, f"{key}.jpg")
         shutil.copy2(src, dst)
-        tag = f"VisionQA {key}: {win_file} ({score}/10)"
-        if retry and score <= 5:
-            tag += " [FLAGGED]"
-            bad_items.append((key, better_p, score))
-        print(f"  {tag}", flush=True)
-    return bad_items
+        print(f"  VisionQA {key}: {win_file} ({score}/10)", flush=True)
 
 
 MPS_PYTHON = os.path.join(BASE_DIR, ".venv_mps", "bin", "python")
@@ -523,107 +504,32 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
     }
 
     kaggle_wait_mins = max(15, int(os.environ.get("WHATIF_KAGGLE_WAIT_MINS", "240") or "240"))
-    used_local = False
     if kaggle_only:
         if not env.get("KAGGLE_API_TOKEN"):
             raise RuntimeError("Kaggle GPU required (--kaggle-only set), but KAGGLE_API_TOKEN is missing.")
         extract_dir = run_kaggle_keyframe_farm(
             spec_payload, env, dl_dir, max_queue_mins=kaggle_wait_mins, max_run_mins=30
         )
-    elif force_local or not env.get("KAGGLE_API_TOKEN"):
-        if os.path.exists(MPS_PYTHON):
-            extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
-            used_local = True
-        elif require_gpu:
-            raise RuntimeError("Kaggle GPU keyframe generation required (--require-gpu), but KAGGLE_API_TOKEN and local MPS GPU are missing.")
-        else:
-            print("No Kaggle token or local MPS GPU available — using 2D vector fallback.", flush=True)
-            return None
+    elif force_local and not kaggle_only:
+        extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=2)
+    elif not env.get("KAGGLE_API_TOKEN"):
+        if require_gpu or kaggle_only:
+            raise RuntimeError("Kaggle GPU keyframe generation required, but KAGGLE_API_TOKEN is missing (no MacBook/vector fallback).")
+        print("No Kaggle token available — using 2D vector engine (--no-gpu mode).", flush=True)
+        return None
     else:
         try:
             extract_dir = run_kaggle_keyframe_farm(
                 spec_payload, env, dl_dir, max_queue_mins=kaggle_wait_mins, max_run_mins=30
             )
         except Exception as e:
-            if os.path.exists(MPS_PYTHON) and not require_gpu:
-                print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); switching to Local Apple MPS GPU!", flush=True)
-                extract_dir = run_local_mps_keyframes(spec_payload, dl_dir, cands=1)
-                used_local = True
-            elif require_gpu:
-                raise RuntimeError(f"Kaggle GPU keyframe generation failed (--require-gpu set): {e}") from e
-            else:
-                print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); falling back to 2D vector engine!", flush=True)
-                return None
+            if require_gpu or kaggle_only:
+                raise RuntimeError(f"Kaggle GPU keyframe generation failed (no MacBook/vector fallback): {e}") from e
+            print(f"Kaggle GPU unavailable/queued ({str(e)[:90]}); falling back to 2D vector engine!", flush=True)
+            return None
 
-    bad_items = vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir)
-
-    # Always retry up to the worst 6 Vision-flagged scenes (never silently skip!)
-    if bad_items:
-        to_retry = sorted(bad_items, key=lambda x: x[2])[:6]
-        print(f"Regenerating {len(to_retry)} Vision-flagged scene(s) with refined prompts...", flush=True)
-        retry_scenes = []
-        key_map = {}
-        retry_hero = False
-        for key, better_p, _ in to_retry:
-            if key == "hero":
-                retry_hero = True
-                vp = better_p or script_data["thumb_prompt"]
-                script_data["thumb_prompt"] = vp
-                script_data["thumb_sdxl_prompt"] = c2.compile_sdxl_prompt(vp, script_data["topic"])
-            else:
-                idx = int(key[1:])
-                vp = better_p or script_data["scenes"][idx]["visual_prompt"]
-                script_data["scenes"][idx]["visual_prompt"] = vp
-                script_data["scenes"][idx]["sdxl_prompt"] = c2.compile_sdxl_prompt(
-                    vp, script_data["topic"], script_data["scenes"][idx]["narration"]
-                )
-                key_map[f"s{len(retry_scenes):02d}"] = key
-                retry_scenes.append({
-                    "narration": script_data["scenes"][idx]["narration"],
-                    "visual_prompt": vp,
-                    "sdxl_prompt": script_data["scenes"][idx]["sdxl_prompt"],
-                })
-        if retry_scenes or retry_hero:
-            retry_dl = os.path.join(cache_dir, "kaggle_retry")
-            retry_spec = {
-                **spec_payload,
-                "spec_sig": f"{spec_sig}_r1",
-                "seed": spec_payload["seed"] + 3333,
-                "skip_hero": (not retry_hero),
-                "thumb_prompt": script_data["thumb_prompt"],
-                "thumb_sdxl_prompt": script_data["thumb_sdxl_prompt"],
-                "scenes": retry_scenes,
-            }
-            try:
-                if used_local:
-                    retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
-                else:
-                    try:
-                        retry_ex = run_kaggle_keyframe_farm(
-                            retry_spec, env, retry_dl, max_queue_mins=min(kaggle_wait_mins, 45), max_run_mins=20
-                        )
-                    except Exception:
-                        if os.path.exists(MPS_PYTHON) and not kaggle_only:
-                            retry_ex = run_local_mps_keyframes(retry_spec, retry_dl, cands=2)
-                        else:
-                            retry_ex = None
-                if retry_ex:
-                    retry_tmp_win = os.path.join(cache_dir, "retry_win")
-                    vision_audit_and_select(
-                        retry_ex,
-                        {**script_data, "scenes": [script_data["scenes"][int(v[1:])] for v in key_map.values()]},
-                        proxy_cfg,
-                        retry_tmp_win,
-                    )
-                    if retry_hero and os.path.exists(os.path.join(retry_tmp_win, "hero.jpg")):
-                        shutil.copy2(os.path.join(retry_tmp_win, "hero.jpg"), os.path.join(winners_dir, "hero.jpg"))
-                    for rk, orig_k in key_map.items():
-                        cand_f = os.path.join(retry_tmp_win, f"{rk}.jpg")
-                        if os.path.exists(cand_f):
-                            shutil.copy2(cand_f, os.path.join(winners_dir, f"{orig_k}.jpg"))
-            except Exception as e:
-                print(f"Keyframe retry skipped (keeping Stage-1 keyframes): {str(e)[:90]}", flush=True)
-
+    # Single-pass VisionQA selection across the top-3 Stage-1 Kaggle candidates (no Stage-2 re-push that can orphan queued sessions)
+    vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir)
     return winners_dir
 
 
@@ -734,7 +640,7 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
         require_gpu = True
         force_local = False
 
-    if use_gpu and (kaggle_env.get("KAGGLE_API_TOKEN") or (not kaggle_only and os.path.exists(MPS_PYTHON))):
+    if use_gpu and (kaggle_env.get("KAGGLE_API_TOKEN") or (force_local and not kaggle_only and os.path.exists(MPS_PYTHON))):
         sig = hashlib.sha1(json.dumps([s["sdxl_prompt"] for s in script_data["scenes"]]).encode()).hexdigest()[:10]
         ep_cache = os.path.join(CACHE_DIR, f"{slugify(topic)}_{sig}")
         winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local, require_gpu=require_gpu, kaggle_only=kaggle_only)
@@ -753,7 +659,7 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
             script_data["keyframes_dir"] = None
             model_used = f"{model_used}+VectorFallback"
     elif require_gpu:
-        raise RuntimeError("Missing KAGGLE_API_TOKEN or local MPS GPU (--require-gpu set).")
+        raise RuntimeError("Missing KAGGLE_API_TOKEN (--require-gpu set; no MacBook fallback).")
     else:
         script_data["keyframes_dir"] = None
 

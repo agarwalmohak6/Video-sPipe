@@ -892,10 +892,31 @@ def normalize_thumb_headline(raw_th, topic="", title=""):
     return ["WHAT IF...", (words_t[-1] if words_t else "THIS").upper(), "HAPPENED?"]
 
 
+def _as_list(val):
+    if isinstance(val, list):
+        return val
+    if isinstance(val, dict):
+        return [val]
+    return []
+
+
 def sanitize_script(data, topic):
-    scenes = data["scenes"][:16]
+    if not isinstance(data, dict):
+        data = {}
+    raw_scenes = [dict(s) for s in _as_list(data.get("scenes")) if isinstance(s, dict)][:16]
+    if not raw_scenes:
+        fallback_topic = next(iter(BUILTIN_SCRIPTS))
+        raw_scenes = json.loads(json.dumps(BUILTIN_SCRIPTS[fallback_topic]["scenes"]))[:16]
+    scenes = raw_scenes
     bv = BUILTIN_VISUAL_PROMPTS.get(topic)
+    if not isinstance(data.get("title"), str) or not data.get("title", "").strip():
+        data["title"] = str(data.get("title") or topic).strip() or topic
     data["thumb_headline"] = normalize_thumb_headline(data.get("thumb_headline"), topic, data.get("title", ""))
+    raw_tp = data.get("thumb_prompt")
+    if isinstance(raw_tp, str):
+        data["thumb_prompt"] = raw_tp.strip()
+    else:
+        data["thumb_prompt"] = ""
     if not data.get("thumb_prompt"):
         data["thumb_prompt"] = (bv["thumb"] if bv else f"{HERO_CHAR} looking shocked reacting dramatically to {topic.rstrip('?!')}, clear open space at top and bottom")
     elif "orange hoodie" not in data["thumb_prompt"].lower():
@@ -904,12 +925,16 @@ def sanitize_script(data, topic):
     data["art_style"] = ART_STYLE_SHORT
     data["neg_prompt"] = NEG_PROMPT_SDXL
     for idx, s in enumerate(scenes):
-        if s.get("narration"):
-            s["narration"] = normalize_tts_text(s["narration"])
-        if bv and not s.get("visual_prompt"):
+        if s.get("narration") is not None:
+            s["narration"] = normalize_tts_text(str(s["narration"]))
+        else:
+            s["narration"] = ""
+        raw_vp = s.get("visual_prompt")
+        s_vp = raw_vp.strip() if isinstance(raw_vp, str) else ""
+        if bv and not s_vp:
             b_scenes = bv["scenes"]
-            s["visual_prompt"] = b_scenes[min(idx, len(b_scenes) - 1)]
-        s["visual_prompt"] = (s.get("visual_prompt") or "").strip()
+            s_vp = b_scenes[min(idx, len(b_scenes) - 1)]
+        s["visual_prompt"] = s_vp
         s["sdxl_prompt"] = compile_sdxl_prompt(s["visual_prompt"], topic, s.get("narration", ""))
         if s.get("bg") not in ALLOWED_BGS:
             s["bg"] = "sky_grass"
@@ -917,7 +942,7 @@ def sanitize_script(data, topic):
             s["particles"] = None
         used_pos = set()
         clean_props = []
-        for p in (s.get("props") or [])[:4]:
+        for p in _as_list(s.get("props"))[:4]:
             if not isinstance(p, dict):
                 continue
             pt = PROP_ALIASES.get(p.get("type", "mascot"), p.get("type", "mascot"))
@@ -945,7 +970,7 @@ def sanitize_script(data, topic):
         if not clean_props:
             clean_props = [{"type": "mascot", "pos": "center", "mood": "happy", "motion": "bob", "enter_word": None}]
         s["props"] = clean_props
-        raw_pills = [pl for pl in (s.get("pills") or []) if isinstance(pl, dict) and pl.get("text")]
+        raw_pills = [pl for pl in _as_list(s.get("pills")) if isinstance(pl, dict) and pl.get("text")]
         s["pills"] = [] if idx == 0 else raw_pills[:1]
         if idx == 0 or not isinstance(s.get("meter"), dict):
             s["meter"] = None

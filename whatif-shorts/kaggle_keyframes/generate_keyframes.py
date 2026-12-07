@@ -2,10 +2,10 @@
 WhatIfShorts — Dual-GPU Clean 2D Cartoon Keyframe & CLIP Verification Farm
 Runs on Kaggle 2x NVIDIA T4 GPUs (~3.5-4.5 min total):
   1) Pre-warms SDXL-VAE-fp16-fix + DreamShaper-XL-v2-Turbo + CLIP ViT-B/32 in /tmp/hf_cache
-  2) Generates 2 diverse crisp 768x1344 cartoon candidates per scene (8 steps, cfg=2.2) across 2 T4 GPUs
+  2) Generates 3 diverse crisp 768x1344 cartoon candidates per scene (8-9 steps) across 2 T4 GPUs
   3) Scores every candidate via CLIP semantic text-image alignment + Laplacian sharpness + anti-chaos filter
-  4) Auto-retries low-scoring/blurry scenes immediately in-VRAM with backup seed & stronger CFG
-  5) Packs keyframes_bundle.zip + keyframes_contact.jpg cleanly into /kaggle/working/
+  4) Auto-retries low-scoring/blurry scenes immediately in-VRAM with 4th backup seed & stronger CFG
+  5) Packs top-3 keyframes per scene into keyframes_bundle.zip + keyframes_contact.jpg cleanly into /kaggle/working/
 """
 import concurrent.futures
 import json
@@ -210,22 +210,23 @@ for job in cfg["jobs"]:
     key = job["key"]
     t_j = time.time()
     cands = []
-    for tag, seed_off, steps, gs in [("a", 11, 8, 2.1), ("b", 59, 8, 2.3)]:
+    for tag, seed_off, steps, gs in [("a", 11, 8, 2.1), ("b", 59, 8, 2.3), ("c", 173, 9, 2.4)]:
         im = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + seed_off, steps=steps, gs=gs)
         sc = score_image(im, job["visual_prompt"])
         cands.append((sc["total"], tag, im, sc))
 
     best_score = max(c[0] for c in cands)
     best_ok = any(c[3]["ok"] for c in cands)
-    if (not best_ok) or best_score < 0.16:
-        im_c = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 777, steps=10, gs=2.5)
-        sc_c = score_image(im_c, job["visual_prompt"])
-        cands.append((sc_c["total"], "c", im_c, sc_c))
+    if (not best_ok) or best_score < 0.18:
+        im_d = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 777, steps=10, gs=2.6)
+        sc_d = score_image(im_d, job["visual_prompt"])
+        cands.append((sc_d["total"], "d", im_d, sc_d))
 
     cands.sort(key=lambda x: x[0], reverse=True)
     saved_files = []
-    for rank, (_, _, im, sc) in enumerate(cands[:2]):
-        suffix = "a" if rank == 0 else "b"
+    suffixes = ("a", "b", "c")
+    for rank, (_, _, im, sc) in enumerate(cands[:3]):
+        suffix = suffixes[rank]
         fname = f"{key}_{suffix}.jpg"
         im.save(os.path.join(cfg["raw_dir"], fname), quality=95, subsampling=0)
         saved_files.append({"file": fname, **sc})
@@ -268,7 +269,7 @@ for i, sc in enumerate(scenes):
 worker_count = max(1, min(2, n_gpus))
 shards = [jobs[w::worker_count] for w in range(worker_count)]
 
-print(f"\n[Stage 2/3] Generating {len(jobs)} crisp scenes (best-of-2+retry) across {worker_count} GPU(s)...", flush=True)
+print(f"\n[Stage 2/3] Generating {len(jobs)} crisp scenes (best-of-3+in-VRAM retry) across {worker_count} GPU(s)...", flush=True)
 t_gen = time.time()
 
 
