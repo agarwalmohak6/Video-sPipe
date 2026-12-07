@@ -1,0 +1,497 @@
+{
+  "thumb_headline": [
+    "UNDERWATER",
+    "GLASS",
+    "CITIES?"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking out a glass window at a giant glowing squid, deep blue ocean.",
+  "title": "What if We Lived in Underwater Glass Cities?",
+  "description": "Living under the sea sounds cool until the pressure starts pushing back! Discover the science of deep-sea glass domes. #WhatIfShorts #Science #Ocean #Future #Engineering",
+  "scenes": [
+    {
+      "narration": "Living in an underwater glass city means one tiny crack could flatten everyone instantly.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking terrified as a large glass wall develops a spiderweb crack.",
+      "bg": "sky_ocean",
+      "camera": "zoom_pulse",
+      "particles": "bubbles",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "name": "tsunami_wave",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking terrified as a large glass wall develops a spiderweb crack, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "To survive, walls must be three meters thick using super strong transparent acrylic panels.",
+      "visual_prompt": "Thick transparent acrylic panels stacked together to create a wall three meters deep, showing the heavy blue ocean water behind them.",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "PRESSURE SHIELD",
+      "props": [
+        {
+          "name": "shield",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.405964
+        },
+        {
+          "name": "wavy_rise",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.405964
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "WALL THICKNESS",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "meters",
+        "enter_time": 5.86
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Thick transparent acrylic panels stacked together to create a wall three meters deep, showing the heavy blue ocean water behind them, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Since sunlight cannot reach three kilometers down, massive white LED lamps glow like suns.",
+      "visual_prompt": "Row of bright white circular LED lamps on a metal ceiling illuminating a dark room, making it look like a sunny day inside.",
+      "bg": "night_city",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "ETERNAL NIGHT",
+      "props": [
+        {
+          "name": "sun",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 9.349274999999999
+        },
+        {
+          "name": "clock",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 9.349274999999999
+        }
+      ],
+      "pills": [
+        {
+          "text": "ARTIFICIAL SUN",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "sunlight",
+          "enter_time": 9.46
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Row of bright white circular LED lamps on a metal ceiling illuminating a dark room, making it look like a sunny day inside, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Giant machines pull salt water in and use electricity to split it into breathable oxygen.",
+      "visual_prompt": "Large silver machine with pipes drawing in blue water and releasing small white oxygen bubbles into a glass ventilation shaft in the ceiling.",
+      "bg": "tech_grid",
+      "camera": "pull_out",
+      "particles": "bubbles",
+      "header_badge": "AIR SUPPLY",
+      "props": [
+        {
+          "name": "robot",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 14.417347999999999
+        },
+        {
+          "name": "lightning",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 14.417347999999999
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": null,
+      "sdxl_prompt": "2D cartoon art of Large silver machine with pipes drawing in blue water and releasing small white oxygen bubbles into a glass ventilation shaft in the ceiling, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Residents eat green seaweed and pink shrimp grown in large cylindrical tanks inside the city.",
+      "visual_prompt": "Cute 2D cartoon guy in a bright orange hoodie eating a green seaweed salad next to a tall glass tank filled with pink jellyfish.",
+      "bg": "lab_clean",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "DEEP FOOD",
+      "props": [
+        {
+          "name": "leaf_sunlight",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 18.927393
+        },
+        {
+          "name": "water_pool",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 18.927393
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in a bright orange hoodie eating a green seaweed salad next to a tall glass tank filled with pink jellyfish, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Building one dome costs more than constructing fifty large international space stations in orbit.",
+      "visual_prompt": "A massive glass dome city on the dark ocean floor compared to a small silver space station orbiting the dark earth in space.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "particles": "stars",
+      "header_badge": "EXTREME COST",
+      "props": [
+        {
+          "name": "rocket",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 23.727846999999997
+        },
+        {
+          "name": "money_bill",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 23.727846999999997
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A massive glass dome city on the dark ocean floor compared to a small silver space station orbiting the dark earth in space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Large grey whales and glowing jellyfish swim right past your bedroom window every night.",
+      "visual_prompt": "A giant grey whale with a large eye swimming past a bedroom window where a small wooden bed sits against the glass wall.",
+      "bg": "sky_ocean",
+      "camera": "pan_right",
+      "particles": "bubbles",
+      "header_badge": "THE VIEW",
+      "props": [
+        {
+          "name": "eye",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.695556999999997
+        },
+        {
+          "name": "water_pool",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.695556999999997
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A giant grey whale with a large eye swimming past a bedroom window where a small wooden bed sits against the glass wall, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Leaving the city takes forty eight hours of sitting in a small decompression chamber room.",
+      "visual_prompt": "Cute 2D cartoon guy in an orange hoodie sitting on a metal bench inside a small white room with a heavy round door.",
+      "bg": "lab_clean",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "WAIT TIME",
+      "props": [
+        {
+          "name": "clock",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.827439
+        },
+        {
+          "name": "hospital",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.827439
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in an orange hoodie sitting on a metal bench inside a small white room with a heavy round door, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "If a tiny hole forms, water shoots in at twice the speed of sound.",
+      "visual_prompt": "A high speed jet of blue water blasting through a tiny hole in a glass wall, shattering a nearby wooden chair into pieces.",
+      "bg": "sky_ocean",
+      "camera": "zoom_pulse",
+      "particles": "bubbles",
+      "header_badge": "LETHAL LEAK",
+      "props": [
+        {
+          "name": "fire",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.929865
+        },
+        {
+          "name": "shield",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.929865
+        }
+      ],
+      "pills": [
+        {
+          "text": "SUPERSONIC LEAK",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "sound",
+          "enter_time": 39.88
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A high speed jet of blue water blasting through a tiny hole in a glass wall, shattering a nearby wooden chair into pieces, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Massive silver submarine elevators travel up and down five kilometers of cable every hour.",
+      "visual_prompt": "A silver cylindrical elevator pod moving vertically along a thick metal cable in deep blue water with small bubbles floating around it.",
+      "bg": "sky_ocean",
+      "camera": "pan_left",
+      "particles": "bubbles",
+      "header_badge": "COMMUTE",
+      "props": [
+        {
+          "name": "loop_arrow",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 40.498051
+        },
+        {
+          "name": "rocket",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 40.498051
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "OCEAN DEPTH",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "five",
+        "enter_time": 40.998051
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A silver cylindrical elevator pod moving vertically along a thick metal cable in deep blue water with small bubbles floating around it, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Constant salt water exposure rots the metal bolts holding the glass panels together.",
+      "visual_prompt": "Rusty brown metal bolts connecting two glass panels underwater, with small orange particles of rust floating away into the dark blue water.",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "EROSION",
+      "props": [
+        {
+          "name": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.497710999999995
+        },
+        {
+          "name": "arrow_flow",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.497710999999995
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": null,
+      "sdxl_prompt": "2D cartoon art of Rusty brown metal bolts connecting two glass panels underwater, with small orange particles of rust floating away into the dark blue water, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "People would eventually get very sad without ever feeling real wind on their faces.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in an orange hoodie looking sadly at a screen showing a bright blue sky and trees.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "MENTAL HEALTH",
+      "props": [
+        {
+          "name": "flower",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 49.495126
+        },
+        {
+          "name": "trees",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 49.495126
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in an orange hoodie looking sadly at a screen showing a bright blue sky and trees, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Underwater life is a beautiful high pressure prison that always wants to crush you.",
+      "visual_prompt": "Wide view of three connected glass domes on the dark sandy seabed, surrounded by miles of heavy dark blue water and crushing pressure.",
+      "bg": "sky_ocean",
+      "camera": "zoom_pulse",
+      "particles": "bubbles",
+      "header_badge": "THE REALITY",
+      "props": [
+        {
+          "name": "city_buildings",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 53.530954
+        },
+        {
+          "name": "dark_earth",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 53.530954
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Wide view of three connected glass domes on the dark sandy seabed, surrounded by miles of heavy dark blue water and crushing pressure, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Would you live at the bottom of the ocean? Follow WhatIfShorts for more what ifs.",
+      "visual_prompt": "Cute 2D cartoon guy in a bright orange hoodie waving at the camera while standing inside a bright underwater glass tunnel, smiling widely.",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "JOIN US",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 57.573788
+        },
+        {
+          "name": "speech_bubble",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 57.573788
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in a bright orange hoodie waving at the camera while standing inside a bright underwater glass tunnel, smiling widely, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking out a glass window at a giant glowing squid, deep blue ocean, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if humans built underwater glass cities?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}

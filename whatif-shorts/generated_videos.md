@@ -105,3 +105,8 @@
 - **Created:** 2026-12-07T21:41:14.133670+05:30
 - **Description:** What happens when Earth becomes a rogue planet? From freezing oceans to underground bunkers, here is the survival plan.  #WhatIfShorts #Space #Science #Earth #Survival
 
+## 2026-12-08-Video1.mp4 — What if We Lived in Underwater Glass Cities?
+- **Topic:** What if humans built underwater glass cities?
+- **Created:** 2026-12-08T04:45:55.061453+05:30
+- **Description:** Living under the sea sounds cool until the pressure starts pushing back! Discover the science of deep-sea glass domes. #WhatIfShorts #Science #Ocean #Future #Engineering
+

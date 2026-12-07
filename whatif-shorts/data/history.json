@@ -207,6 +207,17 @@
       "description": "What happens when Earth becomes a rogue planet? From freezing oceans to underground bunkers, here is the survival plan.\n\n#WhatIfShorts #Space #Science #Earth #Survival",
       "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
       "created_at": "2026-12-07T21:41:14.133670+05:30"
+    },
+    {
+      "file": "2026-12-08-Video1.mp4",
+      "tag": "2026-12-08-Video1",
+      "date": "2026-12-08",
+      "number": 1,
+      "topic": "What if humans built underwater glass cities?",
+      "title": "What if We Lived in Underwater Glass Cities?",
+      "description": "Living under the sea sounds cool until the pressure starts pushing back! Discover the science of deep-sea glass domes. #WhatIfShorts #Science #Ocean #Future #Engineering",
+      "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
+      "created_at": "2026-12-08T04:45:55.061453+05:30"
     }
   ]
 }
