@@ -95,3 +95,8 @@
 - **Created:** 2026-12-07T12:15:22.582843+05:30
 - **Description:** Imagine a world where trees provide the light! Discover the glowing truth of bioluminescent cities. #WhatIfShorts #Science #Nature #Bioluminescence #Future
 
+## 2026-12-07-Video6.mp4 — What If It Rained Diamonds Instead of Water?
+- **Topic:** What if diamonds rained down from storm clouds?
+- **Created:** 2026-12-07T21:09:47.958608+05:30
+- **Description:** Imagine a storm where the raindrops are literal gemstones! See why this sparkling weather would be a total nightmare. #WhatIfShorts #Science #Space #Diamonds #WhatIf
+

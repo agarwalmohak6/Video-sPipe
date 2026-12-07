@@ -1,0 +1,384 @@
+{
+  "thumb_headline": [
+    "DIAMOND",
+    "STORM",
+    "COMING!"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up in terror as giant sharp diamonds fall from gray clouds.",
+  "title": "What If It Rained Diamonds Instead of Water?",
+  "description": "Imagine a storm where the raindrops are literal gemstones! See why this sparkling weather would be a total nightmare. #WhatIfShorts #Science #Space #Diamonds #WhatIf",
+  "scenes": [
+    {
+      "narration": "Instead of soft water, jagged diamonds falling from the sky smash through your car windshield.",
+      "visual_prompt": "A cracked glass car windshield with small sharp white diamonds embedded in the glass, a rainy gray sky background, simple 2D cartoon style.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "id": "city_buildings",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "id": "cloud",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A cracked glass car windshield with small sharp white diamonds embedded in the glass, a rainy gray sky background, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "These stones are sharp, hard missiles traveling at over one hundred miles per hour.",
+      "visual_prompt": "A single sharp white diamond crystal falling fast through the air with white speed lines, clear blue sky background, simple 2D cartoon style.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "DANGER",
+      "props": [
+        {
+          "id": "arrow_flow",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.662018
+        }
+      ],
+      "pills": [
+        {
+          "text": "100 MPH",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "hundred",
+          "enter_time": 5.112018
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A single sharp white diamond crystal falling fast through the air with white speed lines, clear blue sky background, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "A single falling diamond would crack a plastic umbrella or shatter a heavy clay roof.",
+      "visual_prompt": "A yellow plastic umbrella with a large jagged hole in the top, small white diamonds scattered on the ground below, simple 2D cartoon style.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "IMPACT",
+      "props": [
+        {
+          "id": "house",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.624784
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A yellow plastic umbrella with a large jagged hole in the top, small white diamonds scattered on the ground below, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Our cute guy in an orange hoodie hides under a heavy metal table as diamonds thud.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie crouching under a thick silver metal table, simple 2D cartoon style.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "SURVIVAL",
+      "props": [
+        {
+          "id": "house",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.810362
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie crouching under a thick silver metal table, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "On giant planets like Neptune, lightning storms turn methane gas into solid falling diamond rain.",
+      "visual_prompt": "A blue gas planet Neptune with yellow lightning bolts striking through thick clouds, small white diamond crystals falling downwards, simple 2D cartoon style.",
+      "bg": "space_void",
+      "camera": "pan_right",
+      "particles": "stars",
+      "header_badge": "NEPTUNE",
+      "props": [
+        {
+          "id": "lightning",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 16.59077
+        },
+        {
+          "id": "jupiter_sun",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 16.59077
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A blue gas planet Neptune with yellow lightning bolts striking through thick clouds, small white diamond crystals falling downwards, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "High pressure and heat crush carbon atoms together until they form billions of tiny rocks.",
+      "visual_prompt": "Many small gray circles representing carbon atoms being squeezed together by two large silver mechanical plates from left and right, simple 2D cartoon style.",
+      "bg": "lab_clean",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "FORMATION",
+      "props": [
+        {
+          "id": "atom",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 21.690906
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "PRESSURE",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "pressure",
+        "enter_time": 21.76
+      },
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Many small gray circles representing carbon atoms being squeezed together by two large silver mechanical plates from left and right, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Your backyard would soon be covered in a deep layer of sharp, sparkling white stones.",
+      "visual_prompt": "A green grassy backyard covered in a thick layer of sparkling white diamond stones, a small wooden fence in the background, simple 2D cartoon style.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": "pollen",
+      "header_badge": "THE PILE",
+      "props": [
+        {
+          "id": "trees",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.430248
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A green grassy backyard covered in a thick layer of sparkling white diamond stones, a small wooden fence in the background, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Because they are everywhere, the price of a diamond ring would drop to zero.",
+      "visual_prompt": "A silver diamond ring sitting inside a brown plastic garbage can, surrounding by trash, simple 2D cartoon style.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "MARKET CRASH",
+      "props": [
+        {
+          "id": "money_bill",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 30.908457
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "VALUE",
+        "from": 100,
+        "to": 0,
+        "suffix": "%",
+        "enter_word": "zero",
+        "enter_time": 33.8
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A silver diamond ring sitting inside a brown plastic garbage can, surrounding by trash, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Jewelers would close as people shovel piles of clear rocks into large garbage cans.",
+      "visual_prompt": "A person using a silver shovel to move a pile of white diamonds into a big green trash bin, simple 2D cartoon style.",
+      "bg": "city_day",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "USELESS",
+      "props": [
+        {
+          "id": "city_buildings",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 34.410157999999996
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A person using a silver shovel to move a pile of white diamonds into a big green trash bin, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Heavy rain would shred green leaves and snap thin wooden branches off every tree.",
+      "visual_prompt": "A green tree with many broken brown branches and shredded leaves on the ground, white diamonds falling around it, simple 2D cartoon style.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "NATURE DIES",
+      "props": [
+        {
+          "id": "stump",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 38.662358
+        },
+        {
+          "id": "leaf_sunlight",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 38.662358
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A green tree with many broken brown branches and shredded leaves on the ground, white diamonds falling around it, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Walking outside would require wearing thick steel helmets and heavy armored suits to survive.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie wearing a heavy silver knight helmet, simple 2D cartoon style.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "ARMOR UP",
+      "props": [
+        {
+          "id": "shield",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 42.488594
+        }
+      ],
+      "pills": [
+        {
+          "text": "STEEL ONLY",
+          "color": "blue",
+          "pos": "top_left",
+          "enter_word": "helmets",
+          "enter_time": 44.54
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie wearing a heavy silver knight helmet, simple 2D cartoon style, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "We would eventually miss the soft, life giving water that used to fall.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking sadly at a dry, dusty brown patch of dirt.",
+      "bg": "sky_sand",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "DESPERATION",
+      "props": [
+        {
+          "id": "flower",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 46.929433
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking sadly at a dry, dusty brown patch of dirt, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "In a world of diamonds, water is the real treasure. Follow WhatIfShorts for more what ifs.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie holding a tall glass of clear water like a golden trophy.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": "bubbles",
+      "header_badge": "THE LESSON",
+      "props": [
+        {
+          "id": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.150476000000005
+        },
+        {
+          "id": "mascot",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.150476000000005
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie holding a tall glass of clear water like a golden trophy, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up in terror as giant sharp diamonds fall from gray clouds, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if diamonds rained down from storm clouds?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
