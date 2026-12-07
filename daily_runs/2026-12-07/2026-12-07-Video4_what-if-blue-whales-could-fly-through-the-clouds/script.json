@@ -1,0 +1,363 @@
+{
+  "thumb_headline": [
+    "FLYING",
+    "WHALE",
+    "CHAOS!"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up in terror at a massive blue whale flying through clouds.",
+  "title": "What If Blue Whales Could Fly?",
+  "description": "Imagine 200-ton whales swimming through our skies! The consequences are messier than you think.\n\n#WhatIfShorts #BlueWhale #Science #Animation #Nature",
+  "scenes": [
+    {
+      "narration": "Imagine two hundred tons of blubber plummeting from the sky and flattening your neighborhood instantly.",
+      "visual_prompt": "Flat 2D cel-shaded cartoon. A large blue whale falls from the sky onto a neighborhood of small suburban houses.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Flat 2D cel-shaded cartoon. A large blue whale falls from the sky onto a neighborhood of small suburban houses, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "A blue whale hovers above a skyscraper, casting a shadow over ten city blocks.",
+      "visual_prompt": "A single blue whale floats over one city skyscraper in a flat 2D cel-shaded cartoon style with dark shadows below.",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "particles": "pollen",
+      "header_badge": "GIANT SHADOWS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.507528
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A single blue whale floats over one city skyscraper in a flat 2D cel-shaded cartoon style with dark shadows below, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "When these giants breathe, they release hundreds of gallons of oily seawater onto commuters.",
+      "visual_prompt": "A blue whale's blowhole spraying a massive geyser of water onto people with umbrellas on a city street.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "WHALE RAIN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 9.095147
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A blue whale's blowhole spraying a massive geyser of water onto people with umbrellas on a city street, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "They glide through clouds, filtering millions of tiny insects like they are airborne plankton.",
+      "visual_prompt": "A blue whale with its mouth wide open swimming through a white cloud filled with hundreds of small bees.",
+      "bg": "sky_ocean",
+      "camera": "pan_left",
+      "particles": "pollen",
+      "header_badge": "CLOUD FEEDERS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 13.42941
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A blue whale with its mouth wide open swimming through a white cloud filled with hundreds of small bees, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Their low frequency songs vibrate the air, shattering glass windows across every major city.",
+      "visual_prompt": "A blue whale singing in the sky causing windows of a nearby office building to crack and shatter.",
+      "bg": "city_day",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "SONIC BOOMS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 17.739501
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A blue whale singing in the sky causing windows of a nearby office building to crack and shatter, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "International travel stops as giant animals collide with rockets and airplanes in the sky.",
+      "visual_prompt": "A silver rocket ship colliding with the side of a large blue whale floating in the bright sky.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "sparks",
+      "header_badge": "AIR COLLISIONS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 22.737347
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A silver rocket ship colliding with the side of a large blue whale floating in the bright sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The biggest danger is falling waste, as tons of whale manure drop like bombs.",
+      "visual_prompt": "2D flat cel-shaded cartoon, giant whale in sky dropping large brown manure bombs onto a forest, clear blue sky.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "FALLING WASTE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 27.391225
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon, giant whale in sky dropping large brown manure bombs onto a forest, clear blue sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Houses and cars are crushed under sticky red sludge falling from the high atmosphere.",
+      "visual_prompt": "2D cel-shaded cartoon showing thick red slime falling from sky. Red goo crushes a house and car. Bold black outlines.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "SLUDGE DAMAGE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 31.273923
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of 2D cel-shaded cartoon showing thick red slime falling from sky. Red goo crushes a house and car. Bold black outlines, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Land animals go extinct because whales eat their entire food supply in one gulp.",
+      "visual_prompt": "2D cel-shaded cartoon whale flying above forest, huge open mouth swallowing all berries from trees, land animals standing on ground.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "particles": "pollen",
+      "header_badge": "FOOD CRISIS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 35.235034
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D cel-shaded cartoon whale flying above forest, huge open mouth swallowing all berries from trees, land animals standing on ground, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The sun vanishes behind a thick ceiling of swimming mammals, leaving Earth in darkness.",
+      "visual_prompt": "2D flat cel-shaded cartoon. Thousands of dark whales block the sun. Pitch black sky over a dark city silhouette.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "TOTAL DARKNESS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 39.188435
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "DARKNESS",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "darkness",
+        "enter_time": 40.28
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon. Thousands of dark whales block the sun. Pitch black sky over a dark city silhouette, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Oceans become empty because the primary nutrient cycle moves to the upper atmosphere.",
+      "visual_prompt": "A dry, empty ocean floor with old shipwrecks, while whales swim high above in the distant sky.",
+      "bg": "sky_ocean",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "EMPTY OCEANS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 43.596394
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "OCEAN WATER",
+        "from": 100,
+        "to": 0,
+        "suffix": "%",
+        "enter_word": "empty",
+        "enter_time": 44.0
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A dry, empty ocean floor with old shipwrecks, while whales swim high above in the distant sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Humans build thick steel domes over every city to survive the constant falling debris.",
+      "visual_prompt": "A large silver metal shield dome covering a cartoon city with skyscrapers, whales swimming in the sky.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "CITY SHIELDS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 47.942130999999996
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A large silver metal shield dome covering a cartoon city with skyscrapers, whales swimming in the sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Our guy in the orange hoodie hides inside a bunker while whales swim overhead.",
+      "visual_prompt": "A cute 2D cartoon guy with messy dark hair in a bright orange hoodie sitting inside a gray bunker.",
+      "bg": "lab_clean",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "NO ESCAPE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 52.083150999999994
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A cute 2D cartoon guy with messy dark hair in a bright orange hoodie sitting inside a gray bunker, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Flying whales would turn our world into a dangerous and messy aerial ocean.",
+      "visual_prompt": "A wide view of the sky filled with hundreds of blue whales swimming like fish above green hills.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": "bubbles",
+      "header_badge": "AERIAL OCEAN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 55.74945499999999
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A wide view of the sky filled with hundreds of blue whales swimming like fish above green hills, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Follow WhatIfShorts for more what-ifs.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving in front of a whale.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": "stars",
+      "header_badge": "WHAT IF?",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 59.70952299999999
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving in front of a whale, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up in terror at a massive blue whale flying through clouds, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if blue whales could fly through the clouds?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
