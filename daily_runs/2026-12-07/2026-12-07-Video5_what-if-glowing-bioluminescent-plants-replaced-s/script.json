@@ -1,0 +1,481 @@
+{
+  "thumb_headline": [
+    "GLOWING",
+    "PLANT",
+    "POWER"
+  ],
+  "thumb_prompt": "2D flat cel-shaded cartoon, glowing bioluminescent trees lining a dark city street, replacing metal streetlights, nighttime, vibrant green light source.",
+  "title": "What If Plants Replaced All Streetlights?",
+  "description": "Imagine a world where trees provide the light! Discover the glowing truth of bioluminescent cities. #WhatIfShorts #Science #Nature #Bioluminescence #Future",
+  "scenes": [
+    {
+      "narration": "Imagine cities glowing green as bioluminescent trees replace every single electric streetlight on your block.",
+      "visual_prompt": "2D cel-shaded cartoon. Dark city street at night. Brightly glowing green trees line the sidewalk. No electric streetlights anywhere.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "particles": "pollen",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "trees": "left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "trees": "right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D cel-shaded cartoon. Dark city street at night. Brightly glowing green trees line the sidewalk. No electric streetlights anywhere, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Scientists engineer massive oaks using genes from jellyfish to create a natural neon green light.",
+      "visual_prompt": "2D flat cel-shaded cartoon. Scientist stands beside a massive glowing neon green oak tree inside a high-tech science laboratory.",
+      "bg": "lab_clean",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "GENE TECH",
+      "props": [
+        {
+          "bacteria": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 5.695714
+        },
+        {
+          "atom": "top_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 5.695714
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon. Scientist stands beside a massive glowing neon green oak tree inside a high-tech science laboratory, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Electricity bills for street lighting vanish, saving cities billions of dollars every single year.",
+      "visual_prompt": "Flat 2D cartoon. Bright city street lights shine at night. A stack of paper electricity bills fades away and disappears.",
+      "bg": "night_city",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "SAVINGS",
+      "props": [
+        {
+          "money_bill": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 10.490884
+        },
+        {
+          "city_buildings": "top_mid",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 10.490884
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "ENERGY COST",
+        "from": 100,
+        "to": 0,
+        "suffix": "%",
+        "enter_word": "vanish",
+        "enter_time": 11.92
+      },
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Flat 2D cartoon. Bright city street lights shine at night. A stack of paper electricity bills fades away and disappears, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Carbon footprints drop as trees absorb carbon dioxide while lighting up the dark sidewalks.",
+      "visual_prompt": "A glowing tree with green leaves sucking in grey smoke clouds from the air in a clean city park.",
+      "bg": "night_city",
+      "camera": "zoom_pulse",
+      "particles": "pollen",
+      "header_badge": "ECO FRIENDLY",
+      "props": [
+        {
+          "leaf_sunlight": "left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 15.466961
+        },
+        {
+          "cloud": "top_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 15.466961
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A glowing tree with green leaves sucking in grey smoke clouds from the air in a clean city park, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "But nature is unpredictable, and these glowing leaves start growing over traffic signs and windows.",
+      "visual_prompt": "A red hexagonal stop sign completely covered by thick glowing green vines and leaves on a dark street corner.",
+      "bg": "night_city",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "OVERGROWTH",
+      "props": [
+        {
+          "leaf_sunlight": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.388163
+        },
+        {
+          "city_buildings": "bottom",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.388163
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A red hexagonal stop sign completely covered by thick glowing green vines and leaves on a dark street corner, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Pruning crews work twenty four seven to keep neon branches from covering up the roads.",
+      "visual_prompt": "A worker in a yellow safety vest using silver metal hedge trimmers to cut a glowing green branch over a road.",
+      "bg": "night_city",
+      "camera": "pan_left",
+      "particles": "sparks",
+      "header_badge": "MAINTENANCE",
+      "props": [
+        {
+          "clock": "top_right",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 25.509818
+        },
+        {
+          "trees": "left",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 25.509818
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A worker in a yellow safety vest using silver metal hedge trimmers to cut a glowing green branch over a road, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Local wildlife becomes confused because the sun never truly sets in these glowing forests.",
+      "visual_prompt": "A brown owl with large eyes sitting on a glowing branch, looking confused at its own wings in the green light.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "NO DARKNESS",
+      "props": [
+        {
+          "eye": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 29.719296
+        },
+        {
+          "moon": "top_left",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 29.719296
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A brown owl with large eyes sitting on a glowing branch, looking confused at its own wings in the green light, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Songbirds start chirping at three in the morning, exhausted by the constant green glow.",
+      "visual_prompt": "Flat 2D cel-shaded cartoon. Tired songbird chirping on a branch at night. A glowing green digital clock displays 3:00.",
+      "bg": "night_city",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "3 AM",
+      "props": [
+        {
+          "clock": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 34.492947
+        },
+        {
+          "speech_bubble": "top_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 34.492947
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Flat 2D cel-shaded cartoon. Tired songbird chirping on a branch at night. A glowing green digital clock displays 3:00, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Insects swarm the glowing trunks, attracting thousands of hungry spiders and bats to the city.",
+      "visual_prompt": "A thick cloud of small black gnats circling a glowing tree trunk while a brown bat flies above them.",
+      "bg": "night_city",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "INFESTATION",
+      "props": [
+        {
+          "bee": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 38.774444
+        },
+        {
+          "trees": "left",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 38.774444
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A thick cloud of small black gnats circling a glowing tree trunk while a brown bat flies above them, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "People struggle to sleep as soft green light leaks through curtains into every bedroom.",
+      "visual_prompt": "Cute guy in orange hoodie lying in a bed with a black sleep mask, as green light shines through a window.",
+      "bg": "night_city",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "SLEEPLESS",
+      "props": [
+        {
+          "bed": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 43.700544
+        },
+        {
+          "eye": "top_left",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 43.700544
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "SLEEP QUALITY",
+        "from": 100,
+        "to": 20,
+        "suffix": "%",
+        "enter_word": "struggle",
+        "enter_time": 43.86
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute guy in orange hoodie lying in a bed with a black sleep mask, as green light shines through a window, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "A single plant virus could leave an entire city in total darkness if trees die.",
+      "visual_prompt": "A row of brown, shriveled dead trees on a street with no light, appearing very dark and spooky.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "THE RISK",
+      "props": [
+        {
+          "stump": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 47.387052
+        },
+        {
+          "bacteria": "top_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 47.387052
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A row of brown, shriveled dead trees on a street with no light, appearing very dark and spooky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Emergency lights are still needed because plants cannot be turned off with a switch.",
+      "visual_prompt": "The guy in the orange hoodie holding a bright white flashlight beam next to a glowing green tree.",
+      "bg": "night_city",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "NO SWITCH",
+      "props": [
+        {
+          "lightning": "top_right",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 51.477686999999996
+        },
+        {
+          "house": "bottom",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 51.477686999999996
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie holding a bright white flashlight beam next to a glowing green tree, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "We would live in a magical fairyland that comes with a high cost for biology.",
+      "visual_prompt": "A wide view of a city street where everything is glowing neon green like a fantasy forest.",
+      "bg": "night_city",
+      "camera": "pan_left",
+      "particles": "pollen",
+      "header_badge": "GREEN WORLD",
+      "props": [
+        {
+          "trees": "left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 55.558209
+        },
+        {
+          "flower": "right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 55.558209
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A wide view of a city street where everything is glowing neon green like a fantasy forest, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Nature provides light, but control is lost. Follow WhatIfShorts for more what-ifs.",
+      "visual_prompt": "Cute guy in orange hoodie waving at the camera while standing next to a glowing green bush in a park.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "WHAT IF",
+      "props": [
+        {
+          "mascot": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 59.369479
+        },
+        {
+          "heart": "top_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 59.369479
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute guy in orange hoodie waving at the camera while standing next to a glowing green bush in a park, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon, glowing bioluminescent trees lining a dark city street, replacing metal streetlights, nighttime, vibrant green light source, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if glowing bioluminescent plants replaced streetlights?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}

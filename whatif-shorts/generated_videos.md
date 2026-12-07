@@ -90,3 +90,8 @@
 - **Created:** 2026-12-07T11:09:31.585239+05:30
 - **Description:** Imagine 200-ton whales swimming through our skies! The consequences are messier than you think.  #WhatIfShorts #BlueWhale #Science #Animation #Nature
 
+## 2026-12-07-Video5.mp4 — What If Plants Replaced All Streetlights?
+- **Topic:** What if glowing bioluminescent plants replaced streetlights?
+- **Created:** 2026-12-07T12:15:22.582843+05:30
+- **Description:** Imagine a world where trees provide the light! Discover the glowing truth of bioluminescent cities. #WhatIfShorts #Science #Nature #Bioluminescence #Future
+
