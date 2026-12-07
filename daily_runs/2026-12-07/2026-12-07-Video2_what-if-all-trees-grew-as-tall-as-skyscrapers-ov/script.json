@@ -1,0 +1,341 @@
+{
+  "thumb_headline": [
+    "SKYSCRAPER",
+    "TREES",
+    "OVERNIGHT"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up at a massive tree trunk touching the clouds, city background.",
+  "title": "What if Trees Grew as Tall as Skyscrapers?",
+  "description": "What happens when nature takes over the skyline? Discover the science of giant trees. #nature #trees #science #whatif #WhatIfShorts",
+  "scenes": [
+    {
+      "narration": "Roots tear through asphalt as a single oak tree rockets eight hundred feet into the morning sky.",
+      "visual_prompt": "A massive oak tree trunk bursting through a cracked gray asphalt road, stretching upward toward a bright blue morning sky with soft clouds.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": "pollen",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A massive oak tree trunk bursting through a cracked gray asphalt road, stretching upward toward a bright blue morning sky with soft clouds, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Thick brown roots crack concrete and lift a small blue house high into the air.",
+      "visual_prompt": "A small blue suburban house being lifted off the ground by thick brown tree roots, cracked gray concrete slabs hanging from the tangled roots.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "CHAOS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.659342
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A small blue suburban house being lifted off the ground by thick brown tree roots, cracked gray concrete slabs hanging from the tangled roots, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Giant green leaves cast dark shadows over city streets, blocking sunlight from the ground.",
+      "visual_prompt": "Enormous green leaves tower over a city street, casting dark shadows. Sunlight is blocked. Flat 2D cel-shaded cartoon art.",
+      "bg": "city_day",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "NO SUN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.315259999999999
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Enormous green leaves tower over a city street, casting dark shadows. Sunlight is blocked. Flat 2D cel-shaded cartoon art, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Billions of massive new leaves pump out oxygen, making the air highly flammable and dangerous.",
+      "visual_prompt": "Close up of a giant green leaf emitting thousands of small translucent blue spheres into the air, creating a dense shimmering haze under bright sunlight.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "OXYGEN SPIKE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 13.048570999999999
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "OXYGEN LEVEL",
+        "from": 21,
+        "to": 40,
+        "suffix": "%",
+        "enter_word": "pump",
+        "enter_time": 14.28
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Close up of a giant green leaf emitting thousands of small translucent blue spheres into the air, creating a dense shimmering haze under bright sunlight, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "A single orange spark from a power line causes a massive fireball in the air.",
+      "visual_prompt": "A bright orange fireball exploding in the middle of a clear blue sky next to a snapped black power line on a pole.",
+      "bg": "city_day",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "DANGER",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 17.951678
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A bright orange fireball exploding in the middle of a clear blue sky next to a snapped black power line on a pole, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Deep roots suck thousands of gallons of water from the earth, leaving ponds totally dry.",
+      "visual_prompt": "A dry, cracked brown pond bed with a few small gray rocks, while thick tree roots dive deep into the surrounding soil.",
+      "bg": "soil_layers",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "DRY EARTH",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 21.905624000000003
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A dry, cracked brown pond bed with a few small gray rocks, while thick tree roots dive deep into the surrounding soil, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The heavy weight of giant trunks causes the soil to sink, creating deep holes.",
+      "visual_prompt": "A wide view of a park where the ground is sinking around a massive tree trunk, forming a deep circular pit in the grass.",
+      "bg": "soil_layers",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "SINKHOLES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.427937000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A wide view of a park where the ground is sinking around a massive tree trunk, forming a deep circular pit in the grass, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Tiny blue birds struggle to fly up to branches located one thousand feet in the air.",
+      "visual_prompt": "A small blue cartoon bird flapping its wings tiredly while flying upward beside a never-ending vertical brown tree trunk.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "HIGH ALTITUDE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 30.552676000000005
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A small blue cartoon bird flapping its wings tiredly while flying upward beside a never-ending vertical brown tree trunk, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Giant trunks block the wind, creating spinning air currents that toss bicycles across the yard.",
+      "visual_prompt": "2D flat cel-shaded cartoon illustration of red bicycles flying through a windy backyard between several thick brown tree trunks.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": "pollen",
+      "header_badge": "WIND STORMS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 34.81761900000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon illustration of red bicycles flying through a windy backyard between several thick brown tree trunks, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Low bushes and garden flowers turn brown and die in the permanent deep shadow.",
+      "visual_prompt": "Wilted brown garden flowers and dead bushes in deep black shadow, 2D flat cel-shaded cartoon style, simple clean lines.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "EXTINCTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 39.612086000000005
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "SUNLIGHT",
+        "from": 100,
+        "to": 5,
+        "suffix": "%",
+        "enter_word": "shadow",
+        "enter_time": 42.94
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Wilted brown garden flowers and dead bushes in deep black shadow, 2D flat cel-shaded cartoon style, simple clean lines, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Growing branches snap black power lines, causing sparks to fly near a wooden pole.",
+      "visual_prompt": "A thick green tree branch snapping several black power lines on a wooden pole, causing bright yellow electric sparks to shower onto the grass.",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "particles": "sparks",
+      "header_badge": "BLACKOUT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 43.64909300000001
+        }
+      ],
+      "pills": [],
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A thick green tree branch snapping several black power lines on a wooden pole, causing bright yellow electric sparks to shower onto the grass, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "meter": null
+    },
+    {
+      "narration": "A white airplane flies dangerously close to a massive green treetop poking through clouds.",
+      "visual_prompt": "2D flat cel-shaded cartoon. White airplane flies inches above a single green treetop poking out from thick white clouds.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "FLIGHT RISK",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 47.98721100000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of 2D flat cel-shaded cartoon. White airplane flies inches above a single green treetop poking out from thick white clouds, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Our hero in the orange hoodie looks up at a wooden trunk stretching into space.",
+      "visual_prompt": "The cute 2D cartoon guy with messy dark hair in a bright orange hoodie looks upward at a massive tree trunk stretching into space.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "NEW WORLD",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 52.67641700000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of The cute 2D cartoon guy with messy dark hair in a bright orange hoodie looks upward at a massive tree trunk stretching into space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Nature wins. Earth is now a vertical forest. Follow WhatIfShorts for more what-ifs.",
+      "visual_prompt": "A wide view of planet Earth from space, with thousands of giant green tree trunks poking out from the surface into the dark star-filled void.",
+      "bg": "space_void",
+      "camera": "zoom_pulse",
+      "particles": "stars",
+      "header_badge": "THE END",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 56.349388000000005
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A wide view of planet Earth from space, with thousands of giant green tree trunks poking out from the surface into the dark star-filled void, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up at a massive tree trunk touching the clouds, city background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if all trees grew as tall as skyscrapers overnight?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}

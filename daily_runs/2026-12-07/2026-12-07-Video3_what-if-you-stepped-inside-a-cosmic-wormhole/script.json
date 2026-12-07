@@ -1,0 +1,363 @@
+{
+  "thumb_headline": [
+    "WORMHOLE",
+    "TRIP",
+    "SURVIVAL?"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating in a glowing purple space tunnel, eyes wide with shock, stars behind.",
+  "title": "What If You Stepped Into a Wormhole?",
+  "description": "Witness the physics of cosmic shortcuts. From time dilation to body stretching, it is a wild ride.\n#WhatIfShorts #Space #Science #Wormhole #Physics",
+  "scenes": [
+    {
+      "narration": "Stepping inside a cosmic wormhole would instantly stretch your body across two galaxies at the same time.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie being pulled long like taffy between two glowing blue spiral galaxies in space.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie being pulled long like taffy between two glowing blue spiral galaxies in space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Imagine two distant stars pulled together by a narrow tunnel of intense gravitational force.",
+      "visual_prompt": "Two bright yellow stars in dark space connected by a long, narrow grey tube made of glowing blue lines.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "THE BRIDGE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 5.126961
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Two bright yellow stars in dark space connected by a long, narrow grey tube made of glowing blue lines, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "As you approach, the guy in the orange hoodie sees light bending into a mirror.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking at a large glowing glass circle that reflects his face.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "BENDING LIGHT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 9.956961
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking at a large glowing glass circle that reflects his face, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You step forward and high energy radiation hits your skin with the power of stars.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie being hit by bright yellow rays of light in dark space.",
+      "bg": "space_void",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "RADIATION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 13.537913
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "RADIATION",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "radiation",
+        "enter_time": 14.78
+      },
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie being hit by bright yellow rays of light in dark space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Massive tidal forces grab your feet and pull them faster than your head can follow.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie with long stretched legs while his head stays small and round.",
+      "bg": "space_void",
+      "camera": "pan_right",
+      "particles": "stars",
+      "header_badge": "STRETCHED",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 17.5317
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie with long stretched legs while his head stays small and round, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Inside the throat, walls of glowing silver matter keep the dark space tunnel open.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie inside a dark tube with glowing silver metallic walls.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "THE TUNNEL",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 21.616711000000002
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie inside a dark tube with glowing silver metallic walls, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Looking back, you see the history of the universe compressed into one bright dot.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking back at a single tiny white glowing point in blackness.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "ALL OF TIME",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 25.903287000000002
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking back at a single tiny white glowing point in blackness, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Time warps, making one second feel like one hundred years have passed on Earth.",
+      "visual_prompt": "A large gold mechanical clock with spinning hands floating in space next to a small blue and green planet Earth.",
+      "bg": "space_void",
+      "camera": "zoom_pulse",
+      "particles": "stars",
+      "header_badge": "TIME WARP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 29.723468000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A large gold mechanical clock with spinning hands floating in space next to a small blue and green planet Earth, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Your molecules vibrate so fast that your body begins to glow like a blue light.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie glowing with a bright blue neon light from his skin.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "BLUE GLOW",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 33.751200000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie glowing with a bright blue neon light from his skin, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Sudden pressure shifts could crush your bones into a tiny sphere the size of marbles.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie shrinking into a small white sphere the size of a single glass marble.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "CRUSHED",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 37.897028000000006
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie shrinking into a small white sphere the size of a single glass marble, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "If the exotic matter fails, the tunnel snaps shut and traps you in a void.",
+      "visual_prompt": "A dark space background where a glowing silver tunnel suddenly breaks into pieces and disappears into a black void.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "NO ESCAPE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 42.06351300000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A dark space background where a glowing silver tunnel suddenly breaks into pieces and disappears into a black void, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You emerge on the other side, millions of light years away from your home.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating near a green and blue planet very far from a sun.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "particles": "stars",
+      "header_badge": "NEW GALAXY",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.80235700000001
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "DISTANCE",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "millions",
+        "enter_time": 46.04
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating near a green and blue planet very far from a sun, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You are a pioneer, but your watch says only five minutes have passed.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking at a silver wristwatch showing five minutes.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "TIME PASSES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 49.298956000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking at a silver wristwatch showing five minutes, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Stepping into a wormhole is a one way trip into the ultimate mystery of space.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating through a giant stone doorway into a field of stars.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "THE UNKNOWN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 52.853559000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating through a giant stone doorway into a field of stars, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Follow WhatIfShorts for more what-ifs.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving one hand in front of a dark space background.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "FOLLOW US",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 56.813174000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving one hand in front of a dark space background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating in a glowing purple space tunnel, eyes wide with shock, stars behind, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if you stepped inside a cosmic wormhole?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
