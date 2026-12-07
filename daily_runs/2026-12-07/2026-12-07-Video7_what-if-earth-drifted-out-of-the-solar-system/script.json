@@ -1,0 +1,561 @@
+{
+  "thumb_headline": [
+    "EARTH",
+    "DRIFTS",
+    "AWAY!"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking terrified as Earth floats away from a giant yellow sun in space.",
+  "title": "What If Earth Left the Solar System?",
+  "description": "What happens when Earth becomes a rogue planet? From freezing oceans to underground bunkers, here is the survival plan.\n\n#WhatIfShorts #Space #Science #Earth #Survival",
+  "scenes": [
+    {
+      "narration": "Imagine Earth suddenly snapping its gravity tether and drifting into the freezing, pitch-black void of space.",
+      "visual_prompt": "A green and blue earth planet moving away from a large yellow sun in the dark space void.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "name": "earth",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "name": "sun",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A green and blue earth planet moving away from a large yellow sun in the dark space void, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Within just one week, our planet would travel over ten million miles away from the sun.",
+      "visual_prompt": "The cute 2D cartoon guy with messy dark hair in a bright orange hoodie shivering while looking at a wall calendar with marked dates.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": "pollen",
+      "header_badge": "WEEK ONE",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 5.506259
+        },
+        {
+          "name": "house",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 5.506259
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "DISTANCE",
+        "from": 0,
+        "to": 100,
+        "suffix": "M MILES",
+        "enter_word": "million",
+        "enter_time": 8.1
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of The cute 2D cartoon guy with messy dark hair in a bright orange hoodie shivering while looking at a wall calendar with marked dates, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The sun in the sky would shrink until it looks like a tiny, dim, distant star.",
+      "visual_prompt": "A tiny yellow sun sits in the center of a pitch black sky filled with thousands of tiny white stars above a dark horizon.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "DARK SKY",
+      "props": [
+        {
+          "name": "sun",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 9.776576
+        },
+        {
+          "name": "moon_ghost",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 9.776576
+        }
+      ],
+      "pills": [
+        {
+          "text": "SUN SHRINKING",
+          "color": "yellow",
+          "pos": "top_right",
+          "enter_word": "shrink",
+          "enter_time": 10.0
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A tiny yellow sun sits in the center of a pitch black sky filled with thousands of tiny white stars above a dark horizon, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Without sunlight, every green plant on the surface will wither and die within several weeks.",
+      "visual_prompt": "A brown dead sunflower drooping in a dry garden with a dark grey sky and no sunlight above it.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "NO LIGHT",
+      "props": [
+        {
+          "name": "stump",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 13.87839
+        },
+        {
+          "name": "flower",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 13.87839
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A brown dead sunflower drooping in a dry garden with a dark grey sky and no sunlight above it, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Global temperatures would plummet, freezing every lake and ocean on the entire face of the planet.",
+      "visual_prompt": "Large white blocks of ice floating on a dark blue ocean surface next to a cold and rocky shore.",
+      "bg": "sky_ocean",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "DEEP FREEZE",
+      "props": [
+        {
+          "name": "ice",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 18.673673
+        },
+        {
+          "name": "tsunami_wave",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 18.673673
+        }
+      ],
+      "pills": [
+        {
+          "text": "ICE AGE",
+          "color": "blue",
+          "pos": "top_left",
+          "enter_word": "plummet",
+          "enter_time": 19.64
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Large white blocks of ice floating on a dark blue ocean surface next to a cold and rocky shore, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The surface temperature would eventually drop to minus one hundred degrees Celsius within one year.",
+      "visual_prompt": "The cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking at a thick layer of ice crystals on a window.",
+      "bg": "lab_clean",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "MINUS 100C",
+      "props": [
+        {
+          "name": "robot",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 23.5939
+        },
+        {
+          "name": "phone",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 23.5939
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "TEMP",
+        "from": 20,
+        "to": -100,
+        "suffix": "C",
+        "enter_word": "hundred",
+        "enter_time": 24.0939
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of The cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking at a thick layer of ice crystals on a window, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The atmosphere would cool so much that the air begins to fall as frozen snow.",
+      "visual_prompt": "White flakes of frozen air falling like heavy snow onto a dark city street with empty parked cars.",
+      "bg": "night_city",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "AIR SNOW",
+      "props": [
+        {
+          "name": "city_buildings",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.375397
+        },
+        {
+          "name": "cloud",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.375397
+        }
+      ],
+      "pills": [
+        {
+          "text": "FROZEN AIR",
+          "color": "white",
+          "pos": "top_right",
+          "enter_word": "snow",
+          "enter_time": 31.38
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of White flakes of frozen air falling like heavy snow onto a dark city street with empty parked cars, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "To survive, humans must retreat into deep underground bunkers powered by the hot planetary core.",
+      "visual_prompt": "A grey metal elevator car moving down a long vertical shaft into deep brown soil and rock layers.",
+      "bg": "soil_layers",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "BUNKERS",
+      "props": [
+        {
+          "name": "arrow_flow",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.081746
+        },
+        {
+          "name": "volcano",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.081746
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A grey metal elevator car moving down a long vertical shaft into deep brown soil and rock layers, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The cute cartoon guy in his orange hoodie sits safely inside a warm metal bunker.",
+      "visual_prompt": "The cute 2D cartoon guy with messy dark hair in a bright orange hoodie sitting on a small wooden bed.",
+      "bg": "lab_clean",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "SAFE ZONE",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 37.091882000000005
+        },
+        {
+          "name": "bed",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 37.091882000000005
+        }
+      ],
+      "pills": [
+        {
+          "text": "SURVIVAL",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "safely",
+          "enter_time": 39.08
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of The cute 2D cartoon guy with messy dark hair in a bright orange hoodie sitting on a small wooden bed, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Large glowing pipes would carry geothermal heat from the earth's center to keep us warm.",
+      "visual_prompt": "Large glowing red pipes attached to a grey stone wall providing heat to a small underground room with a chair.",
+      "bg": "body_interior",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "HEAT SOURCE",
+      "props": [
+        {
+          "name": "fire",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 41.274195000000006
+        },
+        {
+          "name": "magnet",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 41.274195000000006
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Large glowing red pipes attached to a grey stone wall providing heat to a small underground room with a chair, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Deep beneath the surface, tiny organisms might survive near volcanic vents on the ocean floor.",
+      "visual_prompt": "A small volcano on the dark ocean floor shooting orange sparks and hot lava into deep blue water with bubbles.",
+      "bg": "sky_ocean",
+      "camera": "pull_out",
+      "particles": "bubbles",
+      "header_badge": "LIFE FINDS WAY",
+      "props": [
+        {
+          "name": "volcano",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.339161000000004
+        },
+        {
+          "name": "bacteria",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.339161000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A small volcano on the dark ocean floor shooting orange sparks and hot lava into deep blue water with bubbles, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Earth would become a rogue planet, a lonely ball of ice wandering through the galaxy.",
+      "visual_prompt": "A dark frozen earth planet with white ice caps drifting alone through the black and empty space void.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "particles": "stars",
+      "header_badge": "ROGUE WORLD",
+      "props": [
+        {
+          "name": "dark_earth",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.27376400000001
+        },
+        {
+          "name": "asteroid",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.27376400000001
+        }
+      ],
+      "pills": [
+        {
+          "text": "ROGUE PLANET",
+          "color": "blue",
+          "pos": "top_right",
+          "enter_word": "wandering",
+          "enter_time": 50.76
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A dark frozen earth planet with white ice caps drifting alone through the black and empty space void, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Eventually, we might pass another star, but the odds of being captured are zero percent.",
+      "visual_prompt": "A distant bright white star glowing very far away from the dark frozen earth in the deep space void.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "NO ESCAPE",
+      "props": [
+        {
+          "name": "sun",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 54.419954000000004
+        },
+        {
+          "name": "dark_earth",
+          "pos": "bottom_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 54.419954000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A distant bright white star glowing very far away from the dark frozen earth in the deep space void, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Our home would be a silent frozen time capsule drifting through the dark forever.",
+      "visual_prompt": "A white metal satellite dish on the frozen earth surface pointing up towards the distant swirling milky way galaxy.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "ETERNITY",
+      "props": [
+        {
+          "name": "robot",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 59.041178
+        },
+        {
+          "name": "network_web",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 59.041178
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A white metal satellite dish on the frozen earth surface pointing up towards the distant clear milky way galaxy, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "We would be cosmic nomads in a frozen world. Follow WhatIfShorts for more what ifs.",
+      "visual_prompt": "The cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving one hand at the camera.",
+      "bg": "tech_grid",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "SUBSCRIBE",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 62.761722
+        },
+        {
+          "name": "speech_bubble",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 62.761722
+        }
+      ],
+      "pills": [
+        {
+          "text": "FOLLOW US",
+          "color": "yellow",
+          "pos": "top_right",
+          "enter_word": "follow",
+          "enter_time": 65.44
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of The cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving one hand at the camera, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking terrified as Earth floats away from a giant yellow sun in space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if Earth drifted out of the solar system?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}

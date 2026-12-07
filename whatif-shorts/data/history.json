@@ -196,6 +196,17 @@
       "description": "Imagine a storm where the raindrops are literal gemstones! See why this sparkling weather would be a total nightmare. #WhatIfShorts #Science #Space #Diamonds #WhatIf",
       "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
       "created_at": "2026-12-07T21:09:47.958608+05:30"
+    },
+    {
+      "file": "2026-12-07-Video7.mp4",
+      "tag": "2026-12-07-Video7",
+      "date": "2026-12-07",
+      "number": 7,
+      "topic": "What if Earth drifted out of the solar system?",
+      "title": "What If Earth Left the Solar System?",
+      "description": "What happens when Earth becomes a rogue planet? From freezing oceans to underground bunkers, here is the survival plan.\n\n#WhatIfShorts #Space #Science #Earth #Survival",
+      "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
+      "created_at": "2026-12-07T21:41:14.133670+05:30"
     }
   ]
 }
