@@ -1,4 +1,4 @@
-name: WhatIfShorts V2 Studio (Manual)
+name: WhatIfShorts V2 Studio (Daily)
 
 on:
   workflow_dispatch:
@@ -16,12 +16,15 @@ on:
         options:
           - "1"
           - "2"
+  schedule:
+    - cron: "41 23 * * *"  # 05:11 IST / 23:41 UTC (daily V2 short #1, staggered after V1)
+    - cron: "19 4 * * *"   # 09:49 IST / 04:19 UTC (daily V2 short #2)
 
 permissions:
   contents: write
 
 concurrency:
-  group: whatifshorts-v2-manual-generation
+  group: whatifshorts-v2-daily-generation
   cancel-in-progress: false
 
 jobs:
@@ -46,10 +49,15 @@ jobs:
         with:
           ref: main
 
-      - name: Check secrets
+      - name: Check secrets & daily slot
         id: gate
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ]; then
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              echo "KAGGLE_API_TOKEN secret not configured yet — skipping scheduled cloud run."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             echo "::error::Missing KAGGLE_API_TOKEN secret. Add it under Settings -> Secrets and variables -> Actions."
             exit 1
           fi
@@ -128,7 +136,7 @@ jobs:
             exit 0
           fi
           REMOTE_NAME=$(python3 whatif-shorts-v2/cloud_notify.py write-rclone-conf --out "$HOME/.config/rclone/rclone.conf")
-          rclone copy "daily_runs_v2/${RUN_DATE}" "${REMOTE_NAME}:Video'sPipeOutput/v2/${RUN_DATE}" --transfers=2 -v
+          rclone copy "daily_runs_v2/${RUN_DATE}" "${REMOTE_NAME}:Video Pipe V2 shorts/${RUN_DATE}" --transfers=2 -v
           echo "drive_status=uploaded" >> "$GITHUB_OUTPUT"
 
       - name: Attach V2 MP4 & previews as GitHub Artifact
@@ -194,7 +202,7 @@ jobs:
             --daily-runs-dir daily_runs_v2 \
             --output-dir /tmp/whatif_v2_out \
             --drive-status "$DRIVE_STATUS" \
-            --drive-folder "Video'sPipeOutput/v2" \
+            --drive-folder "Video Pipe V2 shorts" \
             --repo-tree-base "${{ github.server_url }}/${{ github.repository }}/tree/main"
 
       - name: Send Failed email notification

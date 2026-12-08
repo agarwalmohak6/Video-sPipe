@@ -1,0 +1,418 @@
+{
+  "thumb_headline": [
+    "SOLAR FLARE",
+    "HITS EARTH",
+    "TONIGHT?"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy in an orange hoodie looking terrified as a massive orange solar flare erupts from the sun toward Earth in space.",
+  "title": "What If a Giant Solar Flare Hit Earth Tonight?",
+  "description": "The sun is hiding a weapon that could reset civilization in a single night. Here is how it happens. #WhatIfShorts #SolarFlare #Science #Space #SpaceFacts",
+  "scenes": [
+    {
+      "narration": "If the sun fired its biggest weapon tonight... would you even know?",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up at a massive glowing sun.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up at a massive glowing sun, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 1.94
+    },
+    {
+      "narration": "You'd expect a blinding flash. But the sky stays quiet and dark.",
+      "visual_prompt": "Cute 2D cartoon guy in an orange hoodie looking out his bedroom window at a dark, calm night sky.",
+      "bg": "night_city",
+      "camera": "pan_right",
+      "role": "tether",
+      "header_badge": "THE SILENCE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in an orange hoodie looking out his bedroom window at a dark, calm night sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 5.1
+    },
+    {
+      "narration": "Invisible waves of radiation slam into our planet's magnetic shield right now.",
+      "visual_prompt": "A 2D cartoon Earth in space surrounded by a glowing blue shield being hit by orange waves.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "THE IMPACT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A 2D cartoon Earth in space surrounded by a glowing blue shield being hit by orange waves, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 11.14
+    },
+    {
+      "narration": "Shimmering neon lights suddenly dance over your neighborhood's dark rooftops.",
+      "visual_prompt": "The guy in the orange hoodie standing in his backyard looking up at bright green and pink neon lights.",
+      "bg": "sky_grass",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "THE LIGHTS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie standing in his backyard looking up at bright green and pink neon lights, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 19.76
+    },
+    {
+      "narration": "Your phone dies instantly. The screen stays black and won't wake up.",
+      "visual_prompt": "Close up of the guy's hands in orange sleeves holding a black smartphone with a completely dark screen.",
+      "bg": "night_city",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "DEVICE FAILURE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "SYSTEM FAILURE",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "phone",
+          "enter_time": 22.1
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Close up of the guy's hands in orange sleeves holding a black smartphone with a completely dark screen, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 22.76
+    },
+    {
+      "narration": "Every street light flickers once before the entire city goes dark.",
+      "visual_prompt": "A wide 2D cartoon city view where all the windows and street lights suddenly turn off completely.",
+      "bg": "night_city",
+      "camera": "pan_left",
+      "role": "boom",
+      "header_badge": "TOTAL BLACKOUT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A wide 2D cartoon city view where all the windows and street lights suddenly turn off completely, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 27.96
+    },
+    {
+      "narration": "Transformers on poles explode, sending bright blue sparks into the sky.",
+      "visual_prompt": "A wooden utility pole with a metal box exploding into bright blue sparks against a dark night sky.",
+      "bg": "night_city",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "THE EXPLOSIONS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "GRID DOWN",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "transformers",
+          "enter_time": 31.62
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A wooden utility pole with a metal box exploding into bright blue sparks against a dark night sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 32.88
+    },
+    {
+      "narration": "Without GPS, giant planes are flying blind, searching for a runway.",
+      "visual_prompt": "A large white airplane flying through dark clouds with no lights visible on its wings or tail.",
+      "bg": "sky_ocean",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "NO NAVIGATION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of A large white airplane flying through dark clouds with no lights visible on its wings or tail, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 41.52
+    },
+    {
+      "narration": "Gas pumps stop working. Our digital world is now completely erased.",
+      "visual_prompt": "The guy in the orange hoodie standing at a dark gas station staring at a blank digital pump screen.",
+      "bg": "night_city",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "NO FUEL",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie standing at a dark gas station staring at a blank digital pump screen, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 47.16
+    },
+    {
+      "narration": "Water stops flowing to your sink because the electric pumps failed.",
+      "visual_prompt": "The guy in the orange hoodie turning a silver kitchen faucet, but only a few drops come out.",
+      "bg": "night_city",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "NO WATER",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie turning a silver kitchen faucet, but only a few drops come out, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 51.54
+    },
+    {
+      "narration": "You're trapped in a silent world with no way to call.",
+      "visual_prompt": "The guy in the orange hoodie sitting on a dark sofa in a living room looking very worried.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "ISOLATION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie sitting on a dark sofa in a living room looking very worried, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 53.8
+    },
+    {
+      "narration": "It could take ten years for the power to finally return.",
+      "visual_prompt": "A calendar on a dark wall with pages flying off rapidly in the dim moonlit room.",
+      "bg": "night_city",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "THE LONG WAIT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "RECOVERY TIME",
+        "from": 0,
+        "to": 10,
+        "suffix": " YEARS",
+        "enter_word": "ten",
+        "enter_time": 56.915057000000004
+      },
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of A calendar on a dark wall with pages flying off rapidly in the dim moonlit room, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 58.5
+    },
+    {
+      "narration": "Food in your fridge spoils as the silence stretches for days.",
+      "visual_prompt": "The guy in the orange hoodie opening a refrigerator in the dark, looking at spoiled milk and spilled liquid.",
+      "bg": "night_city",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "THE SPOIL",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie opening a refrigerator in the dark, looking at spoiled milk and spilled liquid, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 62.52
+    },
+    {
+      "narration": "We are back to the nineteenth century, lit by wax candles.",
+      "visual_prompt": "The guy in the orange hoodie sitting at a dark wooden table lit only by a small candle.",
+      "bg": "night_city",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "DARK AGES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie sitting at a dark wooden table lit only by a small candle, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 65.54
+    },
+    {
+      "narration": "The irony is, the sun is just being a normal star.",
+      "visual_prompt": "A giant yellow sun with a peaceful face shining in space near the tiny blue planet Earth.",
+      "bg": "space_void",
+      "camera": "parallax_dolly",
+      "role": "turn",
+      "header_badge": "THE TRUTH",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of A giant yellow sun with a peaceful face shining in space near the tiny blue planet Earth, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 70.88
+    },
+    {
+      "narration": "You'd lose everything if the sun fired its biggest weapon tonight...",
+      "visual_prompt": "The guy in the orange hoodie standing on a dark street looking up at the massive glowing sun.",
+      "bg": "space_void",
+      "camera": "crane_down",
+      "role": "loop",
+      "header_badge": "THE LOOP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "ARE YOU READY?",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "tonight",
+          "enter_time": 75.44
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie standing on a dark street looking up at the massive glowing sun, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 72.62
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in an orange hoodie looking terrified as a massive orange solar flare erupts from the sun toward Earth in space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if a giant solar flare hit Earth tonight?",
+  "aspect": "9:16",
+  "out_dir": "/Users/apple/Desktop/Videos'sPipe/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work_v2/keyframes"
+}

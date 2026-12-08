@@ -9,6 +9,7 @@ __pycache__/
 # Generated media, caches & heavy binaries (keep daily_runs/*.mp4 tracked)
 *.mp4
 !daily_runs/**/*.mp4
+!daily_runs_v2/**/*.mp4
 *.wav
 *.mp3
 *.pt
@@ -18,6 +19,10 @@ __pycache__/
 whatif-shorts/output/
 whatif-shorts/logs/
 whatif-shorts/cache/
+whatif-shorts-v2/output/
+whatif-shorts-v2/logs/
+whatif-shorts-v2/cache/
+whatif-shorts-v2/kaggle_dataset/episode_spec.json
 whatifshorts-studio/outputs/
 anb-films-hindi/output/
 anb-films-hindi/logs/

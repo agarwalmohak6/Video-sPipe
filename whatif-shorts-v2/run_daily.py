@@ -408,9 +408,14 @@ def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
             return key, cands[0], _pick_backup(cands, 0), 8
 
         labels = [chr(65 + idx) for idx in range(len(cands))]
+        hero_rule = (
+            "COVER THUMBNAIL RULE: Prefer an unobstructed framing with open sky/dark space in the TOP 25% so big cover text does NOT overlap faces or eyes.\n"
+            if key == "hero" else ""
+        )
         if len(cands) == 1:
             prompt = (
                 f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\n"
+                f"{hero_rule}"
                 "Evaluate this image STRICTLY against what a viewer expects from the SPOKEN NARRATION above.\n"
                 "Score 1-10 on: (1) unmistakable story match (no absurd literalism or off-topic visuals), "
                 "(2) clean 2D flat cel-shaded cartoon art (score <= 3 if duplicated/cloned heads inside mouths/bodies, photos, 3D renders, mutated faces/limbs, garbled text, or abstract swirls).\n"
@@ -422,6 +427,7 @@ def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
             prompt = (
                 f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\n"
                 f"Compare {choices_txt} (in order shown).\n"
+                f"{hero_rule}"
                 "Judge STRICTLY against what a viewer expects from the SPOKEN NARRATION above.\n"
                 "Score the BEST image 1-10 on: (1) unmistakable story match to the narration (penalize absurd/mistaken literalism or wrong physical action/subject), "
                 "(2) clean 2D flat cel-shaded cartoon art (DISQUALIFY if duplicated/cloned heads or bodies appear, photorealistic photos, 3D renders, color bleed, mutated faces/limbs, garbled text overlays, or abstract swirls).\n"
@@ -553,7 +559,7 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
 
 
 def save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_used, created_at):
-    """Copy the rendered video and episode metadata into ``daily_runs/<date>/<tag>_<slug>/``."""
+    """Copy the rendered video and episode metadata into ``daily_runs_v2/<date>/<tag>_<slug>/``."""
     sub_name = f"{video_tag}_{slugify(topic)}"
     bundle_dir = os.path.join(DAILY_RUNS_DIR, date_str, sub_name)
     os.makedirs(bundle_dir, exist_ok=True)
@@ -589,11 +595,33 @@ def save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_u
     return bundle_dir, sub_name
 
 
+def sync_v2_bundle_to_gdrive(date_str):
+    if os.environ.get("GITHUB_ACTIONS"):
+        return
+    if not shutil.which("rclone"):
+        return
+    day_dir = os.path.join(DAILY_RUNS_DIR, date_str)
+    if not os.path.isdir(day_dir):
+        return
+    try:
+        rem = subprocess.run(["rclone", "listremotes"], capture_output=True, text=True, check=True)
+        remotes = [line.strip().rstrip(":") for line in rem.stdout.splitlines() if line.strip()]
+        if not remotes:
+            return
+        remote = "gdrive" if "gdrive" in remotes else remotes[0]
+        dst = f"{remote}:Video Pipe V2 shorts/{date_str}"
+        subprocess.run(["rclone", "copy", day_dir, dst, "--transfers=2"], check=True)
+        print(f"Google Drive synced -> {dst}/", flush=True)
+    except Exception as e:
+        print(f"Google Drive local sync skipped ({str(e)[:100]})", flush=True)
+
+
 def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, model_used, created_at):
     _, sub_name = save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
+    sync_v2_bundle_to_gdrive(date_str)
 
     try:
-        subprocess.run(["git", "add", "-A"], cwd=REPO_ROOT, check=True)
+        subprocess.run(["git", "add", DAILY_RUNS_DIR, HISTORY_PATH, CATALOG_MD], cwd=REPO_ROOT, check=True)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT)
         if diff.returncode != 0:
             msg = f"Daily run {date_str}: {video_tag} - {script_data['title']}"
@@ -736,6 +764,7 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
         publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
     elif bundle_only:
         save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
+        sync_v2_bundle_to_gdrive(date_str)
     return out_path
 
 

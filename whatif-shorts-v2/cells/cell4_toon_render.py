@@ -1612,29 +1612,31 @@ def load_master_depth(path):
 
 
 def save_standalone_thumbnail(thumb_path):
+    # Full un-cropped 100% hero framing + radial sunburst + compact top headline (keeps faces clear)
     hero_path = find_keyframe_path("hero") or find_keyframe_path("s00") or find_keyframe_path("scene_00")
     if hero_path:
-        base_rgb = load_master_keyframe_rgb(hero_path)
-        cx, cy = MASTER_W // 2, MASTER_H // 2
-        x0 = max(0, cx - W // 2)
-        y0 = max(0, cy - H // 2)
-        crop = base_rgb[y0:y0 + H, x0:x0 + W]
-        frame = Image.fromarray(crop, "RGB").convert("RGBA")
+        im = Image.open(hero_path).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
+        im = ImageEnhance.Sharpness(im).enhance(1.16)
+        im = ImageEnhance.Color(im).enhance(1.06)
+        frame = im.convert("RGBA")
     else:
         bg_im, g_y = build_backdrop(scenes[0]["bg"])
         frame = bg_im.copy()
         for p in scenes[0].get("props", []):
             render_animated_prop(frame, p, 0.3, 0.3, g_y, scenes[0]["bg"], 0.0, hero_scale=1.12, thumb_hook=True)
+    paste_centered(frame, SUNBURST, W // 2, int(H * 0.50), scale=2.16, angle=6.0)
     frame.alpha_composite(TOP_SCRIM, (0, 0))
     frame.alpha_composite(BOT_SCRIM, (0, H - BOT_SCRIM.height))
     d = ImageDraw.Draw(frame)
-    y_top = int(H * (0.095 if IS_VERT else 0.09))
-    gap = int(FONT_THUMB.size * 1.02)
+    y_top = int(H * (0.068 if IS_VERT else 0.075))
+    max_sz = (94 if len(THUMB_LINES) >= 3 else 104) if IS_VERT else 88
+    f_base = load_font(max_sz, bold=False)
+    gap = int(f_base.size * 0.96)
     for idx_l, ln in enumerate(THUMB_LINES):
         col = YELLOW if idx_l == 1 else WHITE
-        f_use = FONT_THUMB
-        while d.textlength(ln, font=f_use) > W - 90 and f_use.size > 54:
-            f_use = load_font(f_use.size - 8, bold=False)
+        f_use = f_base
+        while d.textlength(ln, font=f_use) > W - 96 and f_use.size > 50:
+            f_use = load_font(f_use.size - 6, bold=False)
         ly = y_top + idx_l * gap
         d.text((W // 2 + 6, ly + 8), ln, font=f_use, fill=(0, 0, 0), anchor="mm", stroke_width=13, stroke_fill=(0, 0, 0))
         d.text((W // 2, ly), ln, font=f_use, fill=col, anchor="mm", stroke_width=13, stroke_fill=INK)

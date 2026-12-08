@@ -17,8 +17,7 @@ on:
           - "1"
           - "2"
   schedule:
-    - cron: "37 22 * * *"  # 04:07 IST / 22:37 UTC (deep overnight Kaggle GPU window #1: 15s alloc proven)
-    - cron: "23 4 * * *"   # 09:53 IST / 04:23 UTC (morning off-peak Kaggle GPU window #2: 15s alloc proven)
+    - cron: "37 22 * * *"  # 04:07 IST / 22:37 UTC (1x daily V1 short)
 
 permissions:
   contents: write

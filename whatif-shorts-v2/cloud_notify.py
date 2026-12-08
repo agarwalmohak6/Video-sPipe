@@ -86,7 +86,7 @@ def build_email(
     daily_runs_dir=None,
     output_dir=None,
     drive_status="skipped",
-    drive_folder="Video'sPipeOutput",
+    drive_folder="Video Pipe V2 shorts",
     repo_tree_base="",
     current_ist=None,
 ):
@@ -291,7 +291,7 @@ def main():
     p_mail.add_argument("--daily-runs-dir", default="")
     p_mail.add_argument("--output-dir", default="")
     p_mail.add_argument("--drive-status", default="skipped")
-    p_mail.add_argument("--drive-folder", default="Video'sPipeOutput")
+    p_mail.add_argument("--drive-folder", default="Video Pipe V2 shorts")
     p_mail.add_argument("--repo-tree-base", default="")
 
     p_date = sub.add_parser("latest-date")

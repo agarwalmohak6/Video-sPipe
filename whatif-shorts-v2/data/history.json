@@ -1,3 +1,15 @@
 {
-  "videos": []
+  "videos": [
+    {
+      "file": "2026-12-09-Video1.mp4",
+      "tag": "2026-12-09-Video1",
+      "date": "2026-12-09",
+      "number": 1,
+      "topic": "What if a giant solar flare hit Earth tonight?",
+      "title": "What If a Giant Solar Flare Hit Earth Tonight?",
+      "description": "The sun is hiding a weapon that could reset civilization in a single night. Here is how it happens. #WhatIfShorts #SolarFlare #Science #Space #SpaceFacts",
+      "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
+      "created_at": "2026-12-09T01:19:29.622639+05:30"
+    }
+  ]
 }
