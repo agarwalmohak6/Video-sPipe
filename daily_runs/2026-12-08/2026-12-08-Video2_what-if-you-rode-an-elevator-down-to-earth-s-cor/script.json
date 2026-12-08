@@ -1,0 +1,545 @@
+{
+  "thumb_headline": [
+    "ELEVATOR TO",
+    "THE EARTH",
+    "CORE?"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie falling inside a glass elevator surrounded by glowing orange magma and sparks.",
+  "title": "What If You Rode an Elevator to Earth's Core?",
+  "description": "The center of our planet is a hellish landscape of liquid metal and extreme pressure. Here is why you would never survive the trip. #WhatIfShorts #Geology #Science #Earth #Space",
+  "scenes": [
+    {
+      "narration": "Your elevator would melt and your body would be crushed into a tiny speck instantly.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie inside a crushed, melting silver elevator car, bright red background.",
+      "bg": "soil_layers",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "name": "fire",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "name": "skull",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie inside a crushed, melting silver elevator car, bright red background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "We start at the surface, stepping into a silver elevator with a thick glass floor.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie standing inside a glass elevator at a grassy park.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": "pollen",
+      "header_badge": "STARTING",
+      "props": [
+        {
+          "name": "house",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.182948
+        },
+        {
+          "name": "trees",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.182948
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "DEPTH",
+        "from": 0,
+        "to": 0,
+        "suffix": "km",
+        "enter_word": "surface",
+        "enter_time": 4.64
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie standing inside a glass elevator at a grassy park, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Passing twelve kilometers, we beat the deepest hole ever dug into the rocky ground.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking through the glass floor at dark brown soil.",
+      "bg": "soil_layers",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "DRILLING",
+      "props": [
+        {
+          "name": "dark_earth",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.301655
+        },
+        {
+          "name": "arrow_flow",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.301655
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "DEPTH",
+        "from": 0,
+        "to": 12,
+        "suffix": "km",
+        "enter_word": "twelve",
+        "enter_time": 9.7
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking through the glass floor at dark brown soil, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The temperature hits five hundred degrees and the elevator walls start to feel warm.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie sweating and touching a glowing orange metal wall.",
+      "bg": "soil_layers",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "HEAT UP",
+      "props": [
+        {
+          "name": "fire",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.548095
+        },
+        {
+          "name": "clock",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.548095
+        }
+      ],
+      "pills": [
+        {
+          "text": "500 DEGREES",
+          "color": "yellow",
+          "pos": "top_right",
+          "enter_word": "hundred",
+          "enter_time": 12.998095
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie sweating and touching a glowing orange metal wall, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "At forty kilometers, we enter the mantle where solid rocks glow bright orange.",
+      "visual_prompt": "A silver elevator moving down through bright red and orange glowing rocky layers of the earth mantle.",
+      "bg": "soil_layers",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "THE MANTLE",
+      "props": [
+        {
+          "name": "volcano",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 16.499433
+        },
+        {
+          "name": "wavy_rise",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 16.499433
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A silver elevator moving down through bright red and orange glowing rocky layers of the earth mantle, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Outside, pressure is now ten thousand times stronger than at the ocean floor.",
+      "visual_prompt": "A silver elevator car being squeezed by giant grey rock walls from both sides, cracks appearing.",
+      "bg": "soil_layers",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "PRESSURE",
+      "props": [
+        {
+          "name": "magnet",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.531247
+        },
+        {
+          "name": "shield",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.531247
+        }
+      ],
+      "pills": [
+        {
+          "text": "CRUSHING FORCE",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "stronger",
+          "enter_time": 22.62
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A silver elevator car being squeezed by giant grey rock walls from both sides, cracks appearing, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The cable snaps, but the thick magma keeps us from falling too fast.",
+      "visual_prompt": "A snapped metal cable dangling above a silver elevator car sinking slowly through thick glowing orange liquid.",
+      "bg": "soil_layers",
+      "camera": "pull_out",
+      "particles": "bubbles",
+      "header_badge": "FREE FALL",
+      "props": [
+        {
+          "name": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 24.432290000000002
+        },
+        {
+          "name": "arrow_flow",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 24.432290000000002
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A snapped metal cable dangling above a silver elevator car sinking slowly through thick glowing orange liquid, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Two thousand kilometers deep, the air inside becomes thick and very heavy.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie struggling to breathe in thick white fog.",
+      "bg": "tech_grid",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "THICK AIR",
+      "props": [
+        {
+          "name": "lungs",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.070567
+        },
+        {
+          "name": "eye",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.070567
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie struggling to breathe in thick white fog, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Gravity balances out, making you float inside the small metal elevator car.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating upside down inside the elevator.",
+      "bg": "tech_grid",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "ZERO G",
+      "props": [
+        {
+          "name": "robot",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.005397
+        },
+        {
+          "name": "bed",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.005397
+        }
+      ],
+      "pills": [
+        {
+          "text": "WEIGHTLESS",
+          "color": "blue",
+          "pos": "top_right",
+          "enter_word": "float",
+          "enter_time": 33.74
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating upside down inside the elevator, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "We reach the outer core where liquid iron flows like a silver ocean.",
+      "visual_prompt": "A silver elevator car submerged in a vast swirling ocean of shiny liquid silver metal with ripples.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "OUTER CORE",
+      "props": [
+        {
+          "name": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.104626
+        },
+        {
+          "name": "sun",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.104626
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A silver elevator car submerged in a vast clear ocean of shiny liquid silver metal with ripples, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Massive electrical currents create bright blue lightning bolts through the liquid metal.",
+      "visual_prompt": "Bright blue lightning bolts striking the outside of a silver elevator car in a dark grey environment.",
+      "bg": "tech_grid",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "MAGNETISM",
+      "props": [
+        {
+          "name": "lightning",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 39.283583
+        },
+        {
+          "name": "magnet",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 39.283583
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Bright blue lightning bolts striking the outside of a silver elevator car in a dark grey environment, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Finally, the inner core is a solid iron ball under extreme pressure.",
+      "visual_prompt": "A tiny silver elevator car resting on the surface of a giant solid white glowing iron sphere.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "INNER CORE",
+      "props": [
+        {
+          "name": "atom",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 43.249842
+        },
+        {
+          "name": "earth",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 43.249842
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A tiny silver elevator car resting on the surface of a giant solid white glowing iron sphere, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "It is six thousand degrees here, as hot as the surface of the sun.",
+      "visual_prompt": "A silver elevator car melting into liquid drops against a background of a giant yellow sun surface.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "SUN HOT",
+      "props": [
+        {
+          "name": "fire",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 46.718754000000004
+        },
+        {
+          "name": "sun",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 46.718754000000004
+        }
+      ],
+      "pills": [
+        {
+          "text": "6000 DEGREES",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "six",
+          "enter_time": 47.16875400000001
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A silver elevator car melting into liquid drops against a background of a giant yellow sun surface, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Exploring the core is impossible as no machine survives this heat and weight.",
+      "visual_prompt": "A broken metal gear and a melted orange hoodie floating in a dark orange void with smoke.",
+      "bg": "soil_layers",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "THE TRUTH",
+      "props": [
+        {
+          "name": "robot",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 49.943856000000004
+        },
+        {
+          "name": "speech_bubble",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 49.943856000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A broken metal gear and a melted orange hoodie floating in a dark orange void with smoke, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The journey ends in a flash. Follow WhatIfShorts for more what-ifs.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving goodbye next to a mascot.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": "pollen",
+      "header_badge": "STAY CURIOUS",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 54.030908000000004
+        },
+        {
+          "name": "city_buildings",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 54.030908000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving goodbye next to a mascot, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie falling inside a glass elevator surrounded by glowing orange magma and sparks, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if you rode an elevator down to Earth's core?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}

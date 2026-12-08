@@ -218,6 +218,17 @@
       "description": "Living under the sea sounds cool until the pressure starts pushing back! Discover the science of deep-sea glass domes. #WhatIfShorts #Science #Ocean #Future #Engineering",
       "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
       "created_at": "2026-12-08T04:45:55.061453+05:30"
+    },
+    {
+      "file": "2026-12-08-Video2.mp4",
+      "tag": "2026-12-08-Video2",
+      "date": "2026-12-08",
+      "number": 2,
+      "topic": "What if you rode an elevator down to Earth's core?",
+      "title": "What If You Rode an Elevator to Earth's Core?",
+      "description": "The center of our planet is a hellish landscape of liquid metal and extreme pressure. Here is why you would never survive the trip. #WhatIfShorts #Geology #Science #Earth #Space",
+      "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
+      "created_at": "2026-12-08T10:41:43.440789+05:30"
     }
   ]
 }
