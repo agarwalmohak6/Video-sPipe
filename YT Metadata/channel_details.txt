@@ -30,3 +30,4 @@ What "What If" question should we animate next? Drop your craziest science idea 
 BRANDING FILES INCLUDED:
 - channel_logo.png (1024x1024 profile picture, circular crop safe)
 - channel_banner.png (2560x1440 banner image, 1546x423 safe center strip)
+- video_watermark.png (150x150 transparent PNG corner watermark; set display time to Entire video)

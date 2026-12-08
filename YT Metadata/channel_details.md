@@ -48,6 +48,7 @@ WhatIf Shorts, What If, WhatIfShorts, What If Science, 2D Cartoon Explainer, Sci
 | :--- | :--- | :--- | :--- |
 | `channel_logo.png` | `1024 x 1024 px` (1:1 PNG) | Customisation -> Profile -> **Picture** | Orange-hoodie hero + yellow `?` badge centered inside circular crop safe zone |
 | `channel_banner.png` | `2560 x 1440 px` (16:9 PNG) | Customisation -> Profile -> **Banner image** | Full TV bleed; logo, mascot & tagline centered inside `1546 x 423 px` mobile/desktop safe strip |
+| `video_watermark.png` | `150 x 150 px` (RGBA PNG) | Customisation -> Profile -> **Video watermark** | Transparent background badge (select **Entire video** display time) |
 
 ---
 
