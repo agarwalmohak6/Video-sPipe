@@ -115,3 +115,8 @@
 - **Created:** 2026-12-08T10:41:43.440789+05:30
 - **Description:** The center of our planet is a hellish landscape of liquid metal and extreme pressure. Here is why you would never survive the trip. #WhatIfShorts #Geology #Science #Earth #Space
 
+## 2026-12-08-Video3.mp4 — What If a Solid Gold Meteor Hit Earth?
+- **Topic:** What if a meteor made of solid gold hit Earth?
+- **Created:** 2026-12-08T13:35:36.984416+05:30
+- **Description:** A golden meteor sounds like a dream, but the reality is a fiery disaster! Watch how space wealth ruins the planet. #WhatIfShorts #Science #Space #Gold #Earth
+

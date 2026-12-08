@@ -1,0 +1,507 @@
+{
+  "thumb_headline": [
+    "GOLDEN",
+    "METEOR",
+    "STRIKE!"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up in terror at a giant glowing gold meteor falling.",
+  "title": "What If a Solid Gold Meteor Hit Earth?",
+  "description": "A golden meteor sounds like a dream, but the reality is a fiery disaster! Watch how space wealth ruins the planet. #WhatIfShorts #Science #Space #Gold #Earth",
+  "scenes": [
+    {
+      "narration": "A giant gold meteor hitting Earth would not make you rich, it would cause a massive explosion.",
+      "visual_prompt": "A giant yellow metallic meteor glowing with orange fire entering the atmosphere of a blue and green Earth in dark space.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "name": "asteroid",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "name": "earth",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A giant yellow metallic meteor glowing with orange fire entering the atmosphere of a blue and green Earth in dark space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Imagine a solid yellow gold rock the size of a house falling from the sky.",
+      "visual_prompt": "A solid gold meteor shaped like a rough yellow boulder falling through white fluffy clouds in a bright blue sky.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": "pollen",
+      "header_badge": "THE ARRIVAL",
+      "props": [
+        {
+          "name": "cloud",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.583605
+        },
+        {
+          "name": "asteroid",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.583605
+        }
+      ],
+      "pills": [
+        {
+          "text": "SOLID GOLD",
+          "color": "yellow",
+          "enter_word": "gold",
+          "enter_time": 5.6
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A solid gold meteor shaped like a rough yellow boulder falling through white fluffy clouds in a bright blue sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Gold is very heavy, so it hits the ground with twice the force of stone.",
+      "visual_prompt": "A heavy gold sphere crashing into a green field, brown dirt and grass flying into the air at the impact site.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "IMPACT",
+      "props": [
+        {
+          "name": "fire",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.427528
+        },
+        {
+          "name": "mountain",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.427528
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "IMPACT FORCE",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "force",
+        "enter_time": 11.18
+      },
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A heavy gold sphere crashing into a green field, brown dirt and grass flying into the air at the impact site, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The impact creates a blinding white flash and a deep hole in the green grass.",
+      "visual_prompt": "A deep circular crater in the brown earth with glowing gold liquid at the bottom and white smoke rising.",
+      "bg": "soil_layers",
+      "camera": "pull_out",
+      "particles": "sparks",
+      "header_badge": "DESTRUCTION",
+      "props": [
+        {
+          "name": "fire",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.166780000000001
+        },
+        {
+          "name": "smoke",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.166780000000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A deep circular crater in the brown earth with glowing gold liquid at the bottom and white smoke rising, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "A powerful wind blows outward, knocking down a red brick house and tall green trees.",
+      "visual_prompt": "A red brick house crumbling and green trees bending and snapping as a visible white shockwave moves across the landscape.",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "SHOCKWAVE",
+      "props": [
+        {
+          "name": "house",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 16.052472
+        },
+        {
+          "name": "trees",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 16.052472
+        }
+      ],
+      "pills": [
+        {
+          "text": "FIFTY KM",
+          "color": "red",
+          "enter_word": "outward",
+          "enter_time": 16.08
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A red brick house crumbling and green trees bending and snapping as a visible white shockwave moves across the landscape, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Hot yellow dust clouds fill the air, blocking the sun and turning the sky gray.",
+      "visual_prompt": "Dark gray clouds covering a bright yellow sun with tiny sparkling gold dots falling like rain over a dry field.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "particles": "pollen",
+      "header_badge": "GOLD DUST",
+      "props": [
+        {
+          "name": "sun",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.514717
+        },
+        {
+          "name": "cloud",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.514717
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Dark gray clouds covering a bright yellow sun with tiny sparkling gold dots falling like rain over a dry field, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Our cartoon guy in his orange hoodie looks at a melted golden puddle on the ground.",
+      "visual_prompt": "A cute 2D cartoon guy with messy dark hair in an orange hoodie pointing at a steaming puddle of gold.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "THE FIND",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 24.786304
+        },
+        {
+          "name": "fire",
+          "pos": "bottom_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 24.786304
+        }
+      ],
+      "pills": [
+        {
+          "text": "HOT METAL",
+          "color": "blue",
+          "enter_word": "puddle",
+          "enter_time": 27.24
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A cute 2D cartoon guy with messy dark hair in an orange hoodie pointing at a steaming puddle of gold, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "If it hits the ocean, a giant blue wave crashes over a sandy beach.",
+      "visual_prompt": "A massive blue tsunami wave towering over a small yellow beach umbrella and a tiny sandcastle on a beach.",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "TSUNAMI",
+      "props": [
+        {
+          "name": "tsunami_wave",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.40034
+        },
+        {
+          "name": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.40034
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "WAVE HEIGHT",
+        "from": 0,
+        "to": 60,
+        "suffix": "M",
+        "enter_word": "giant",
+        "enter_time": 29.5
+      },
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A massive blue tsunami wave towering over a small yellow beach umbrella and a tiny sandcastle on a beach, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "This huge tsunami pushes a white boat and a car into a city street.",
+      "visual_prompt": "A white car and a small boat floating down a flooded city street between tall gray buildings under a dark sky.",
+      "bg": "night_city",
+      "camera": "pan_right",
+      "particles": "bubbles",
+      "header_badge": "FLOODING",
+      "props": [
+        {
+          "name": "city_buildings",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.242948
+        },
+        {
+          "name": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.242948
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A white car and a small boat floating down a flooded city street between tall gray buildings under a dark sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Suddenly, gold is everywhere, making every gold coin and ring worth almost nothing at all.",
+      "visual_prompt": "A wooden treasure chest overflowing with gold coins sitting in a giant pile of common gray rocks and dirt.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": "pollen",
+      "header_badge": "ECONOMY",
+      "props": [
+        {
+          "name": "money_bill",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 35.627755
+        },
+        {
+          "name": "stump",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 35.627755
+        }
+      ],
+      "pills": [
+        {
+          "text": "ZERO VALUE",
+          "color": "white",
+          "enter_word": "nothing",
+          "enter_time": 39.52
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A wooden treasure chest overflowing with gold coins sitting in a giant pile of common gray rocks and dirt, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "People throw their gold necklaces into the trash because they are now just common rocks.",
+      "visual_prompt": "A hand dropping a shiny gold necklace into a green plastic trash can sitting on a gray concrete sidewalk.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "USELESS",
+      "props": [
+        {
+          "name": "house",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 40.534807
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A hand dropping a shiny gold necklace into a green plastic trash can sitting on a gray concrete sidewalk, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Scientists in white coats look at a digital screen showing the huge impact site.",
+      "visual_prompt": "Two scientists in white lab coats looking at a glowing blue holographic map showing a large circular crater.",
+      "bg": "lab_clean",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "RESEARCH",
+      "props": [
+        {
+          "name": "robot",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 44.694784
+        },
+        {
+          "name": "network_web",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 44.694784
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Two scientists in white lab coats looking at a glowing blue holographic map showing a large circular crater, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "We wanted a fortune, but we got a disaster that changed the world forever.",
+      "visual_prompt": "A wide view of a broken landscape with a smoking crater and the orange hoodie guy looking sad.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "REALITY",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 48.685555
+        },
+        {
+          "name": "smoke",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 48.685555
+        }
+      ],
+      "pills": [
+        {
+          "text": "NO FORTUNE",
+          "color": "red",
+          "enter_word": "disaster",
+          "enter_time": 48.94
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A wide view of a broken landscape with a smoking crater and the orange hoodie guy looking sad, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Space gold is only valuable if it stays in space. Follow WhatIfShorts for more what-ifs.",
+      "visual_prompt": "Cartoon guy in an orange hoodie floating in space holding a small gold rock near a large white moon.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "STAY CURIOUS",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 52.5656
+        },
+        {
+          "name": "moon",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 52.5656
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cartoon guy in an orange hoodie floating in space holding a small gold rock near a large white moon, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking up in terror at a giant glowing gold meteor falling, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if a meteor made of solid gold hit Earth?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
