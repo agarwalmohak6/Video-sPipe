@@ -1,0 +1,11 @@
+google-genai
+groq
+edge-tts
+faster-whisper
+soundfile
+Pillow
+numpy
+opencv-python-headless
+kaggle>=2.2.0
+kaggle-benchmarks
+openai

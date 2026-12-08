@@ -1,0 +1,206 @@
+name: WhatIfShorts V2 Studio (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional custom What-If topic (leave blank to auto-pick)"
+        required: false
+        default: ""
+        type: string
+      count:
+        description: "Number of videos to generate"
+        required: false
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: whatifshorts-v2-manual-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate & Publish V2 Video
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TZ: Asia/Kolkata
+      WHATIF_OUTPUT_DIR: /tmp/whatif_v2_out
+      WHATIF_KAGGLE_WAIT_MINS: "280"
+      WHATIF_REQUIRE_AI_FRAMES: "1"
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+      RCLONE_GDRIVE_CONF: ${{ secrets.RCLONE_GDRIVE_CONF }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check secrets
+        id: gate
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::Missing KAGGLE_API_TOKEN secret. Add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          python3 whatif-shorts-v2/cloud_notify.py should-skip-slot \
+            --event "${{ github.event_name }}" \
+            --daily-runs-dir daily_runs_v2 \
+            --always-run
+
+      - name: Send Triggered email notification
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          CUSTOM_TOPIC: ${{ inputs.topic }}
+        run: |
+          python3 whatif-shorts-v2/cloud_notify.py send-email \
+            --stage triggered \
+            --event "${{ github.event_name }}" \
+            --topic "$CUSTOM_TOPIC" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Set up Python 3.12
+        if: steps.gate.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "whatif-shorts-v2/requirements.txt"
+
+      - name: Cache Whisper HuggingFace models
+        if: steps.gate.outputs.should_run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-whisper-${{ runner.os }}-v1
+
+      - name: Install FFmpeg, rclone & Python packages
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg rclone
+          python -m pip install --upgrade pip
+          pip install --upgrade -r whatif-shorts-v2/requirements.txt
+
+      - name: Generate V2 video via Kaggle GPU & Cloud Render
+        id: render
+        if: steps.gate.outputs.should_run == 'true'
+        working-directory: whatif-shorts-v2
+        env:
+          RUN_COUNT: ${{ inputs.count || '1' }}
+          CUSTOM_TOPIC: ${{ inputs.topic }}
+        run: |
+          mkdir -p /tmp/whatif_v2_out
+          python3 cloud_notify.py snapshot-history \
+            --history-path data/history.json \
+            --out /tmp/whatif_v2_hist_before.json
+          ARGS=(run_daily.py --count "$RUN_COUNT" --bundle-only --require-gpu --kaggle-only)
+          if [ -n "$CUSTOM_TOPIC" ]; then
+            ARGS+=(--topic "$CUSTOM_TOPIC")
+          fi
+          python "${ARGS[@]}"
+          python3 cloud_notify.py extract-new \
+            --before /tmp/whatif_v2_hist_before.json \
+            --after data/history.json \
+            --out /tmp/whatif_v2_hist_new.json
+          RUN_DATE=$(python3 cloud_notify.py latest-date --history-path data/history.json)
+          echo "run_date=${RUN_DATE}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload V2 bundle to Google Drive
+        id: gdrive
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          RUN_DATE: ${{ steps.render.outputs.run_date }}
+        run: |
+          if [ -z "$RCLONE_GDRIVE_CONF" ]; then
+            echo "Google Drive upload skipped (RCLONE_GDRIVE_CONF secret not configured)."
+            echo "drive_status=skipped" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          REMOTE_NAME=$(python3 whatif-shorts-v2/cloud_notify.py write-rclone-conf --out "$HOME/.config/rclone/rclone.conf")
+          rclone copy "daily_runs_v2/${RUN_DATE}" "${REMOTE_NAME}:Video'sPipeOutput/v2/${RUN_DATE}" --transfers=2 -v
+          echo "drive_status=uploaded" >> "$GITHUB_OUTPUT"
+
+      - name: Attach V2 MP4 & previews as GitHub Artifact
+        if: steps.gate.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatifshorts-v2-${{ steps.render.outputs.run_date }}-${{ github.run_number }}
+          path: |
+            /tmp/whatif_v2_out/*.mp4
+            /tmp/whatif_v2_out/*.png
+            /tmp/whatif_v2_out/*.jpg
+          retention-days: 14
+
+      - name: Commit & push V2 daily outputs to GitHub
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          RUN_DATE: ${{ steps.render.outputs.run_date }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            for p in whatif-shorts-v2/kaggle_dataset/episode_spec.json whatif-shorts-v2/data/history.json whatif-shorts-v2/generated_videos.md; do
+              if git ls-files --error-unmatch "$p" >/dev/null 2>&1; then
+                git checkout -- "$p"
+              else
+                rm -f "$p"
+              fi
+            done
+            git fetch origin main
+            git pull --rebase --autostash origin main
+            python3 whatif-shorts-v2/cloud_notify.py merge-history \
+              --history-path whatif-shorts-v2/data/history.json \
+              --catalog-path whatif-shorts-v2/generated_videos.md \
+              --new-entries /tmp/whatif_v2_hist_new.json
+            git add daily_runs_v2/ whatif-shorts-v2/data/history.json whatif-shorts-v2/generated_videos.md
+            if git diff --cached --quiet; then
+              echo "No new changes to commit."
+              break
+            fi
+            git commit -m "WhatIfShorts V2 run ${RUN_DATE} [skip ci]"
+            if git push origin main; then
+              break
+            fi
+            git reset --soft HEAD~1
+            git reset HEAD -- daily_runs_v2/ whatif-shorts-v2/data/history.json whatif-shorts-v2/generated_videos.md
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Failed to push V2 outputs to main after 3 attempts"
+              exit 1
+            fi
+            sleep 5
+          done
+
+      - name: Send Completed email notification
+        if: success() && steps.gate.outputs.should_run == 'true'
+        env:
+          DRIVE_STATUS: ${{ steps.gdrive.outputs.drive_status }}
+        run: |
+          python3 whatif-shorts-v2/cloud_notify.py send-email \
+            --stage completed \
+            --event "${{ github.event_name }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --history-path whatif-shorts-v2/data/history.json \
+            --daily-runs-dir daily_runs_v2 \
+            --output-dir /tmp/whatif_v2_out \
+            --drive-status "$DRIVE_STATUS" \
+            --drive-folder "Video'sPipeOutput/v2" \
+            --repo-tree-base "${{ github.server_url }}/${{ github.repository }}/tree/main"
+
+      - name: Send Failed email notification
+        if: failure()
+        run: |
+          python3 whatif-shorts-v2/cloud_notify.py send-email \
+            --stage failed \
+            --event "${{ github.event_name }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
