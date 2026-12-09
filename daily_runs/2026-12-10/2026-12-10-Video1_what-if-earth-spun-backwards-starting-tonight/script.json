@@ -1,0 +1,513 @@
+{
+  "thumb_headline": [
+    "WESTERN",
+    "SUNRISE?",
+    "EARTH FLIPS"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking shocked at a giant Earth spinning backwards near a large sun.",
+  "title": "What If Earth Spun Backwards Tonight?",
+  "description": "The sun rises in the West and deserts turn into jungles! Discover the scientific chaos of a retrograde Earth. #WhatIfShorts #Science #Earth #Space #Nature",
+  "scenes": [
+    {
+      "narration": "Imagine waking up to see the sun rise over the Pacific Ocean instead of the Atlantic.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie yawning on a beach while watching a bright sunrise over ocean waves.",
+      "bg": "sky_ocean",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "name": "sun",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "name": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie yawning on a beach while watching a bright sunrise over ocean waves, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Earth spins toward the West, instantly reversing the direction of every wind on the planet.",
+      "visual_prompt": "A large 2D cartoon Earth globe spinning slowly toward the left side, white clouds moving in the opposite direction against dark space.",
+      "bg": "space_void",
+      "camera": "zoom_pulse",
+      "particles": "stars",
+      "header_badge": "RETROGRADE",
+      "props": [
+        {
+          "name": "earth",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.177415
+        },
+        {
+          "name": "loop_arrow",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.177415
+        }
+      ],
+      "pills": [
+        {
+          "text": "SPIN FLIPPED",
+          "color": "red",
+          "pos": "top_left",
+          "enter_word": "west",
+          "enter_time": 5.0
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A large 2D cartoon Earth globe spinning slowly toward the left side, white clouds moving in the opposite direction against dark space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Powerful trade winds now blow in the opposite direction across the blue and white sky.",
+      "visual_prompt": "Blue sky with white fluffy clouds and large transparent arrows pointing from left to right over a calm blue ocean.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": "pollen",
+      "header_badge": "WIND SHIFT",
+      "props": [
+        {
+          "name": "cloud",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.795465
+        },
+        {
+          "name": "arrow_flow",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.795465
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Blue sky with white fluffy clouds and large transparent arrows pointing from left to right over a calm blue ocean, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "This shift forces massive ocean currents to change their paths across the deep Atlantic sea.",
+      "visual_prompt": "Deep blue ocean water with swirling white current lines moving in a large clockwise circle between two green continents.",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "CURRENTS",
+      "props": [
+        {
+          "name": "water_pool",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 13.329592
+        },
+        {
+          "name": "wavy_rise",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 13.329592
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Deep blue ocean water with clear white current lines moving in a large clockwise circle between two green continents, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The warm Gulf Stream vanishes, causing thick white ice to cover cities like London.",
+      "visual_prompt": "A tall silver clock tower in a city covered in thick white snow and long icicles, dark grey sky above.",
+      "bg": "city_day",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "EUROPE FREEZES",
+      "props": [
+        {
+          "name": "city_buildings",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 17.875306000000002
+        },
+        {
+          "name": "ice",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 17.875306000000002
+        }
+      ],
+      "pills": [
+        {
+          "text": "ICE AGE",
+          "color": "blue",
+          "pos": "top_right",
+          "enter_word": "london",
+          "enter_time": 21.44
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A tall silver clock tower in a city covered in thick white snow and long icicles, dark grey sky above, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The freezing North Atlantic current moves south, cooling the hot tropical coast of Brazil.",
+      "visual_prompt": "A sandy tropical beach with green palm trees, but the air is filled with sparkling white frost and blue snowflakes.",
+      "bg": "sky_sand",
+      "camera": "pull_out",
+      "particles": "sparks",
+      "header_badge": "TROPIC COLD",
+      "props": [
+        {
+          "name": "trees",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 21.967823000000003
+        },
+        {
+          "name": "ice",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 21.967823000000003
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A sandy tropical beach with green palm trees, but the air is filled with sparkling white frost and blue snowflakes, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Rainfall patterns shift, pouring heavy water onto the dry yellow sands of the Sahara.",
+      "visual_prompt": "Dark grey storm clouds pouring heavy rain onto a vast flat landscape of bright yellow sand and small dunes.",
+      "bg": "sky_sand",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "DESERT RAIN",
+      "props": [
+        {
+          "name": "cloud",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.606145
+        },
+        {
+          "name": "lightning",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.606145
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Dark grey storm clouds pouring heavy rain onto a vast flat landscape of bright yellow sand and small dunes, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Green trees sprout quickly, turning the world's largest desert into a lush, leafy jungle.",
+      "visual_prompt": "Thick green jungle with tall leafy trees and colorful flowers growing out of what used to be yellow sand dunes.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": "pollen",
+      "header_badge": "GREEN SAHARA",
+      "props": [
+        {
+          "name": "flower",
+          "pos": "bottom_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 31.246349000000002
+        },
+        {
+          "name": "trees",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 31.246349000000002
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "JUNGLE GROWTH",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "jungle",
+        "enter_time": 35.54
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Thick green jungle with tall leafy trees and colorful flowers growing out of what used to be yellow sand dunes, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "But the green Amazon rainforest loses its rain and becomes a dusty brown wasteland.",
+      "visual_prompt": "A cracked dry brown ground with a few dead tree stumps under a hot orange sun, no clouds in sight.",
+      "bg": "sky_sand",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "AMAZON DIES",
+      "props": [
+        {
+          "name": "stump",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.168685
+        },
+        {
+          "name": "sun",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.168685
+        }
+      ],
+      "pills": [
+        {
+          "text": "DRY WASTE",
+          "color": "yellow",
+          "pos": "top_right",
+          "enter_word": "wasteland",
+          "enter_time": 38.52
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A cracked dry brown ground with a few dead tree stumps under a hot orange sun, no clouds in sight, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Global oxygen levels rise because cyanobacteria thrive in these brand new ocean conditions.",
+      "visual_prompt": "Microscopic blue-green bacteria floating in clear ocean water, glowing with small white sparkles under the sunlit surface.",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "OXYGEN UP",
+      "props": [
+        {
+          "name": "bacteria",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 40.778163000000006
+        },
+        {
+          "name": "leaf_sunlight",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 40.778163000000006
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "OXYGEN LEVEL",
+        "from": 21,
+        "to": 31,
+        "suffix": "%",
+        "enter_word": "rise",
+        "enter_time": 41.76
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Microscopic blue-green bacteria floating in clear ocean water, glowing with small white sparkles under the sunlit surface, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Thousands of animal species must migrate long distances to find their new green habitats.",
+      "visual_prompt": "A line of three grey elephants walking across a grassy field toward a distant green forest under a blue sky.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "particles": "pollen",
+      "header_badge": "MIGRATION",
+      "props": [
+        {
+          "name": "trees",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.938390000000005
+        },
+        {
+          "name": "mountain",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.938390000000005
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A line of three grey elephants walking across a grassy field toward a distant green forest under a blue sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Humans would rebuild every farm and city to survive this strange, backwards rotating world.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie holding a silver shovel near a new wooden house.",
+      "bg": "city_day",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "ADAPTATION",
+      "props": [
+        {
+          "name": "house",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.693333
+        },
+        {
+          "name": "phone",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.693333
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie holding a silver shovel near a new wooden house, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Our planet stays habitable, but the map of life is flipped for every living thing.",
+      "visual_prompt": "Two beige cartoon hands holding a colorful paper world map showing green deserts and brown jungles with no text or letters on the surface.",
+      "bg": "lab_clean",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "FLIPPED MAP",
+      "props": [
+        {
+          "name": "earth",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 55.673469000000004
+        },
+        {
+          "name": "network_web",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 55.673469000000004
+        }
+      ],
+      "pills": [
+        {
+          "text": "NEW WORLD",
+          "color": "blue",
+          "pos": "top_left",
+          "enter_word": "habitable",
+          "enter_time": 56.28
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Two beige cartoon hands holding a colorful paper world map showing green deserts and brown jungles with no text or letters on the surface, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Follow WhatIfShorts for more what-ifs. Tell us if you would like this new world.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving his hand next to a separate solid blue circular icon.",
+      "bg": "tech_grid",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "JOIN US",
+      "props": [
+        {
+          "name": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 59.536621000000004
+        },
+        {
+          "name": "wifi_off",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 59.536621000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie waving his hand next to a separate solid blue circular icon, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking shocked at a giant Earth spinning backwards near a large sun, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if Earth spun backwards starting tonight?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}

@@ -240,6 +240,17 @@
       "description": "A golden meteor sounds like a dream, but the reality is a fiery disaster! Watch how space wealth ruins the planet. #WhatIfShorts #Science #Space #Gold #Earth",
       "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
       "created_at": "2026-12-08T13:35:36.984416+05:30"
+    },
+    {
+      "file": "2026-12-10-Video1.mp4",
+      "tag": "2026-12-10-Video1",
+      "date": "2026-12-10",
+      "number": 1,
+      "topic": "What if Earth spun backwards starting tonight?",
+      "title": "What If Earth Spun Backwards Tonight?",
+      "description": "The sun rises in the West and deserts turn into jungles! Discover the scientific chaos of a retrograde Earth. #WhatIfShorts #Science #Earth #Space #Nature",
+      "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
+      "created_at": "2026-12-10T05:00:47.375986+05:30"
     }
   ]
 }
