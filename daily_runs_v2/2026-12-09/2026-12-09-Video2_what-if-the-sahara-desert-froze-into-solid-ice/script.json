@@ -1,0 +1,418 @@
+{
+  "thumb_headline": [
+    "SAHARA",
+    "FROZEN",
+    "SOLID!"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie shivering on a massive blue ice dune under a scorching sun.",
+  "title": "What if the Sahara Desert Turned to Ice?",
+  "description": "Imagine the world's hottest desert becoming a frozen wasteland in seconds. The global consequences are chilling. #WhatIfShorts #Sahara #ClimateChange #ScienceFacts #WhatIf",
+  "scenes": [
+    {
+      "narration": "What if three million square miles of sand... suddenly became solid ice?",
+      "visual_prompt": "A cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking shocked as golden sand turns into blue ice.",
+      "bg": "sky_sand",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking shocked as golden sand turns into blue ice, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 2.4
+    },
+    {
+      "narration": "You'd probably expect a skating rink... but the real danger is invisible.",
+      "visual_prompt": "The guy in the orange hoodie tries to walk on slippery ice dunes while looking around nervously at the clear sky.",
+      "bg": "sky_sand",
+      "camera": "pull_out",
+      "role": "tether",
+      "header_badge": "THE REALITY",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie tries to walk on slippery ice dunes while looking around nervously at the clear sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 9.6
+    },
+    {
+      "narration": "Within seconds, the heat fueling global weather... simply vanishes into the cold ground.",
+      "visual_prompt": "Cute 2D guy in bright orange hoodie shivering as white frost crystals quickly spread across the ground and his dark boots.",
+      "bg": "sky_sand",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "TEMPERATURE DROP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D guy in bright orange hoodie shivering as white frost crystals quickly spread across the ground and his dark boots, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 15.4
+    },
+    {
+      "narration": "A massive wall of freezing air... rushes outward toward the Mediterranean sea.",
+      "visual_prompt": "Cute 2D guy in bright orange hoodie shielding his eyes from a massive wall of white frosty air blowing toward the sea.",
+      "bg": "sky_sand",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "THE COLD SNAP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D guy in bright orange hoodie shielding his eyes from a massive wall of white frosty air blowing toward the sea, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 23.02
+    },
+    {
+      "narration": "The guy in the orange hoodie watches... a giant dune turn into ice.",
+      "visual_prompt": "Close up of the guy with messy dark hair watching a massive wave of sand transform into crystalline blue ice.",
+      "bg": "sky_sand",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "FLASH FREEZE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of Close up of the guy with messy dark hair watching a massive wave of sand transform into crystalline blue ice, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 25.74
+    },
+    {
+      "narration": "Without hot sand, life-giving dust... stops blowing across the Atlantic ocean entirely.",
+      "visual_prompt": "Cute 2D guy in bright orange hoodie standing on a wooden boat deck, looking at a clear blue ocean and empty sky.",
+      "bg": "sky_ocean",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "NO MORE DUST",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of Cute 2D guy in bright orange hoodie standing on a wooden boat deck, looking at a clear blue ocean and empty sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 34.96
+    },
+    {
+      "narration": "Thousands of miles away, the lush Amazon rainforest... begins to wither and starve.",
+      "visual_prompt": "Lush green jungle leaves turning brown and curling up as the guy in the orange hoodie watches sadly.",
+      "bg": "sky_grass",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "AMAZON DYING",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "AMAZON",
+          "color": "red",
+          "pos": "top_left",
+          "enter_word": "amazon",
+          "enter_time": 38.82
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of Lush green jungle leaves turning brown and curling up as the guy in the orange hoodie watches sadly, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 39.6
+    },
+    {
+      "narration": "The guy touches a dry leaf... since the desert's minerals are gone.",
+      "visual_prompt": "Detailed 2D view of the guy's hand in an orange hoodie sleeve touching a crumbly brown leaf in a dying forest.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "NUTRIENT LOSS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of Detailed 2D view of the guy's hand in an orange hoodie sleeve touching a crumbly brown leaf in a dying forest, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 45.96
+    },
+    {
+      "narration": "Back at the Sahara, the new ice reflects... the sun's radiation back into space.",
+      "visual_prompt": "Cute 2D guy in orange hoodie standing on a mirror-like frozen desert as bright yellow sunlight reflects into a dark sky.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "ALBEDO EFFECT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "REFLECTION",
+        "from": 20,
+        "to": 90,
+        "suffix": "%",
+        "enter_word": "reflects",
+        "enter_time": 49.86
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D guy in orange hoodie standing on a mirror-like frozen desert as bright yellow sunlight reflects into a dark sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 51.84
+    },
+    {
+      "narration": "Earth\u2019s thermostat breaks as the white patch... cools the entire northern hemisphere.",
+      "visual_prompt": "Cute 2D guy in orange hoodie holding a cartoon globe where the entire northern half is covered in thick white ice.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "GLOBAL COOLING",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of Cute 2D guy in orange hoodie holding a cartoon globe where the entire northern half is covered in thick white ice, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 59.0
+    },
+    {
+      "narration": "Ocean currents that keep Europe warm... stall and stop moving through the sea.",
+      "visual_prompt": "Cute 2D guy in orange hoodie looking through a glass porthole at deep blue underwater currents turning into jagged ice shards.",
+      "bg": "sky_ocean",
+      "camera": "crane_down",
+      "role": "boom",
+      "header_badge": "SYSTEM FAILURE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D guy in orange hoodie looking through a glass porthole at deep blue underwater currents turning into jagged ice shards, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 64.22
+    },
+    {
+      "narration": "Cities like London and Paris get buried... under twenty feet of heavy snow.",
+      "visual_prompt": "Cute 2D guy in bright orange hoodie standing next to a massive snow-covered Big Ben clock tower in a frozen city.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "ICE AGE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "LONDON",
+          "color": "white",
+          "pos": "top_right",
+          "enter_word": "london",
+          "enter_time": 66.1
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of Cute 2D guy in bright orange hoodie standing next to a massive snow-covered Big Ben clock tower in a frozen city, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 67.62
+    },
+    {
+      "narration": "Global crops begin to fail... as the seasons we know disappear forever.",
+      "visual_prompt": "A frozen cornfield with the guy in the orange hoodie looking out at the dead white stalks.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "FAMINE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of A frozen cornfield with the guy in the orange hoodie looking out at the dead white stalks, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 75.22
+    },
+    {
+      "narration": "Our guy shivers in his hoodie... standing on a frozen desert of white.",
+      "visual_prompt": "Cute 2D guy with messy dark hair in a bright orange hoodie shivering on a flat, infinite white ice plain.",
+      "bg": "sky_sand",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "THE SURVIVOR",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D cartoon art of Cute 2D guy with messy dark hair in a bright orange hoodie shivering on a flat, infinite white ice plain, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 78.98
+    },
+    {
+      "narration": "The weirdest part is that the sand stays... perfectly preserved beneath the ice.",
+      "visual_prompt": "Cute 2D guy in orange hoodie pointing at a side view cross-section of thick blue ice layered over golden desert sand.",
+      "bg": "soil_layers",
+      "camera": "parallax_dolly",
+      "role": "turn",
+      "header_badge": "PRESERVATION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "PRESERVED",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "preserved",
+          "enter_time": 84.8
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D guy in orange hoodie pointing at a side view cross-section of thick blue ice layered over golden desert sand, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 83.86
+    },
+    {
+      "narration": "Everything would change if we woke up... and found that the sand...",
+      "visual_prompt": "The guy in the orange hoodie wakes up in bed, looking out his window at a golden desert.",
+      "bg": "city_day",
+      "camera": "slam_zoom",
+      "role": "loop",
+      "header_badge": "THE LOOP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of The guy in the orange hoodie wakes up in bed, looking out his window at a golden desert, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 90.58
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie shivering on a massive blue ice dune under a scorching sun, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if the Sahara Desert froze into solid ice?",
+  "aspect": "9:16",
+  "out_dir": "/Users/apple/Desktop/Videos'sPipe/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work_v2/keyframes"
+}

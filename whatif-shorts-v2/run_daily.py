@@ -253,12 +253,18 @@ def audit_prompts_via_proxy(script_data, proxy_cfg):
     return script_data
 
 
-def _run_cli(args, env, capture=True):
-    return subprocess.run(
-        args, env=env, text=True,
-        stdout=subprocess.PIPE if capture else None,
-        stderr=subprocess.STDOUT if capture else None,
-    )
+def _run_cli(args, env, capture=True, timeout_sec=120):
+    try:
+        return subprocess.run(
+            args, env=env, text=True, timeout=timeout_sec,
+            stdout=subprocess.PIPE if capture else None,
+            stderr=subprocess.STDOUT if capture else None,
+        )
+    except subprocess.TimeoutExpired:
+        class _TimedOut:
+            returncode = 124
+            stdout = f"CLI command timed out after {timeout_sec}s: {' '.join(args[:4])}"
+        return _TimedOut()
 
 
 def _dataset_exists(dataset_id, env):
@@ -354,7 +360,7 @@ def run_kaggle_keyframe_farm(spec_payload, env, download_dir, max_queue_mins=35,
         time.sleep(15)
 
     print(f"Downloading keyframes -> {download_dir}...")
-    ro = _run_cli(["kaggle", "kernels", "output", kn_id, "-p", download_dir], env, capture=False)
+    ro = _run_cli(["kaggle", "kernels", "output", kn_id, "-p", download_dir], env, capture=False, timeout_sec=600)
     if ro.returncode != 0:
         raise RuntimeError("Failed to download Kaggle keyframe outputs.")
     zpath = os.path.join(download_dir, "keyframes_bundle.zip")
