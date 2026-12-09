@@ -219,14 +219,14 @@ def audit_prompts_via_proxy(script_data, proxy_cfg):
             for i, s in enumerate(script_data["scenes"])
         ]
         review_msg = (
-            "Audit these 2D cartoon scene prompts for literal story sync & SDXL image generation clarity.\n"
-            f"Recurring character when human appears: '{c2.HERO_CHAR}'.\n"
+            "Audit these 2D anime cartoon scene prompts for literal story sync & STRICT character consistency.\n"
+            f"LOCKED HERO CHARACTER when human appears: '{c2.HERO_CHAR}'.\n"
             "Fix any scene where `visual_prompt`:\n"
             "  1) misses key concrete nouns/actions from `narration`, feels abstract/vague, or repeats another scene;\n"
-            "  2) uses food/shape metaphors like 'donut shaped' (rewrite to literal clinical/object nouns like 'white cylindrical hospital MRI scanner machine');\n"
-            "  3) risks bright orange clothing/blue hologram color bleeding onto robots or kids (explicitly separate 'silver metal robot' vs 'orange hoodie guy', 'normal child' vs 'floating pale-blue holographic screen');\n"
-            "  4) describes nested landscapes inside paintings (keep canvas small/simple in a sunlit park).\n"
-            "Keep fixes concrete, uncluttered, 18-28 words, NO text/letters.\n"
+            "  2) uses vague metaphors like 'donut shaped' (rewrite to literal concrete nouns);\n"
+            "  3) drops the locked hero descriptor or writes 'the guy', 'a man', 'close up of face', or different jackets/hair/age (ALWAYS start hero scenes verbatim with HERO_CHAR in plain bright orange pullover hoodie and dark grey jeans, waist-up or full body, NEVER realistic face close-ups);\n"
+            "  4) risks bright orange color bleeding onto robots/creatures, or puts city/brand names/signs inside scenes.\n"
+            "Keep fixes concrete, uncluttered, 18-26 words, NO text/letters.\n"
             "Return JSON ONLY: {\"fixes\": {\"<idx>\": \"improved concrete visual_prompt\"}} (empty object {} if all good).\n\n"
             + json.dumps(pairs, indent=2)
         )
@@ -403,12 +403,15 @@ def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
         others.sort(key=lambda c: float(c.get("total", 0.0)), reverse=True)
         return others[0]
 
-    def evaluate_item(item):
+    def evaluate_item(item, hero_ref_b64=None):
         key = item["key"]
         cands = item["candidates"][:3]
         if not cands:
             raise RuntimeError(f"No GPU keyframe candidates generated for {key}")
         narration = script_data["title"] if key == "hero" else scenes[int(key[1:])]["narration"]
+        has_hero_scene = (key != "hero") and (
+            "orange" in (scenes[int(key[1:])].get("sdxl_prompt", "") + scenes[int(key[1:])].get("visual_prompt", "")).lower()
+        )
 
         if not has_vision:
             return key, cands[0], _pick_backup(cands, 0), 8
@@ -418,13 +421,19 @@ def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
             "COVER THUMBNAIL RULE: Prefer an unobstructed framing with open sky/dark space in the TOP 25% so big cover text does NOT overlap faces or eyes.\n"
             if key == "hero" else ""
         )
+        ref_clause = (
+            "IMAGE 1 IS OUR LOCKED SERIES HERO REFERENCE (18yo 2D flat cel-shaded anime boy, spiky messy black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans). "
+            + ("The remaining images are candidates for this scene. DISQUALIFY / score <= 3 any candidate whose hero has a realistic/older adult face, facial hair/stubble, blonde/wrong hair, a blue jacket/green shirt over the hoodie, toddler chibi proportions, cloned extra heads, or legible text signs!\n"
+               if has_hero_scene else
+               "Match Image 1's clean flat 2D cel-shaded anime ink style strictly.\n")
+        ) if (hero_ref_b64 and key != "hero") else ""
+
         if len(cands) == 1:
             prompt = (
                 f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\n"
-                f"{hero_rule}"
-                "Evaluate this image STRICTLY against what a viewer expects from the SPOKEN NARRATION above.\n"
-                "Score 1-10 on: (1) unmistakable story match (no absurd literalism or off-topic visuals), "
-                "(2) clean 2D flat cel-shaded cartoon art (score <= 3 if duplicated/cloned heads inside mouths/bodies, photos, 3D renders, mutated faces/limbs, garbled text, or abstract swirls).\n"
+                f"{hero_rule}{ref_clause}"
+                "Evaluate candidate Image A STRICTLY against the spoken narration and character/style consistency.\n"
+                "Score 1-10 on: (1) unmistakable story match, (2) consistent 2D flat cel-shaded anime cartoon character/style (score <= 3 for cloned heads, realistic photos/portraits, 3D renders, garbled text, or abstract swirls).\n"
                 "Return JSON ONLY: {\"winner\":\"A\",\"score\":int}"
             )
         else:
@@ -432,15 +441,19 @@ def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
             choices_txt = ", ".join(f"Image {lb}" for lb in labels)
             prompt = (
                 f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\n"
-                f"Compare {choices_txt} (in order shown).\n"
-                f"{hero_rule}"
-                "Judge STRICTLY against what a viewer expects from the SPOKEN NARRATION above.\n"
-                "Score the BEST image 1-10 on: (1) unmistakable story match to the narration (penalize absurd/mistaken literalism or wrong physical action/subject), "
-                "(2) clean 2D flat cel-shaded cartoon art (DISQUALIFY if duplicated/cloned heads or bodies appear, photorealistic photos, 3D renders, color bleed, mutated faces/limbs, garbled text overlays, or abstract swirls).\n"
+                f"Compare candidate {choices_txt} (shown right after Image 1 Hero Reference).\n" if ref_clause else
+                f"SPOKEN NARRATION (what the viewer hears): \"{narration}\"\nCompare {choices_txt} (in order shown).\n"
+            )
+            prompt += (
+                f"{hero_rule}{ref_clause}"
+                "Score the BEST candidate 1-10 on: (1) unmistakable story match to the narration, "
+                "(2) consistent flat 2D cel-shaded anime art & identical orange-hoodie character design (DISQUALIFY if realistic adult/stubble, wrong jacket/hair, cloned heads/bodies, 3D render, or garbled text).\n"
                 f"Pick single winner ({label_list}).\n"
                 f"Return JSON ONLY: {{\"winner\":\"{'|'.join(labels)}\",\"score\":int}}"
             )
         content = [{"type": "text", "text": prompt}]
+        if hero_ref_b64 and key != "hero":
+            content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{hero_ref_b64}"}})
         for cand in cands:
             b64_img = _img_to_b64_thumb(os.path.join(extract_dir, cand["file"]))
             content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_img}"}})
@@ -462,9 +475,18 @@ def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
             pass
         return key, cands[0], _pick_backup(cands, 0), 7
 
-    print(f"Running Vision-LLM story & quality check across {len(items)} scenes...", flush=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        results = list(ex.map(evaluate_item, items))
+    print(f"Running Hero-Locked Vision-LLM story & consistency check across {len(items)} scenes...", flush=True)
+    hero_item = next((it for it in items if it["key"] == "hero"), None)
+    scene_items = [it for it in items if it["key"] != "hero"]
+    results = []
+    hero_ref_b64 = None
+    if hero_item is not None:
+        h_res = evaluate_item(hero_item, None)
+        results.append(h_res)
+        hero_ref_b64 = _img_to_b64_thumb(os.path.join(extract_dir, h_res[1]["file"]))
+    if scene_items:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+            results.extend(list(ex.map(lambda it: evaluate_item(it, hero_ref_b64), scene_items)))
 
     for key, win_cand, alt_cand, score in results:
         src = os.path.join(extract_dir, win_cand["file"])
@@ -474,7 +496,7 @@ def vision_audit_and_select(extract_dir, script_data, proxy_cfg, winners_dir):
         if depth_fn and os.path.exists(os.path.join(extract_dir, depth_fn)):
             shutil.copy2(os.path.join(extract_dir, depth_fn), os.path.join(winners_dir, f"{key}_depth.png"))
 
-        if key != "hero" and alt_cand and score >= 6 and float(alt_cand.get("total", 0.0)) >= 0.18:
+        if key != "hero" and alt_cand and score >= 7 and float(alt_cand.get("total", 0.0)) >= 0.18:
             alt_src = os.path.join(extract_dir, alt_cand["file"])
             if os.path.exists(alt_src):
                 shutil.copy2(alt_src, os.path.join(winners_dir, f"{key}_alt.jpg"))

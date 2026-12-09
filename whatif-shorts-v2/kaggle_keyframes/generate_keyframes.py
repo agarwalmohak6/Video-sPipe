@@ -157,13 +157,18 @@ clip_model = CLIPModel.from_pretrained(cfg["clip_dir"]).to("cuda").eval()
 clip_proc = CLIPProcessor.from_pretrained(cfg["clip_dir"])
 BAD_PENALTIES = [
     "abstract swirling paint texture without recognizable objects",
-    "deformed distorted face mutated extra limbs",
-    "large text letters words watermark banner overlay",
+    "deformed distorted face mutated extra limbs cloned duplicate boy",
+    "photorealistic realistic human face skin pores beard stubble adult man",
+    "chibi toddler child wrong outfit blue jacket blonde hair text label",
 ]
-print(f"[{cfg['gpu_label']}] Pipelines ready in {time.time()-t0:.1f}s ({len(cfg['jobs'])} jobs)", flush=True)
+HERO_EMBED_T = None
+if cfg.get("hero_embed"):
+    t_he = torch.tensor(cfg["hero_embed"], dtype=torch.float32, device="cuda")
+    HERO_EMBED_T = (t_he / t_he.norm().clamp(min=1e-6)).unsqueeze(1)
+print(f"[{cfg['gpu_label']}] Pipelines ready in {time.time()-t0:.1f}s ({len(cfg['jobs'])} jobs, hero_lock={'ON' if HERO_EMBED_T is not None else 'OFF'})", flush=True)
 
 
-def score_image(pil_img, pos_text):
+def score_image(pil_img, pos_text, has_hero=False):
     gray = np.asarray(pil_img.convert("L"), dtype=np.uint8)
     std_luma = float(np.std(gray))
     lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
@@ -178,20 +183,24 @@ def score_image(pil_img, pos_text):
         img_f = out.image_embeds / out.image_embeds.norm(dim=-1, keepdim=True)
         txt_f = out.text_embeds / out.text_embeds.norm(dim=-1, keepdim=True)
         sims = (img_f @ txt_f.T)[0].float().cpu().numpy()
+        img_vec = img_f[0].float().cpu().tolist()
+        hero_sim = float((img_f.float() @ HERO_EMBED_T)[0, 0].item()) if (HERO_EMBED_T is not None and has_hero) else 0.0
 
     pos_sim = float(sims[0])
     bad_sim = float(np.max(sims[1:]))
     sharp_bonus = min(1.0, lap_var / 250.0) * 0.04
+    hero_bonus = (0.42 * hero_sim) if (HERO_EMBED_T is not None and has_hero) else 0.0
     luma_ok = (std_luma >= 20.0) and (lap_var >= 85.0) and (sat_mean >= 18.0)
-    total = pos_sim - 0.35 * bad_sim + sharp_bonus - (0.15 if not luma_ok else 0.0)
+    total = pos_sim - 0.35 * bad_sim + sharp_bonus + hero_bonus - (0.15 if not luma_ok else 0.0)
     return {
         "total": round(total, 4),
         "pos_sim": round(pos_sim, 4),
         "bad_sim": round(bad_sim, 4),
+        "hero_sim": round(hero_sim, 4),
         "std_luma": round(std_luma, 1),
         "lap_var": round(lap_var, 1),
         "ok": luma_ok and pos_sim >= 0.21,
-    }
+    }, img_vec
 
 
 def gen_one(prompt, neg, seed, steps=8, gs=2.1):
@@ -208,26 +217,31 @@ def gen_one(prompt, neg, seed, steps=8, gs=2.1):
 
 
 results = []
+hero_emit_vec = None
 for job in cfg["jobs"]:
     key = job["key"]
+    has_hero = bool(job.get("has_hero", False))
     t_j = time.time()
     cands = []
     for tag, seed_off, steps, gs in [("a", 11, 8, 2.1), ("b", 59, 8, 2.3), ("c", 173, 9, 2.4)]:
         im = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + seed_off, steps=steps, gs=gs)
-        sc = score_image(im, job["visual_prompt"])
-        cands.append((sc["total"], tag, im, sc))
+        sc, ivec = score_image(im, job["visual_prompt"], has_hero=has_hero)
+        cands.append((sc["total"], tag, im, sc, ivec))
 
     best_score = max(c[0] for c in cands)
     best_ok = any(c[3]["ok"] for c in cands)
-    if (not best_ok) or best_score < 0.18:
+    low_hero = (HERO_EMBED_T is not None and has_hero and max(c[3]["hero_sim"] for c in cands) < 0.72)
+    if (not best_ok) or best_score < 0.18 or low_hero:
         im_d = gen_one(job["sdxl_prompt"], cfg["neg_prompt"], job["base_seed"] + 777, steps=10, gs=2.6)
-        sc_d = score_image(im_d, job["visual_prompt"])
-        cands.append((sc_d["total"], "d", im_d, sc_d))
+        sc_d, ivec_d = score_image(im_d, job["visual_prompt"], has_hero=has_hero)
+        cands.append((sc_d["total"], "d", im_d, sc_d, ivec_d))
 
     cands.sort(key=lambda x: x[0], reverse=True)
+    if key == "hero" and cfg.get("hero_embed_out"):
+        hero_emit_vec = cands[0][4]
     saved_files = []
     suffixes = ("a", "b", "c")
-    for rank, (_, _, im, sc) in enumerate(cands[:3]):
+    for rank, (_, _, im, sc, _) in enumerate(cands[:3]):
         suffix = suffixes[rank]
         fname = f"{key}_{suffix}.jpg"
         im.save(os.path.join(cfg["raw_dir"], fname), quality=95, subsampling=0)
@@ -236,12 +250,15 @@ for job in cfg["jobs"]:
     results.append({"key": key, "candidates": saved_files})
     top = saved_files[0]
     print(
-        f"[{cfg['gpu_label']}] {key}: top_clip={top['pos_sim']} (bad={top['bad_sim']}, lap={top['lap_var']}, std={top['std_luma']}) in {time.time()-t_j:.1f}s",
+        f"[{cfg['gpu_label']}] {key}: top_clip={top['pos_sim']} (hero={top['hero_sim']}, bad={top['bad_sim']}, lap={top['lap_var']}) in {time.time()-t_j:.1f}s",
         flush=True,
     )
 
 with open(cfg["manifest_out"], "w") as f:
     json.dump(results, f, indent=2)
+if hero_emit_vec is not None and cfg.get("hero_embed_out"):
+    with open(cfg["hero_embed_out"], "w") as f:
+        json.dump(hero_emit_vec, f)
 '''
 
 worker_script = f"{WORK_DIR}/kf_worker.py"
@@ -249,35 +266,39 @@ with open(worker_script, "w") as f:
     f.write(WORKER_CODE)
 
 jobs = []
+hero_job = None
 if not spec.get("skip_hero", False):
-    jobs.append(
-        {
-            "key": "hero",
-            "sdxl_prompt": spec.get("thumb_sdxl_prompt") or spec.get("thumb_prompt", ""),
-            "visual_prompt": spec.get("thumb_prompt") or spec.get("title", ""),
-            "base_seed": int(spec.get("seed", 4200)) + 9000,
-        }
-    )
+    hero_sdxl = spec.get("thumb_sdxl_prompt") or spec.get("thumb_prompt", "")
+    hero_job = {
+        "key": "hero",
+        "sdxl_prompt": hero_sdxl,
+        "visual_prompt": spec.get("thumb_prompt") or spec.get("title", ""),
+        "base_seed": int(spec.get("seed", 4200)) + 9000,
+        "has_hero": ("orange pullover hoodie" in hero_sdxl.lower() or "orange hoodie" in hero_sdxl.lower()),
+    }
+    jobs.append(hero_job)
+
+scene_jobs = []
 for i, sc in enumerate(scenes):
-    jobs.append(
-        {
-            "key": f"s{i:02d}",
-            "sdxl_prompt": sc.get("sdxl_prompt") or sc.get("visual_prompt") or sc.get("narration", ""),
-            "visual_prompt": sc.get("visual_prompt") or sc.get("narration", ""),
-            "base_seed": int(spec.get("seed", 4200)) + i * 101,
-        }
-    )
+    sdxl_p = sc.get("sdxl_prompt") or sc.get("visual_prompt") or sc.get("narration", "")
+    jb = {
+        "key": f"s{i:02d}",
+        "sdxl_prompt": sdxl_p,
+        "visual_prompt": sc.get("visual_prompt") or sc.get("narration", ""),
+        "base_seed": int(spec.get("seed", 4200)) + i * 101,
+        "has_hero": ("orange pullover hoodie" in sdxl_p.lower() or "orange hoodie" in sdxl_p.lower()),
+    }
+    scene_jobs.append(jb)
+    jobs.append(jb)
 
 worker_count = max(1, min(2, n_gpus))
-shards = [jobs[w::worker_count] for w in range(worker_count)]
-
-print(f"\n[Stage 2/3] Generating {len(jobs)} crisp scenes (best-of-3+in-VRAM retry) across {worker_count} GPU(s)...", flush=True)
 t_gen = time.time()
 
 
-def run_worker(gpu_idx, shard_jobs):
-    cfg_path = f"{WORK_DIR}/cfg_gpu{gpu_idx}.json"
-    mf_path = f"{WORK_DIR}/manifest_gpu{gpu_idx}.json"
+def run_worker(gpu_idx, shard_jobs, hero_embed=None, hero_embed_out=None, tag=None):
+    suffix = tag or f"gpu{gpu_idx}"
+    cfg_path = f"{WORK_DIR}/cfg_{suffix}.json"
+    mf_path = f"{WORK_DIR}/manifest_{suffix}.json"
     with open(cfg_path, "w") as f:
         json.dump(
             {
@@ -290,6 +311,8 @@ def run_worker(gpu_idx, shard_jobs):
                 "neg_prompt": NEG_PROMPT,
                 "raw_dir": RAW_DIR,
                 "manifest_out": mf_path,
+                "hero_embed": hero_embed,
+                "hero_embed_out": hero_embed_out,
                 "jobs": shard_jobs,
             },
             f,
@@ -302,8 +325,19 @@ def run_worker(gpu_idx, shard_jobs):
 
 
 all_manifests = []
+hero_embed_vec = None
+if hero_job is not None:
+    print("\n[Stage 2a/3] Generating Hero Character Reference Anchor first...", flush=True)
+    hero_embed_path = f"{WORK_DIR}/hero_embed.json"
+    all_manifests.extend(run_worker(0, [hero_job], hero_embed_out=hero_embed_path, tag="hero_ref"))
+    if os.path.exists(hero_embed_path):
+        with open(hero_embed_path) as f:
+            hero_embed_vec = json.load(f)
+
+shards = [scene_jobs[w::worker_count] for w in range(worker_count)]
+print(f"\n[Stage 2b/3] Generating {len(scene_jobs)} hero-locked scenes across {worker_count} GPU(s)...", flush=True)
 with concurrent.futures.ThreadPoolExecutor(max_workers=worker_count) as ex:
-    futs = [ex.submit(run_worker, idx, shards[idx]) for idx in range(worker_count)]
+    futs = [ex.submit(run_worker, idx, shards[idx], hero_embed_vec) for idx in range(worker_count) if shards[idx]]
     for fut in futs:
         all_manifests.extend(fut.result())
 

@@ -22,7 +22,7 @@ EDGE_VOICES = [v for v in [
     "en-US-BrianMultilingualNeural",
     "en-US-EmmaMultilingualNeural",
 ] if v]
-EDGE_RATE = os.environ.get("WHATIF_V2_RATE", "-10%")
+EDGE_RATE = os.environ.get("WHATIF_V2_RATE", "-2%")
 EDGE_PITCH = os.environ.get("WHATIF_V2_PITCH", "-2Hz")
 
 
@@ -60,15 +60,18 @@ def tts_subprocess(text, out_mp3):
 
 
 def scene_pause_sec(idx, scene, total_scenes):
-    """Intentional conversational pause after each scene (0.28-0.55s; crisp 0.20s loop tail)."""
-    if idx == 0:
-        return 0.50
+    """Grammar-aware pause: pause cleanly at real stops, flow seamlessly across clauses."""
+    txt = (scene.get("narration") or "").strip()
     if idx == total_scenes - 1:
-        return 0.22
-    role = scene.get("role", "")
-    if role in ("tether", "turn") or scene.get("sfx") == "boom":
-        return 0.45
-    return 0.30
+        return 0.16
+    if idx == 0 and txt.endswith(("?", "!")):
+        return 0.30
+    if txt.endswith(("?", "!")) or scene.get("sfx") == "boom" or scene.get("role") == "turn":
+        return 0.24
+    if txt.endswith("."):
+        return 0.13
+    # Clause continues into next scene (comma or no stop): zero sluggish gap
+    return 0.02
 
 
 def render_one_tts(idx_scene):
@@ -79,12 +82,12 @@ def render_one_tts(idx_scene):
         time.sleep(0.15 * (i % 3))
     used_voice = tts_subprocess(scene["narration"], mp3_raw)
 
-    lead_in = 0.08 if i == 0 else 0.03
+    lead_in = 0.04 if i == 0 else 0.01
     tail_pad = scene_pause_sec(i, scene, len(scenes))
     af_chain = (
-        "silenceremove=start_periods=1:start_duration=0:start_threshold=-52dB,"
+        "silenceremove=start_periods=1:start_duration=0:start_threshold=-46dB,"
         "areverse,"
-        "silenceremove=start_periods=1:start_duration=0:start_threshold=-52dB,"
+        "silenceremove=start_periods=1:start_duration=0:start_threshold=-46dB,"
         "areverse,"
         "highpass=f=80,"
         "equalizer=f=200:t=q:w=1.2:g=2.2,"

@@ -115,6 +115,12 @@ def normalize_tts_text(text):
     text = re.sub(r"(\d+)\s*%", lambda m: f"{_num_to_words(m.group(1))} percent", text)
     text = text.replace("%", " percent")
     text = re.sub(r"\b\d{1,4}\b", lambda m: _num_to_words(m.group(0)), text)
+    # Strip mid-clause ellipses/dashes so speech flows by real grammar; end ellipsis becomes a period
+    text = text.replace("\u2026", "...")
+    text = re.sub(r"\s*\.\.\.\s*$", ".", text)
+    text = re.sub(r"\s*\.\.\.\s*", " ", text)
+    text = re.sub(r"\s*[\u2014\u2013]\s*", ", ", text)
+    text = re.sub(r"\s+([,.;:?!])", r"\1", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -135,13 +141,15 @@ if TOPIC.strip().upper() == "AUTO":
         json.dump(used, f, indent=2)
 
 
-HERO_CHAR = "cute 2D cartoon guy with messy dark hair in a bright orange hoodie"
+HERO_CHAR = "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans"
 ART_STYLE_SHORT = (
-    "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, "
+    "clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, "
     "vibrant flat colors, uncluttered, no text, no watermark"
 )
 NEG_PROMPT_SDXL = (
-    "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, "
+    "text, letters, watermark, label, words, photorealistic, semi-realistic, realistic face, skin pores, "
+    "beard, stubble, mustache, adult man, old man, child, toddler, chibi, blonde hair, brown hair, "
+    "blue jacket, green shirt, jacket over hoodie, extra heads, cloned boy, two boys, 3d render, cgi, "
     "blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud"
 )
 CAMERA_MODES = [
@@ -157,32 +165,31 @@ CAMERA_MODES = [
 
 SYSTEM_MSG = (
     "You are an acclaimed YouTube Shorts narrative director for WhatIfShorts. "
-    "Write calm, deeply captivating 80-to-90 second stories (155-182 spoken words total for ~130 WPM natural storytelling) "
-    "that hook viewers within 0.3 seconds with an unanswered question and personal stakes. "
-    "Write strictly for the EAR: short punchy sentences, natural contractions (it's, you'd, doesn't), and commas or ellipses "
-    "where a warm storyteller naturally pauses for breath. Avoid tongue-twisters and textbook summaries. "
-    "Every scene MUST pair a concrete, literal 2D cartoon visual_prompt with the spoken line (zero metaphors like portals or swirling energy). "
+    "Write engaging, natural-paced 75-to-90 second stories (165-190 spoken words total) "
+    "that hook viewers immediately with an unanswered question and personal stakes. "
+    "Write strictly for natural spoken grammar: flowing, conversational sentences with contractions (it's, you'd, doesn't) "
+    "and standard punctuation (periods, commas, question marks ONLY — NEVER insert '...' ellipses mid-sentence!). "
+    "NEVER refer to the hero's clothing in narration (say 'you' or explain the science directly, NEVER 'the guy in the orange hoodie'). "
+    "Every scene MUST pair a concrete, literal 2D anime cartoon visual_prompt with the spoken line (zero abstract metaphors). "
     "Write ALL numbers as plain English words for text-to-speech."
 )
 
 
 def build_user_prompt(topic):
-    return f"""Create an 80-to-90 second natural-paced 2D cartoon Short script on: {topic!r}
+    return f"""Create a 75-to-90 second natural-paced 2D anime cartoon Short script on: {topic!r}
 
-RETENTION & PACING RULES (155-182 TOTAL SPOKEN WORDS across 15-16 SCENES):
-- Scene 0 (0-4s STAKES HOOK — 9 to 12 words): Open immediately on an evocative unanswered question or high-stakes shock. NO dry summary explaining the answer! Include a natural pause (... or —) right before the kicker.
-- Scene 1 (4-10s PERSONAL TETHER — 11 to 14 words): Pull the viewer's own everyday world in using "you / look right now..." plus a quick twist ("You'd expect X. That isn't the real danger.").
-- Scenes 2-13 (10-72s SIX ESCALATING STAGES — 10 to 12 words per scene): Step-by-step cause and effect, each beat raising the stakes with mini-cliffhangers.
+RETENTION & GRAMMAR PACING RULES (165-190 TOTAL SPOKEN WORDS across 15-16 SCENES):
+- Scene 0 (0-4s STAKES HOOK — 9 to 13 words): Open immediately on an evocative unanswered question or high-stakes shock. NO dry textbook summary!
+- Scene 1 (4-10s PERSONAL TETHER — 11 to 14 words): Pull the viewer's everyday world in using "you / look right now..." plus a sharp twist.
+- Scenes 2-13 (10-72s SIX ESCALATING STAGES — 10 to 13 words per scene): Clear cause-and-effect science using natural complete sentences punctuated properly with periods/commas (NEVER mid-clause '...' ellipses!).
 - Scene 14 (72-80s THE TURN — 10 to 13 words): Surprising scientific irony or twist.
-- Final Scene (80-86s LOOP-BACK CLOSER — 9 to 12 words): A memorable final thought whose ending wording flows naturally back into Scene 0's opening question (NO "Follow WhatIfShorts" sign-off!).
+- Final Scene (80-86s LOOP-BACK CLOSER — 9 to 12 words): Memorable closing line leading naturally back to Scene 0's question.
 
-CRITICAL VISUAL_PROMPT RULES (FOLLOW STRICTLY SO FRAMES NEVER LOSE CONTEXT!):
-- Every scene MUST include a literal, story-exact `visual_prompt` (18-26 concrete words) depicting the EXACT nouns and actions from that scene's `narration`.
-- Clear foreground subject + distinct background layer so 2.5D depth parallax shines! Expressive emotion on characters when shown.
-- When a human appears in a scene, keep identity consistent: "{HERO_CHAR}".
-- AVOID SDXL prompt traps: NEVER use abstract metaphors ("silver portal", "abstract web", "donut shaped"), NEVER mix bright hoodie colors onto adjacent robots/holograms.
-- Keep compositions clean and uncluttered with open margin at top and bottom.
-- NEVER request text, labels, speech bubbles, or numbers inside `visual_prompt`!
+CRITICAL HERO & VISUAL_PROMPT RULES:
+- Every scene MUST include a literal, story-exact `visual_prompt` (18-26 concrete words) matching `narration`.
+- Whenever a human/hero appears in `visual_prompt`, ALWAYS start cleanly with: "{HERO_CHAR}" and keep it a consistent full-scene or waist-up 2D anime shot (NO hyper-real close-up faces!).
+- NEVER describe him as "the guy", "a young man", or wearing a different jacket/shirt/hair color. Always plain bright orange pullover hoodie & dark grey jeans.
+- AVOID SDXL traps: NEVER use abstract metaphors ("silver portal", "glowing web"), NEVER include signs, city/brand text, or speech bubbles!
 
 OUTPUT SCHEMA (ONLY these exact JSON keys):
 - thumb_headline: MUST be a JSON array of 2 or 3 crisp uppercase strings (4-14 chars each), e.g. ["WHAT IF", "GOLD METEORS", "HIT EARTH?"]. NEVER return a single string!
@@ -867,18 +874,44 @@ BUILTIN_VISUAL_PROMPTS = {
 _BANNED_VISUAL_RE = re.compile(r"\b(abstract|vortex|swirl|swirling|chaotic|chaos|glitch|matrix|fractal|Kaleidoscope)\b", re.IGNORECASE)
 
 
+_HERO_MENTION_RE = re.compile(
+    r"\b(guy|boy|young man|man|hero|cartoon character|hoodie|his hand|wakes up|shivers|watches|stands|pointing)\b",
+    re.IGNORECASE,
+)
+_HERO_SUBJECT_RE = re.compile(
+    r"\b(?:a |the |same |our )?(?:cute |18yo )?(?:2d )?(?:cel-shaded )?(?:cartoon |anime )?"
+    r"(?:young )?(?:guy|boy|man|person|hero)\b"
+    r"(?:\s+with\s+(?:messy\s+)?(?:spiky\s+)?(?:dark|black)\s+hair)?"
+    r"(?:\s+(?:in|wearing)\s+(?:a |an |the |his )?(?:plain |bright )?orange(?:\s+pullover)?\s+hoodie(?:\s+sleeve)?)?",
+    re.IGNORECASE,
+)
+_HOODIE_TRAIL_RE = re.compile(
+    r"\b(?:in|wearing)\s+(?:a|an|the|his)\s+(?:plain\s+|bright\s+)?orange(?:\s+pullover)?\s+hoodie(?:\s+sleeve)?\b",
+    re.IGNORECASE,
+)
+
+
 def compile_sdxl_prompt(raw_visual, topic="", narration=""):
     txt = (raw_visual or "").strip()
     if not txt:
         clean_nar = re.sub(r"[^a-zA-Z0-9 ,'-]", " ", narration or topic or "science world")
         txt = f"{HERO_CHAR} reacting to {clean_nar.strip()}"
     txt = _BANNED_VISUAL_RE.sub("clear", txt)
-    txt = re.sub(r"\s+", " ", txt).strip(" ,.")
-    # Keep total prompt strictly under CLIP 77-token ceiling!
-    words_v = txt.split()
-    if len(words_v) > 34:
-        txt = " ".join(words_v[:34])
-    return f"2D cartoon art of {txt}, {ART_STYLE_SHORT}"
+    if _HERO_MENTION_RE.search(txt):
+        txt = re.sub(re.escape(HERO_CHAR), "", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"^(?:close\s+up\s+of|detailed\s+2d\s+view\s+of)\s+", "", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"\b(?:the\s+|our\s+)?(?:guy|boy|man|hero)'s\b", "his", txt, flags=re.IGNORECASE)
+        txt = _HERO_SUBJECT_RE.sub("he", txt)
+        txt = _HOODIE_TRAIL_RE.sub("", txt)
+        txt = re.sub(r"^(?:and\s+)?(?:he|him)\b[,\s]*", "", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"\b(?:with|as)\s+he\b", "while he", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"\s+,", ",", re.sub(r"\s+", " ", txt)).strip(" ,.")
+        action_tail = " ".join(txt.split()[:22]).strip(" ,.")
+        body = f"{HERO_CHAR}, {action_tail}" if action_tail else HERO_CHAR
+    else:
+        body = " ".join(txt.split()[:30])
+    body = re.sub(r"\s+", " ", body).strip(" ,.")
+    return f"2D anime cartoon illustration of {body}, {ART_STYLE_SHORT}"
 
 
 def normalize_thumb_headline(raw_th, topic="", title=""):
