@@ -1,0 +1,433 @@
+{
+  "thumb_headline": [
+    "TWO MOONS",
+    "THE END",
+    "IS NEAR?"
+  ],
+  "thumb_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans looking up at two moons.",
+  "title": "What If Earth Had Two Glowing Moons?",
+  "description": "Imagine the night sky with two moons. The science behind this double orbit is actually terrifying. #WhatIfShorts #Science #Space #Anime #TwoMoons",
+  "scenes": [
+    {
+      "narration": "Why are there two bright spheres lighting up the night sky tonight?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans looks up at two moons.",
+      "bg": "night_city",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looks up at two moons, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 1.36
+    },
+    {
+      "narration": "You look up from your porch and see two massive moons hovering above.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans stands on a wooden porch.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "role": "tether",
+      "header_badge": "DOUBLE VISION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, stands on a wooden porch, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 6.7
+    },
+    {
+      "narration": "This second moon isn't just a decoration, it's a massive gravitational weight.",
+      "visual_prompt": "2D cel-shaded anime Earth floats in space between two large glowing white moons with visible craters on a dark starry background.",
+      "bg": "space_void",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "GRAVITY PULL",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of 2D cel-shaded anime Earth floats in space between two large glowing white moons with visible craters on a dark starry background, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 11.0
+    },
+    {
+      "narration": "Coastal cities immediately witness tides that rise three times higher than normal.",
+      "visual_prompt": "massive ocean waves tower over a coastal city pier during a dark night with two moons reflecting on the deep blue water surface.",
+      "bg": "sky_ocean",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "RISING TIDES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "TRIPLE TIDES",
+          "color": "blue",
+          "pos": "top_left",
+          "enter_word": "tides",
+          "enter_time": 14.38
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of massive ocean waves tower over a coastal city pier during a dark night with two moons reflecting on the deep blue water surface, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 13.22
+    },
+    {
+      "narration": "Giant waves crash into city streets because the combined gravity pulls the oceans.",
+      "visual_prompt": "ocean water floods a city street between brick buildings while two bright moons cast harsh white light over the dark swirling water surface.",
+      "bg": "night_city",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "CITY FLOODS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of ocean water floods a city street between brick buildings while two bright moons cast harsh white light over the dark clear water surface, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 20.7
+    },
+    {
+      "narration": "Every twelve hours, the water surges and retreats with violent and unpredictable force.",
+      "visual_prompt": "a simple 2D diagram shows a high blue wave peak reaching for two white moons in a dark sky above a flat horizon line.",
+      "bg": "sky_ocean",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "OCEAN SURGE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "TIDE HEIGHT",
+        "from": 10,
+        "to": 300,
+        "suffix": "FT",
+        "enter_word": "higher",
+        "enter_time": 23.892698
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of a simple 2D diagram shows a high blue wave peak reaching for two white moons in a dark sky above a flat horizon line, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 28.34
+    },
+    {
+      "narration": "Animals that rely on moonlight to hunt find themselves completely confused by shadows.",
+      "visual_prompt": "a 2D cel-shaded brown owl sits on a tree branch looking confused as two moons illuminate the dark forest with bright white light.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "WILDLIFE SHOCK",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of a 2D cel-shaded brown owl sits on a tree branch looking confused as two moons illuminate the dark forest with bright white light, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 32.52
+    },
+    {
+      "narration": "Predators cannot hide because the double glow keeps the landscape bright as dusk.",
+      "visual_prompt": "a 2D anime forest landscape is brightly lit by two moons in the sky making the grass look light green in the middle of night.",
+      "bg": "sky_grass",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "ETERNAL DUSK",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of a 2D anime forest landscape is brightly lit by two moons in the sky making the grass look light green in the middle of night, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 39.1
+    },
+    {
+      "narration": "Earth's internal core begins to heat up from the intense constant tidal friction.",
+      "visual_prompt": "a cutaway view of the Earth showing a glowing red liquid core pulsing with orange energy inside layers of brown and grey rocky crust.",
+      "bg": "soil_layers",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "CORE HEAT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "CORE TEMP",
+        "from": 50,
+        "to": 95,
+        "suffix": "%",
+        "enter_word": "heat",
+        "enter_time": 43.14
+      },
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of a cutaway view of the Earth showing a glowing red liquid core pulsing with orange energy inside layers of brown and grey rocky crust, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 45.56
+    },
+    {
+      "narration": "Tectonic plates shift rapidly and cause earthquakes to ripple across every single continent.",
+      "visual_prompt": "a deep crack opens in a green grassy field as the ground shakes under the light of two moons in a dark purple sky.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "EARTHQUAKES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "QUAKE ALERT",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "earthquakes",
+          "enter_time": 49.3
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of a deep crack opens in a green grassy field as the ground shakes under the light of two moons in a dark purple sky, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 49.3
+    },
+    {
+      "narration": "Dormant volcanoes start to smoke as the planet's crust stretches under the strain.",
+      "visual_prompt": "a large grey volcano erupts with thick black smoke and orange lava against a night sky featuring two massive glowing white moons.",
+      "bg": "sky_sand",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "VOLCANOES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of a large grey volcano erupts with thick black smoke and orange lava against a night sky featuring two massive glowing white moons, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 56.82
+    },
+    {
+      "narration": "Satellites in orbit get knocked out of position by the new moon's gravity.",
+      "visual_prompt": "a metallic satellite spins wildly in dark space as it is pulled toward a second large glowing moon with craters and white light.",
+      "bg": "space_void",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "TECH CRASH",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of a metallic satellite spins wildly in dark space as it is pulled toward a second large glowing moon with craters and white light, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 60.88
+    },
+    {
+      "narration": "Global communication systems fail as the internet goes dark for billions of people.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans looks at a phone.",
+      "bg": "night_city",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "NO SIGNAL",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "NO SIGNAL",
+          "color": "white",
+          "pos": "top_left",
+          "enter_word": "dark",
+          "enter_time": 66.8
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looks at a phone, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 65.96
+    },
+    {
+      "narration": "Your internal clock breaks because true darkness never actually arrives at night anymore.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans rubs his tired eyes.",
+      "bg": "night_city",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "NO SLEEP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, rubs his tired eyes, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 70.98
+    },
+    {
+      "narration": "Eventually, the two moons collide and turn into a spectacular glowing ring.",
+      "visual_prompt": "two glowing white moons collide in the night sky creating a massive ring of bright dust and rocks around the planet Earth below.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "role": "turn",
+      "header_badge": "THE RING",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "MOON RING",
+          "color": "yellow",
+          "pos": "top_right",
+          "enter_word": "ring",
+          "enter_time": 78.64
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of two glowing white moons collide in the night sky creating a massive ring of bright dust and rocks around the planet Earth below, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 77.48
+    },
+    {
+      "narration": "Imagine waking up and wondering why there are two bright spheres tonight.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans looks at the sky.",
+      "bg": "night_city",
+      "camera": "crane_down",
+      "role": "loop",
+      "header_badge": "THE LOOP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looks at the sky, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 80.66
+    }
+  ],
+  "thumb_sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking up at two moons, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, label, words, photorealistic, semi-realistic, realistic face, skin pores, beard, stubble, mustache, adult man, old man, child, toddler, chibi, blonde hair, brown hair, blue jacket, green shirt, jacket over hoodie, extra heads, cloned boy, two boys, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if Earth suddenly had two glowing moons?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}

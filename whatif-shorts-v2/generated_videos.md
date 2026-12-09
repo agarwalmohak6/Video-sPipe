@@ -10,3 +10,8 @@
 - **Created:** 2026-12-09T22:02:26.713795+05:30
 - **Description:** Imagine the world's hottest desert becoming a frozen wasteland in seconds. The global consequences are chilling. #WhatIfShorts #Sahara #ClimateChange #ScienceFacts #WhatIf
 
+## 2026-12-09-Video3.mp4 — What If Earth Had Two Glowing Moons?
+- **Topic:** What if Earth suddenly had two glowing moons?
+- **Created:** 2026-12-10T01:30:43.308559+05:30
+- **Description:** Imagine the night sky with two moons. The science behind this double orbit is actually terrifying. #WhatIfShorts #Science #Space #Anime #TwoMoons
+
