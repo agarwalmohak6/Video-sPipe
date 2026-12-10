@@ -1,0 +1,425 @@
+{
+  "thumb_headline": [
+    "DUPLICATE",
+    "KNOCKING",
+    "ON DOOR"
+  ],
+  "thumb_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans staring at his exact copy.",
+  "title": "What If Your Exact Clone Knocked On Your Door?",
+  "description": "Imagine meeting yourself face to face. Would you trust the stranger who has your memories?\n\n#WhatIfShorts #clones #scifi #anime #mystery",
+  "scenes": [
+    {
+      "narration": "What would you do if your own face was standing on your porch?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans standing on a dark porch.",
+      "bg": "night_city",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing on a dark porch, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 1.76
+    },
+    {
+      "narration": "You open the door and find yourself staring right back at you.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans opening a heavy wooden door.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "role": "tether",
+      "header_badge": "THE SHOCK",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, opening a heavy wooden door, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 4.68
+    },
+    {
+      "narration": "The stranger has every scar and birthmark exactly where yours are located.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans looking at his scarred forearm.",
+      "bg": "tech_grid",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "THE MATCH",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking at his scarred forearm, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 8.5
+    },
+    {
+      "narration": "They speak with your voice and remember your childhood secrets perfectly.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans talking to his clone.",
+      "bg": "lab_clean",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "THE MEMORIES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "VOICE MATCH",
+          "color": "blue",
+          "pos": "top_right",
+          "enter_word": "voice",
+          "enter_time": 11.82
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, talking to his clone, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 14.16
+    },
+    {
+      "narration": "Scientists call this a duplicate created through advanced cellular memory technology.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans inside a science pod.",
+      "bg": "lab_clean",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "THE SCIENCE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, inside a science pod, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 19.46
+    },
+    {
+      "narration": "Your fingerprints match because your skin ridges formed from the same DNA.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans scanning his thumb.",
+      "bg": "tech_grid",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "DNA PROOF",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "DNA MATCH",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "dna",
+        "enter_time": 24.28
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, scanning his thumb, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 21.44
+    },
+    {
+      "narration": "Retinal scans are identical which confuses every security system in your house.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans facing a retinal scanner.",
+      "bg": "tech_grid",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "SYSTEM ERROR",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, facing a retinal scanner, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 26.28
+    },
+    {
+      "narration": "Tension rises because your bank account only allows one person to access it.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans using a cash machine.",
+      "bg": "city_day",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "THE CONFLICT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "LOCKED OUT",
+          "color": "red",
+          "pos": "top_left",
+          "enter_word": "bank",
+          "enter_time": 31.72
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, using a cash machine, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 30.94
+    },
+    {
+      "narration": "Your phone face ID unlocks for both of you at the same time.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans unlocking a smartphone screen.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "SMARTPHONE ACCESS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, unlocking a smartphone screen, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 36.12
+    },
+    {
+      "narration": "The copy finishes your sentences because your neural pathways are identical.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans talking on a bench.",
+      "bg": "city_day",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "NEURAL PATHS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, talking on a bench, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 42.78
+    },
+    {
+      "narration": "You realize that two versions of you cannot occupy the same space.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans standing in the rain.",
+      "bg": "night_city",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "THE REALIZATION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing in the rain, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 44.58
+    },
+    {
+      "narration": "Your friends cannot tell who the real you is after asking questions.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans standing with three people.",
+      "bg": "sky_grass",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "LOST IDENTITY",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "WHO IS REAL?",
+          "color": "yellow",
+          "pos": "top_right",
+          "enter_word": "friends",
+          "enter_time": 48.22
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing with three people, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 51.08
+    },
+    {
+      "narration": "One of you must leave because the world cannot handle biological doubles.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans walking down a road.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "THE DEPARTURE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, walking down a road, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 55.22
+    },
+    {
+      "narration": "The clone claims they are the original and you are the mistake.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans shouting at his double.",
+      "bg": "night_city",
+      "camera": "pan_left",
+      "role": "boom",
+      "header_badge": "THE ACCUSATION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, shouting at his double, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 57.72
+    },
+    {
+      "narration": "Genetic tests show your telomeres are shorter than the person outside.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans watching a lab screen.",
+      "bg": "lab_clean",
+      "camera": "parallax_dolly",
+      "role": "turn",
+      "header_badge": "THE TWIST",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "CELL AGE",
+        "from": 100,
+        "to": 40,
+        "suffix": "YR",
+        "enter_word": "shorter",
+        "enter_time": 61.78
+      },
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, watching a lab screen, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 60.98
+    },
+    {
+      "narration": "If the copy is more real than you, who is the stranger?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans alone under a streetlight.",
+      "bg": "night_city",
+      "camera": "slam_zoom",
+      "role": "loop",
+      "header_badge": "THE LOOP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, alone under a streetlight, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 67.04
+    }
+  ],
+  "thumb_sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, staring at his exact copy, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, label, words, photorealistic, semi-realistic, realistic face, skin pores, beard, stubble, mustache, adult man, old man, child, toddler, chibi, blonde hair, brown hair, blue jacket, green shirt, jacket over hoodie, extra heads, cloned boy, two boys, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if your exact clone knocked on your door?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
