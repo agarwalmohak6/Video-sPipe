@@ -15,3 +15,8 @@
 - **Created:** 2026-12-10T01:30:43.308559+05:30
 - **Description:** Imagine the night sky with two moons. The science behind this double orbit is actually terrifying. #WhatIfShorts #Science #Space #Anime #TwoMoons
 
+## 2026-12-10-Video1.mp4 — What If Every Desert Turned Into A Jungle?
+- **Topic:** What if every desert turned into a lush jungle?
+- **Created:** 2026-12-10T06:02:35.563419+05:30
+- **Description:** Imagine the Sahara covered in trees and vines. But would a green Earth actually be a disaster? #WhatIfShorts #Science #Nature #Ecosystem #Hypothetical
+

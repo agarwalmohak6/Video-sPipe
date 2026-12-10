@@ -1,0 +1,418 @@
+{
+  "thumb_headline": [
+    "WHAT IF",
+    "DESERTS TURN",
+    "INTO JUNGLES"
+  ],
+  "thumb_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans standing between a desert and a jungle.",
+  "title": "What If Every Desert Turned Into A Jungle?",
+  "description": "Imagine the Sahara covered in trees and vines. But would a green Earth actually be a disaster?\n#WhatIfShorts #Science #Nature #Ecosystem #Hypothetical",
+  "scenes": [
+    {
+      "narration": "Could you survive if every desert suddenly turned into a rainforest?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking shocked at a wall of jungle.",
+      "bg": "sky_sand",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking shocked at a wall of jungle, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 3.9
+    },
+    {
+      "narration": "Look at the driest place you know and imagine it covered in vines.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, pointing at dry cracked desert earth.",
+      "bg": "sky_sand",
+      "camera": "pull_out",
+      "role": "tether",
+      "header_badge": "THE CHANGE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, pointing at dry cracked desert earth, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 6.9
+    },
+    {
+      "narration": "The Sahara instantly sprouts giant mahogany trees and thick tropical vegetation.",
+      "visual_prompt": "Wide view of the Sahara desert with massive mahogany trees and thick green vines bursting through orange sand dunes.",
+      "bg": "sky_sand",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "SAHARA GREEN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of Wide view of the Sahara desert with massive mahogany trees and thick green vines bursting through orange sand dunes, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 13.92
+    },
+    {
+      "narration": "Massive amounts of carbon disappear as oxygen levels spike in the air.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, watching green leaves absorb grey gas.",
+      "bg": "sky_grass",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "OXYGEN SPIKE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "OXYGEN LEVEL",
+        "from": 21,
+        "to": 35,
+        "suffix": "%",
+        "enter_word": "oxygen",
+        "enter_time": 17.28
+      },
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, watching green leaves absorb grey gas, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 16.12
+    },
+    {
+      "narration": "Global temperatures drop as the new green canopy reflects less heat.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, shivering in a cold jungle.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "ICE AGE?",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, shivering in a cold jungle, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 22.24
+    },
+    {
+      "narration": "Heavy monsoon clouds form over land that hasn't seen rain in years.",
+      "visual_prompt": "Massive dark monsoon clouds gathering over a lush green canyon that used to be a dry desert valley.",
+      "bg": "sky_sand",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "NEW RAIN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of Massive dark monsoon clouds gathering over a lush green canyon that used to be a dry desert valley, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 25.66
+    },
+    {
+      "narration": "You watch as a massive waterfall pours off a desert cliff.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing near a cliff waterfall.",
+      "bg": "sky_grass",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "WATERFALLS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing near a cliff waterfall, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 29.9
+    },
+    {
+      "narration": "Camels and sand foxes struggle to navigate these new humid swamps.",
+      "visual_prompt": "A confused camel standing knee-deep in a murky jungle swamp surrounded by thick green lily pads and tall trees.",
+      "bg": "sky_grass",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "ANIMAL STRUGGLE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of A confused camel standing knee-deep in a murky jungle swamp surrounded by thick green lily pads and tall trees, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 34.5
+    },
+    {
+      "narration": "Colorful birds and giant insects claim the dense new foliage.",
+      "visual_prompt": "Vibrant tropical parrots with blue and red feathers flying through a dense canopy of oversized green ferns and vines.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "NEW LIFE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of Vibrant tropical parrots with blue and red feathers flying through a dense canopy of oversized green ferns and vines, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 41.68
+    },
+    {
+      "narration": "But the Amazon starts to wither without nutrient-rich Sahara dust.",
+      "visual_prompt": "View of the Amazon rainforest with brown wilting leaves and drying rivers under a hazy yellow sky without dust.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "AMAZON LOSS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of View of the Amazon rainforest with brown wilting leaves and drying rivers under a hazy yellow sky without dust, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 44.68
+    },
+    {
+      "narration": "Without sand blowing over oceans, the world's largest lung starts dying.",
+      "visual_prompt": "A thin stream of dust fading away over a blue ocean as the green Sahara coast grows thicker behind it.",
+      "bg": "sky_ocean",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "DUST CYCLE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of A thin stream of dust fading away over a blue ocean as the green Sahara coast grows thicker behind it, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 47.7
+    },
+    {
+      "narration": "Swarms of mosquitoes carrying diseases spread into regions once bone dry.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, swatting at large mosquitoes.",
+      "bg": "sky_grass",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "PESTILENCE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "DISEASE OUTBREAK",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "diseases",
+          "enter_time": 54.22
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, swatting at large mosquitoes, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 53.06
+    },
+    {
+      "narration": "Tree roots tear through roads as the jungle consumes every building.",
+      "visual_prompt": "Thick tree roots cracking a paved city road in Dubai with modern skyscrapers surrounded by uncontrollable jungle growth.",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "CITY COLLAPSE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of Thick tree roots cracking a paved city road in Dubai with modern skyscrapers surrounded by uncontrollable jungle growth, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 62.22
+    },
+    {
+      "narration": "Higher oxygen levels make every small lightning strike turn into fire.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, jumping away from a jungle fire.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "role": "boom",
+      "header_badge": "OXYGEN FIRE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "OXYGEN FIRE",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "fire",
+          "enter_time": 66.98
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, jumping away from a jungle fire, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 65.26
+    },
+    {
+      "narration": "Nature is a perfect balance and removing dust might suffocate the planet.",
+      "visual_prompt": "A split screen showing a dying brown Amazon rainforest next to a thriving green Sahara desert under a clear blue sky.",
+      "bg": "sky_grass",
+      "camera": "parallax_dolly",
+      "role": "turn",
+      "header_badge": "THE TRAP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "NATURE'S BALANCE",
+          "color": "blue",
+          "pos": "top_right",
+          "enter_word": "balance",
+          "enter_time": 68.36
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of A split screen showing a dying brown Amazon rainforest next to a thriving green Sahara desert under a clear blue sky, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 71.54
+    },
+    {
+      "narration": "Could you survive if every desert suddenly turned into a rainforest?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking directly at the camera.",
+      "bg": "sky_sand",
+      "camera": "slam_zoom",
+      "role": "loop",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking directly at the camera, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 76.92
+    }
+  ],
+  "thumb_sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing between a desert and a jungle, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, label, words, photorealistic, semi-realistic, realistic face, skin pores, beard, stubble, mustache, adult man, old man, child, toddler, chibi, blonde hair, brown hair, blue jacket, green shirt, jacket over hoodie, extra heads, cloned boy, two boys, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if every desert turned into a lush jungle?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
