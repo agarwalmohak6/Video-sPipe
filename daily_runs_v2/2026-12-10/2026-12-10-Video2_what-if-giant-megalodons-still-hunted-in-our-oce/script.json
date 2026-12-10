@@ -1,0 +1,418 @@
+{
+  "thumb_headline": [
+    "MEGALODONS",
+    "STILL",
+    "ALIVE?"
+  ],
+  "thumb_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans facing a giant shark mouth underwater.",
+  "title": "What If Megalodons Never Went Extinct?",
+  "description": "The ocean's most terrifying predator might be hiding right beneath your feet. Discover how giant sharks would change our world today. #WhatIfShorts #Megalodon #OceanLife #SciFi #WhatIf",
+  "scenes": [
+    {
+      "narration": "Could a fifty foot predator still be hiding in the dark ocean?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans looking at a massive dark fin.",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking at a massive dark fin, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 0.7
+    },
+    {
+      "narration": "You might feel safe on a cruise ship until you look down.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans gripping a white cruise ship railing.",
+      "bg": "sky_ocean",
+      "camera": "pull_out",
+      "role": "tether",
+      "header_badge": "THE TETHER",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, gripping a white cruise ship railing, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 4.72
+    },
+    {
+      "narration": "Imagine a shark the size of two school buses swimming beneath you.",
+      "visual_prompt": "A massive fifty foot shark silhouette swimming under a small wooden rowing boat in clear blue ocean water.",
+      "bg": "sky_ocean",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "MASSIVE SCALE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of A massive fifty foot shark silhouette swimming under a small wooden rowing boat in clear blue ocean water, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 9.12
+    },
+    {
+      "narration": "These giants would need to eat two thousand pounds of meat daily.",
+      "visual_prompt": "A giant shark mouth with rows of jagged teeth wide open near a school of scared tuna fish.",
+      "bg": "sky_ocean",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "THE HUNGER",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "2,000 LBS DAILY",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "thousand",
+          "enter_time": 11.022155
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of A giant shark mouth with rows of jagged teeth wide open near a school of scared tuna fish, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 12.36
+    },
+    {
+      "narration": "Whale populations would vanish as Megalodons hunt them into total extinction.",
+      "visual_prompt": "A huge megalodon tail splashing the water near a group of fleeing humpback whales in the distance.",
+      "bg": "sky_ocean",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "EXTINCTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of A huge megalodon tail splashing the water near a group of fleeing humpback whales in the distance, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 18.56
+    },
+    {
+      "narration": "Cargo ships would suddenly become targets for these massive hungry territorial beasts.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans on a ship deck.",
+      "bg": "sky_ocean",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "NEW TARGETS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, on a ship deck, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 23.68
+    },
+    {
+      "narration": "Underwater internet cables would snap as monsters bite through everything in sight.",
+      "visual_prompt": "A thick glowing underwater cable being bitten by massive shark jaws in the dark deep sea with bubbles rising.",
+      "bg": "soil_layers",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "TECH BLACKOUT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of A thick glowing underwater cable being bitten by massive shark jaws in the dark deep sea with bubbles rising, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 28.78
+    },
+    {
+      "narration": "Coastal cities would build massive steel walls to protect every local beach.",
+      "visual_prompt": "A high steel fence stretching across a sandy beach with crashing waves and red flags flapping in the wind.",
+      "bg": "sky_sand",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "THE BARRIER",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "SAFETY LEVEL",
+        "from": 100,
+        "to": 5,
+        "suffix": "%",
+        "enter_word": "protect",
+        "enter_time": 32.9
+      },
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of A high steel fence stretching across a sandy beach with crashing waves and red flags flapping in the wind, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 31.32
+    },
+    {
+      "narration": "Scuba diving and surfing would become illegal activities due to the danger.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans holding a surfboard.",
+      "bg": "sky_sand",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "NO SURFING",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, holding a surfboard, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 37.72
+    },
+    {
+      "narration": "Military sonar would constantly pick up signatures of moving island sized shadows.",
+      "visual_prompt": "A radar screen with a bright green light showing a giant triangular shape moving through the deep ocean.",
+      "bg": "tech_grid",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "THE RADAR",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "50 FEET LONG",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "moving",
+          "enter_time": 43.44
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of A radar screen with a bright green light showing a giant triangular shape moving through the deep ocean, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 41.16
+    },
+    {
+      "narration": "Scientists would have to build armored submarines just to study the depths.",
+      "visual_prompt": "A small thick metal submarine with bright lights descending into a dark blue underwater trench.",
+      "bg": "soil_layers",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "THE DEPTHS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of A small thick metal submarine with bright lights descending into a dark blue underwater trench, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 47.56
+    },
+    {
+      "narration": "The entire fishing industry would collapse because no boat is truly safe.",
+      "visual_prompt": "A large wooden fishing boat cracked in half floating in the middle of a choppy ocean under clouds.",
+      "bg": "sky_ocean",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "SEA DANGER",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "BOATS SUNK",
+          "color": "white",
+          "pos": "top_right",
+          "enter_word": "fishing",
+          "enter_time": 50.58
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of A large wooden fishing boat cracked in half floating in the middle of a choppy ocean under clouds, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 51.04
+    },
+    {
+      "narration": "Deep sea ecosystems would shift completely as the apex predator returns home.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans looking through glass.",
+      "bg": "lab_clean",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "APEX RETURN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking through glass, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 56.2
+    },
+    {
+      "narration": "We would lose our dominance over the waves to a prehistoric nightmare.",
+      "visual_prompt": "A wide shot of the dark ocean surface with dozens of massive shark fins cutting through the waves.",
+      "bg": "sky_ocean",
+      "camera": "pan_left",
+      "role": "boom",
+      "header_badge": "HUMANITY LOSES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of A wide shot of the dark ocean surface with dozens of massive shark fins cutting through the waves, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 63.94
+    },
+    {
+      "narration": "Perhaps they are already down there waiting in the freezing midnight zone.",
+      "visual_prompt": "A dark underwater cave where a single giant golden eye slowly opens in the pitch blackness.",
+      "bg": "soil_layers",
+      "camera": "parallax_dolly",
+      "role": "turn",
+      "header_badge": "THE TRUTH",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of A dark underwater cave where a single giant golden eye slowly opens in the pitch blackness, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 67.5
+    },
+    {
+      "narration": "Is it possible that the Megalodon never actually went away?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans staring at the horizon.",
+      "bg": "sky_ocean",
+      "camera": "slam_zoom",
+      "role": "loop",
+      "header_badge": "THE LOOP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, staring at the horizon, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 70.52
+    }
+  ],
+  "thumb_sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, facing a giant shark mouth underwater, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, label, words, photorealistic, semi-realistic, realistic face, skin pores, beard, stubble, mustache, adult man, old man, child, toddler, chibi, blonde hair, brown hair, blue jacket, green shirt, jacket over hoodie, extra heads, cloned boy, two boys, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if giant megalodons still hunted in our oceans?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
