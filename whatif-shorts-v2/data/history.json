@@ -54,6 +54,17 @@
       "description": "The ocean's most terrifying predator might be hiding right beneath your feet. Discover how giant sharks would change our world today. #WhatIfShorts #Megalodon #OceanLife #SciFi #WhatIf",
       "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
       "created_at": "2026-12-10T10:35:47.964111+05:30"
+    },
+    {
+      "file": "2026-12-10-Video3.mp4",
+      "tag": "2026-12-10-Video3",
+      "date": "2026-12-10",
+      "number": 3,
+      "topic": "What if lightning struck nonstop for seven days?",
+      "title": "What If It Never Stopped Lightning?",
+      "description": "The sky screams for seven days straight and the world melts. Could you survive the ultimate electric storm? #WhatIfShorts #Science #Lightning #Survival #Anime",
+      "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
+      "created_at": "2026-12-10T17:19:39.066340+05:30"
     }
   ]
 }

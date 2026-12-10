@@ -1,0 +1,417 @@
+{
+  "thumb_headline": [
+    "7 DAYS",
+    "OF PURE",
+    "LIGHTNING"
+  ],
+  "thumb_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, shielding his eyes as dozens of massive blue lightning bolts strike a city behind him.",
+  "title": "What If It Never Stopped Lightning?",
+  "description": "The sky screams for seven days straight and the world melts. Could you survive the ultimate electric storm? #WhatIfShorts #Science #Lightning #Survival #Anime",
+  "scenes": [
+    {
+      "narration": "Could you survive if the sky never stopped screaming for seven days?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking up at a dark stormy sky.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking up at a dark stormy sky, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 2.28
+    },
+    {
+      "narration": "Look at your phone now because the entire grid is melting down.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, holding a sparking smartphone emitting smoke.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "role": "tether",
+      "header_badge": "THE BLACKOUT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, holding a sparking smartphone emitting smoke, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 5.52
+    },
+    {
+      "narration": "In one hour, every power transformer in your city explodes from the surge.",
+      "visual_prompt": "street view of a suburban neighborhood where a green power transformer on a wooden pole is exploding in a shower of bright sparks.",
+      "bg": "night_city",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "POWER SURGE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "GRID SURGE",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "explodes",
+        "enter_time": 11.5
+      },
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of street view of a suburban neighborhood where a green power transformer on a wooden pole is exploding in a shower of bright sparks, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 9.98
+    },
+    {
+      "narration": "Constant white flashes make it impossible for your eyes to ever adjust.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, covering eyes as white light.",
+      "bg": "night_city",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "BLINDING LIGHT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, covering eyes as white light, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 15.12
+    },
+    {
+      "narration": "Continuous thunder creates a wall of sound that physically shakes your house.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, sitting on a vibrating floor.",
+      "bg": "night_city",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "SHOCKWAVES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, sitting on a vibrating floor, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 18.42
+    },
+    {
+      "narration": "Forest fires ignite everywhere as millions of bolts hit the dry trees.",
+      "visual_prompt": "wide shot of a dense pine forest with multiple trees catching fire from bright blue lightning strikes against a dark grey sky.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "FOREST FIRES",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of wide shot of a dense pine forest with multiple trees catching fire from bright blue lightning strikes against a dark grey sky, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 24.16
+    },
+    {
+      "narration": "You can't run outside because the ground teems with high voltage.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking at electric grass.",
+      "bg": "sky_grass",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "DEADLY GROUND",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking at electric grass, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 31.22
+    },
+    {
+      "narration": "Ozone fills the air, making every single breath smell like burning metal.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, coughing in purple haze.",
+      "bg": "night_city",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "OZONE GAS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "OZONE GAS",
+          "color": "blue",
+          "pos": "top_right",
+          "enter_word": "ozone",
+          "enter_time": 32.06
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, coughing in purple haze, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 36.28
+    },
+    {
+      "narration": "By day three, heat from the strikes begins to boil shallow ponds.",
+      "visual_prompt": "small backyard pond with steam rising from bubbling water as a lightning bolt strikes the center of the dark liquid surface.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "BOILING POINT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of small backyard pond with steam rising from bubbling water as a lightning bolt strikes the center of the dark liquid surface, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 38.88
+    },
+    {
+      "narration": "Nitrogen in the air converts to acid rain, stinging your bare skin.",
+      "visual_prompt": "heavy rain falling on a stone statue, with the stone visibly pitting and smoking as the acidic liquid hits the grey surface.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "ACID RAIN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of heavy rain falling on a stone statue, with the stone visibly pitting and smoking as the acidic liquid hits the grey surface, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 42.16
+    },
+    {
+      "narration": "Global satellites fry as the atmosphere becomes a thick plasma shield.",
+      "visual_prompt": "metallic satellite in space breaking apart as a layer of glowing orange plasma wraps around the round earth below.",
+      "bg": "space_void",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "SPACE SHIELD",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of metallic satellite in space breaking apart as a layer of glowing orange plasma wraps around the round earth below, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 47.72
+    },
+    {
+      "narration": "Buildings crumble when their steel frames heat up and expand too fast.",
+      "visual_prompt": "tall brick building with a red-hot steel frame showing through cracks as the walls begin to buckle and fall down.",
+      "bg": "night_city",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "COLLAPSE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of tall brick building with a red-hot steel frame showing through cracks as the walls begin to buckle and fall down, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 51.88
+    },
+    {
+      "narration": "Glass shards form in the soil as sand melts into jagged tubes.",
+      "visual_prompt": "desert floor where lightning hits sand, forming a jagged, translucent glass tube known as a fulgurite sticking out of the ground.",
+      "bg": "sky_sand",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "GLASS WORLD",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "FULGURITES",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "glass",
+          "enter_time": 55.96
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of desert floor where lightning hits sand, forming a jagged, translucent glass tube known as a fulgurite sticking out of the ground, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 57.72
+    },
+    {
+      "narration": "The planet glows like a neon bulb from the cold of space.",
+      "visual_prompt": "planet earth seen from space, covered in a flickering web of bright white lights that make the continents glow against the dark.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "role": "boom",
+      "header_badge": "NEON PLANET",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "EARTH GLOW",
+        "from": 50,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "neon",
+        "enter_time": 60.12
+      },
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of planet earth seen from space, covered in a flickering web of bright white lights that make the continents glow against the dark, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 61.94
+    },
+    {
+      "narration": "Ironically, this chaos creates massive amounts of fertilizer for the future.",
+      "visual_prompt": "close-up of a tiny green sprout pushing through charred, black soil under a calm grey sky with no rain.",
+      "bg": "soil_layers",
+      "camera": "parallax_dolly",
+      "role": "turn",
+      "header_badge": "THE TURN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of close-up of a tiny green sprout pushing through charred, black soil under a calm grey sky with no rain, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 66.4
+    },
+    {
+      "narration": "Will life recover once the sky finally stops screaming at you?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing in ruined city.",
+      "bg": "night_city",
+      "camera": "slam_zoom",
+      "role": "loop",
+      "header_badge": "THE END?",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing in ruined city, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 71.22
+    }
+  ],
+  "thumb_sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, shielding his eyes as dozens of massive blue lightning bolts strike a city behind him, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, label, words, photorealistic, semi-realistic, realistic face, skin pores, beard, stubble, mustache, adult man, old man, child, toddler, chibi, blonde hair, brown hair, blue jacket, green shirt, jacket over hoodie, extra heads, cloned boy, two boys, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if lightning struck nonstop for seven days?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
