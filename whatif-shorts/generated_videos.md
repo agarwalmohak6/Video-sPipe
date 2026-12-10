@@ -125,3 +125,8 @@
 - **Created:** 2026-12-10T05:00:47.375986+05:30
 - **Description:** The sun rises in the West and deserts turn into jungles! Discover the scientific chaos of a retrograde Earth. #WhatIfShorts #Science #Earth #Space #Nature
 
+## 2026-12-10-Video2.mp4 — What If Gravity Reversed for 10 Seconds?
+- **Topic:** What if gravity reversed for ten seconds?
+- **Created:** 2026-12-10T17:21:31.742346+05:30
+- **Description:** Imagine the entire world falling into the sky! Here is the terrifying science of a gravity flip. #WhatIfShorts #Science #Physics #Space #WhatIf
+

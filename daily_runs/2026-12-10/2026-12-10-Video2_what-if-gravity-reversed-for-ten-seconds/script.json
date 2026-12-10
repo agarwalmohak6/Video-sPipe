@@ -1,0 +1,529 @@
+{
+  "thumb_headline": [
+    "REVERSED",
+    "GRAVITY",
+    "FOR 10S"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating upside down in a blue sky, cars and trees drifting around him.",
+  "title": "What If Gravity Reversed for 10 Seconds?",
+  "description": "Imagine the entire world falling into the sky! Here is the terrifying science of a gravity flip. #WhatIfShorts #Science #Physics #Space #WhatIf",
+  "scenes": [
+    {
+      "narration": "The moment gravity reverses, you are launched toward the sky at nine point eight meters per second.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie flying upwards toward a white ceiling, arms flailing in a sunny living room.",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "particles": "sparks",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "id": "house",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "id": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie flying upwards toward a white ceiling, arms flailing in a sunny living room, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Inside, coffee cups and phones fly upward while the floor becomes the new ceiling.",
+      "visual_prompt": "A white ceramic coffee cup and a black smartphone floating upward toward a ceiling lamp, a brown sofa on the floor below them in a room.",
+      "bg": "city_day",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "LIFT OFF",
+      "props": [
+        {
+          "id": "coffee",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.836667
+        },
+        {
+          "id": "phone",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.836667
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A white ceramic coffee cup and a black smartphone floating upward toward a ceiling lamp, a brown sofa on the floor below them in a room, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Outside, cars and trees rip from the ground and shoot toward the sky.",
+      "visual_prompt": "A blue sedan car and a green leafy tree with exposed brown roots rising into a clear blue sky above a grey asphalt city road.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "TOTAL CHAOS",
+      "props": [
+        {
+          "id": "city_buildings",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 9.238707999999999
+        },
+        {
+          "id": "trees",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 9.238707999999999
+        }
+      ],
+      "pills": [
+        {
+          "text": "ANTI-GRAVITY",
+          "color": "yellow",
+          "pos": "top_right",
+          "enter_word": "rip",
+          "enter_time": 10.64
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A blue sedan car and a green leafy tree with exposed brown roots rising into a clear blue sky above a grey asphalt city road, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "By three seconds, you soar fifty meters high, looking at the rising city.",
+      "visual_prompt": "Cute 2D cartoon guy in an orange hoodie looking down from high in the sky at city buildings that are getting smaller below him in distance.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "ALTITUDE",
+      "props": [
+        {
+          "id": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.812947999999999
+        },
+        {
+          "id": "cloud",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.812947999999999
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "SKY BOUND",
+        "from": 0,
+        "to": 50,
+        "suffix": "%",
+        "enter_word": "fifty",
+        "enter_time": 13.312947999999999
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in an orange hoodie looking down from high in the sky at city buildings that are getting smaller below him in distance, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The atmosphere expands as air molecules lose their grip and drift away.",
+      "visual_prompt": "Small white dots representing air molecules drifting away from a green and blue earth globe into the dark black void of space with tiny stars.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "particles": "stars",
+      "header_badge": "SPACE DRIFT",
+      "props": [
+        {
+          "id": "earth",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 16.819772999999998
+        },
+        {
+          "id": "moon",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 16.819772999999998
+        }
+      ],
+      "pills": [
+        {
+          "text": "NO OXYGEN",
+          "color": "red",
+          "pos": "top_left",
+          "enter_word": "drift",
+          "enter_time": 19.7
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Small white dots representing air molecules drifting away from a green and blue earth globe into the dark black void of space with tiny stars, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Massive ocean waves lift from the seabed, forming giant floating sky blobs.",
+      "visual_prompt": "Large translucent blue blobs of water floating in the air above a sandy beach and a dry, empty ocean floor with rocks and shells.",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "OCEAN RISE",
+      "props": [
+        {
+          "id": "water_pool",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.527006999999998
+        },
+        {
+          "id": "tsunami_wave",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 20.527006999999998
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Large translucent blue blobs of water floating in the air above a sandy beach and a dry, empty ocean floor with rocks and shells, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "At five seconds, you move fifty meters per second toward the clouds.",
+      "visual_prompt": "Cute 2D cartoon guy in an orange hoodie rushing past white fluffy clouds at high speed, looking worried with wide eyes and open mouth.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "SPEEDING UP",
+      "props": [
+        {
+          "id": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 24.664467
+        },
+        {
+          "id": "cloud",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 24.664467
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in an orange hoodie rushing past white fluffy clouds at high speed, looking worried with wide eyes and open mouth, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Loose rocks and soil break away, creating a swirling cloud of dust.",
+      "visual_prompt": "Brown rocks and clumps of dirt floating in a chaotic circle above a grassy field with a deep dark hole in the green center.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": "pollen",
+      "header_badge": "SOIL LOSS",
+      "props": [
+        {
+          "id": "mountain",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.324942999999998
+        },
+        {
+          "id": "trees",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 28.324942999999998
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Brown rocks and clumps of dirt floating in a clear circle above a grassy field with a deep dark hole in the green center, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Buildings buckle as air pressure pushes against walls without gravity for support.",
+      "visual_prompt": "A red brick house with cracks forming in the walls as it tilts upward, windows shattering and glass pieces floating in the air.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "BREAKING POINT",
+      "props": [
+        {
+          "id": "house",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 31.934987999999997
+        },
+        {
+          "id": "city_buildings",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 31.934987999999997
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A red brick house with cracks forming in the walls as it tilts upward, windows shattering and glass pieces floating in the air, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Birds and airplanes struggle as the air they need for lift vanishes.",
+      "visual_prompt": "A white passenger airplane and a small brown sparrow tilted upward, struggling to move in a thin, hazy blue sky with no white clouds.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "NO LIFT",
+      "props": [
+        {
+          "id": "cloud",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 35.900566
+        },
+        {
+          "id": "arrow_flow",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 35.900566
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A white passenger airplane and a small brown sparrow tilted upward, struggling to move in a thin, hazy blue sky with no white clouds, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "At ten seconds, the reverse force stops and standard gravity snaps back.",
+      "visual_prompt": "Cute 2D cartoon guy in an orange hoodie suddenly stopping mid-air in the blue sky, his hair and hoodie strings pointing straight up toward space.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "THE SNAP",
+      "props": [
+        {
+          "id": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 39.164193999999995
+        },
+        {
+          "id": "cloud",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 39.164193999999995
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "SNAP BACK",
+        "from": 100,
+        "to": 0,
+        "suffix": "%",
+        "enter_word": "stops",
+        "enter_time": 40.82
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in an orange hoodie suddenly stopping mid-air in the blue sky, his hair and hoodie strings pointing straight up toward space, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You are now falling from five hundred meters, accelerating toward the ground.",
+      "visual_prompt": "Cute 2D cartoon guy in an orange hoodie falling face-down toward a green forest far below, wind whistling past his ears in the blue sky.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "TERMINAL VELOCITY",
+      "props": [
+        {
+          "id": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 43.277798999999995
+        },
+        {
+          "id": "cloud",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 43.277798999999995
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in an orange hoodie falling face-down toward a green forest far below, wind whistling past his ears in the blue sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Total chaos reigns as millions of tons of rubble crash into streets.",
+      "visual_prompt": "A blue car and chunks of grey concrete falling fast toward a city street, creating a large grey dust cloud on a sidewalk.",
+      "bg": "city_day",
+      "camera": "pull_out",
+      "particles": "sparks",
+      "header_badge": "IMPACT",
+      "props": [
+        {
+          "id": "city_buildings",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 46.99383099999999
+        },
+        {
+          "id": "house",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 46.99383099999999
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A blue car and chunks of grey concrete falling fast toward a city street, creating a large grey dust cloud on a sidewalk, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Earth is a ruin, but gravity finally holds you down again.",
+      "visual_prompt": "Cute 2D cartoon guy in an orange hoodie sitting on the green grass, looking dizzy with small stars around his head and a ruined house.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "SURVIVAL",
+      "props": [
+        {
+          "id": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.533514
+        },
+        {
+          "id": "house",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 50.533514
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in an orange hoodie sitting on the green grass, looking dizzy with small stars around his head and a ruined house, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Gravity keeps us safe. Follow WhatIfShorts for more what ifs.",
+      "visual_prompt": "Cute 2D cartoon guy in an orange hoodie standing on solid ground, pointing at the grass while smiling at the viewer with a big grin.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "THE GLUE",
+      "props": [
+        {
+          "id": "mascot",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 53.7356
+        },
+        {
+          "id": "earth",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 53.7356
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in an orange hoodie standing on solid ground, pointing at the grass while smiling at the viewer with a big grin, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie floating upside down in a blue sky, cars and trees drifting around him, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if gravity reversed for ten seconds?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
