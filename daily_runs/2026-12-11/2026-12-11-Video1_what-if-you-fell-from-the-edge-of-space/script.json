@@ -1,0 +1,523 @@
+{
+  "thumb_headline": [
+    "EDGE OF",
+    "SPACE",
+    "FALL"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie falling backwards from space toward earth, shocked expression, stars above, dark earth below.",
+  "title": "What If You Fell From Space?",
+  "description": "What happens when you jump from the edge of the world? Science gets weird and deadly.\n\n#WhatIfShorts #Space #Science #Physics #SpaceTravel",
+  "scenes": [
+    {
+      "narration": "Falling from the edge of space would freeze your blood and boil your skin instantly.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in an orange hoodie falling through dark space, blue ice crystals on shoulders, steam rising from skin.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "stars",
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "eye": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "ice": "top_left",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in an orange hoodie falling through dark space, blue ice crystals on shoulders, steam rising from skin, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You step out of a balloon thirty nine kilometers above the blue earth into darkness.",
+      "visual_prompt": "Cute 2D cartoon guy in orange hoodie stepping off a small silver metal platform attached to a giant white round balloon high above earth.",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "particles": "stars",
+      "header_badge": "ALTITUDE",
+      "props": [
+        {
+          "earth": "bottom",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.0
+        },
+        {
+          "rocket": "top_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in orange hoodie stepping off a small silver metal platform attached to a giant white round balloon high above earth, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Low air pressure causes your internal gasses to expand and stretch your skin tight.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in an orange hoodie, his facial features and limbs looking extremely swollen, bloated, and puffy.",
+      "bg": "space_void",
+      "camera": "zoom_pulse",
+      "particles": "bubbles",
+      "header_badge": "PRESSURE",
+      "props": [
+        {
+          "oxygen_tank": "right",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 7.920272000000001
+        },
+        {
+          "arrow_flow": "top_mid",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 7.920272000000001
+        }
+      ],
+      "pills": [
+        {
+          "text": "EXPANDING",
+          "color": "yellow",
+          "enter_word": "expand",
+          "enter_time": 10.14
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in an orange hoodie, his facial features and limbs looking extremely swollen, bloated, and puffy, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Without a pressurized suit your blood boils at your own normal body temperature.",
+      "visual_prompt": "Close up of the cartoon guy's arm in the orange hoodie with small red liquid bubbles appearing on the surface of his skin.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": "bubbles",
+      "header_badge": "BOILING",
+      "props": [
+        {
+          "heart": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.000340000000001
+        },
+        {
+          "thermometer": "right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.000340000000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Close up of the cartoon guy's arm in the orange hoodie with small red liquid bubbles appearing on the surface of his skin, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You tumble uncontrollably because there is no air for your limbs to grip or steady.",
+      "visual_prompt": "Cute 2D cartoon guy in orange hoodie spinning head over heels in the black void, arms and legs flailing wildly with no air around.",
+      "bg": "space_void",
+      "camera": "pan_right",
+      "particles": "stars",
+      "header_badge": "TUMBLE",
+      "props": [
+        {
+          "loop_arrow": "center",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 15.717642000000001
+        },
+        {
+          "asteroid": "top_left",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 15.717642000000001
+        }
+      ],
+      "pills": [
+        {
+          "text": "NO CONTROL",
+          "color": "red",
+          "enter_word": "tumble",
+          "enter_time": 15.76
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy in orange hoodie spinning head over heels in the black void, arms and legs flailing wildly with no air around, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Within thirty seconds you accelerate to one thousand three hundred kilometers per hour.",
+      "visual_prompt": "Cartoon guy in orange hoodie falling vertically down very fast, white motion lines streaking past his body against the dark space background.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "SPEED",
+      "props": [
+        {
+          "clock": "top_right",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 19.601406
+        },
+        {
+          "arrow_flow": "bottom",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 19.601406
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "VELOCITY",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "accelerate",
+        "enter_time": 20.68
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cartoon guy in orange hoodie falling vertically down very fast, white motion lines streaking past his body against the dark space background, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You are a human sonic boom screaming through the thin freezing upper atmosphere alone.",
+      "visual_prompt": "Cartoon guy in orange hoodie falling with a white cone-shaped cloud of air forming around his head and shoulders in the sky.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "MACH ONE",
+      "props": [
+        {
+          "lightning": "left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 23.714422
+        },
+        {
+          "speech_bubble": "top_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 23.714422
+        }
+      ],
+      "pills": [
+        {
+          "text": "SONIC BOOM",
+          "color": "white",
+          "enter_word": "boom",
+          "enter_time": 24.52
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cartoon guy in orange hoodie falling with a white cone-shaped cloud of air forming around his head and shoulders in the sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "As you hit thicker air friction turns the cold into a wall of heat.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in an orange hoodie falling into blue sky, air glowing with white friction heat and red sparks.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "particles": "sparks",
+      "header_badge": "FRICTION",
+      "props": [
+        {
+          "fire": "bottom",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 27.589773
+        },
+        {
+          "thermometer": "top_left",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 27.589773
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in an orange hoodie falling into blue sky, air glowing with white friction heat and red sparks, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Air molecules smash against your orange hoodie creating a glowing orange ring of fire.",
+      "visual_prompt": "Close up of the cartoon guy's orange hoodie chest with a circular ring of white hot glowing air and yellow sparks flying away.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": "sparks",
+      "header_badge": "FIRE",
+      "props": [
+        {
+          "atom": "left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 30.734943
+        },
+        {
+          "fire": "right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 30.734943
+        }
+      ],
+      "pills": [
+        {
+          "text": "EXTREME HEAT",
+          "color": "red",
+          "enter_word": "fire",
+          "enter_time": 34.46
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Close up of the cartoon guy's orange hoodie chest with a circular ring of white hot glowing air and yellow sparks flying away, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Extreme gravity pulls blood toward your feet making you black out and lose consciousness.",
+      "visual_prompt": "Cartoon guy in orange hoodie with his eyes closed and head tilted back, falling vertically through the bright blue sky.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "G-FORCE",
+      "props": [
+        {
+          "brain": "top_mid",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 35.065873
+        },
+        {
+          "arrow_flow": "bottom",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 35.065873
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "G-FORCE",
+        "from": 20,
+        "to": 90,
+        "suffix": "G",
+        "enter_word": "gravity",
+        "enter_time": 35.2
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cartoon guy in orange hoodie with his eyes closed and head tilted back, falling vertically through the bright blue sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Eventually the air gets thick enough for your parachute to catch the rushing wind.",
+      "visual_prompt": "Cartoon guy in orange hoodie waking up and pulling a small black handle on a backpack strapped to his shoulders.",
+      "bg": "sky_grass",
+      "camera": "pan_right",
+      "particles": null,
+      "header_badge": "AIR",
+      "props": [
+        {
+          "cloud": "top_left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 39.468617
+        },
+        {
+          "shield": "center",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 39.468617
+        }
+      ],
+      "pills": [
+        {
+          "text": "DENSE AIR",
+          "color": "blue",
+          "enter_word": "thick",
+          "enter_time": 40.32
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Cartoon guy in orange hoodie waking up and pulling a small black handle on a backpack strapped to his shoulders, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The giant white silk canopy snaps open jerking your body upward with violent force.",
+      "visual_prompt": "A large white striped parachute fully inflated above the cartoon guy in the orange hoodie, his body jolting as he hangs from ropes.",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "CHUTE",
+      "props": [
+        {
+          "cloud": "top_right",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 42.918118
+        },
+        {
+          "wavy_rise": "bottom",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 42.918118
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of A large white striped parachute fully inflated above the cartoon guy in the orange hoodie, his body jolting as he hangs from ropes, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "You float toward the green grass as your heart rate finally starts to drop.",
+      "visual_prompt": "Cartoon guy in orange hoodie dangling under a parachute, slowly descending toward a bright green field with a few trees.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "particles": "pollen",
+      "header_badge": "LANDING",
+      "props": [
+        {
+          "trees": "bottom_left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 47.466712
+        },
+        {
+          "heart": "top_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 47.466712
+        }
+      ],
+      "pills": [
+        {
+          "text": "SAFE",
+          "color": "yellow",
+          "enter_word": "float",
+          "enter_time": 47.52
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cartoon guy in orange hoodie dangling under a parachute, slowly descending toward a bright green field with a few trees, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Surviving a fall from space is pure science. Follow WhatIfShorts for more what ifs.",
+      "visual_prompt": "Cartoon guy in orange hoodie standing safely on green grass, waving his hand at the camera, blue sky and white clouds behind him.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "PHYSICS",
+      "props": [
+        {
+          "mascot": "left",
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 51.176463
+        },
+        {
+          "flower": "bottom_right",
+          "type": "mascot",
+          "pos": "left",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 51.176463
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cartoon guy in orange hoodie standing safely on green grass, waving his hand at the camera, blue sky and white clouds behind him, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie falling backwards from space toward earth, shocked expression, stars above, dark earth below, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if you fell from the edge of space?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
