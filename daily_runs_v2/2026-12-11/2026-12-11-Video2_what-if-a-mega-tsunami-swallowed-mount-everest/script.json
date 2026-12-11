@@ -1,0 +1,418 @@
+{
+  "thumb_headline": [
+    "EVEREST",
+    "UNDER",
+    "WATER"
+  ],
+  "thumb_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans facing a massive blue tsunami wave.",
+  "title": "The Mega Tsunami That Swallowed Mount Everest",
+  "description": "What happens if a wave over five miles high hits Earth? The science of the world's biggest tsunami. #WhatIfShorts #Tsunami #MountEverest #Science #Space",
+  "scenes": [
+    {
+      "narration": "How high can water climb before the entire world just vanishes?",
+      "visual_prompt": "a massive vertical wall of dark blue ocean water rising up into the white clouds above a stormy sea",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of a massive vertical wall of dark blue ocean water rising up into the white clouds above a stormy sea, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 3.26
+    },
+    {
+      "narration": "Look right now at Mount Everest, but the ocean is rising behind you.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans standing on snowy Everest peak",
+      "bg": "sky_grass",
+      "camera": "pull_out",
+      "role": "tether",
+      "header_badge": "THE TETHER",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing on snowy Everest peak, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 5.52
+    },
+    {
+      "narration": "Imagine a massive asteroid hitting the sea, launching a wall of water.",
+      "visual_prompt": "a giant round asteroid crashing into a dark blue ocean creating a massive white water explosion and huge ripples",
+      "bg": "sky_ocean",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "THE IMPACT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of a giant round asteroid crashing into a dark blue ocean creating a massive white water explosion and huge ripples, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 12.18
+    },
+    {
+      "narration": "This tsunami isn't fifty feet tall, it's five miles high.",
+      "visual_prompt": "a colossal wave of blue water towering over a city with skyscrapers appearing like tiny toys at its base",
+      "bg": "city_day",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "THE TSUNAMI",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "5 MILES HIGH",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "miles",
+          "enter_time": 16.72
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of a colossal wave of blue water towering over a city with skyscrapers appearing like tiny toys at its base, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 15.62
+    },
+    {
+      "narration": "Coastal cities disappear instantly as the blue wall erases whole continents today.",
+      "visual_prompt": "thousands of gallons of blue water crashing down and destroying a modern city skyline with glass buildings breaking apart",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "EXTINCTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "CITY LOST",
+          "color": "white",
+          "pos": "top_left",
+          "enter_word": "disappear",
+          "enter_time": 18.4
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of thousands of gallons of blue water crashing down and destroying a modern city skyline with glass buildings breaking apart, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 22.5
+    },
+    {
+      "narration": "You'd watch from a high rocky ridge as the entire horizon turns liquid.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans watching a massive wave",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "THE VIEW",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, watching a massive wave, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 26.48
+    },
+    {
+      "narration": "Gravity pulls the ocean up as the surge hits the Himalayan foothills.",
+      "visual_prompt": "powerful ocean currents rushing through rocky Himalayan mountain valleys and flooding the green trees at the base",
+      "bg": "sky_grass",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "THE SURGE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of powerful ocean currents rushing through rocky Himalayan mountain valleys and flooding the green trees at the base, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 31.86
+    },
+    {
+      "narration": "Ancient glaciers shatter and forests are ripped away by the heavy water.",
+      "visual_prompt": "massive white ice glaciers breaking apart and falling into a churning dark blue sea with large splashing waves",
+      "bg": "sky_ocean",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "DESTRUCTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of massive white ice glaciers breaking apart and falling into a churning dark blue sea with large splashing waves, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 33.38
+    },
+    {
+      "narration": "You'd see the highest peaks turn into tiny islands for a second.",
+      "visual_prompt": "several snow capped mountain peaks sticking out of a vast endless ocean under a dark grey cloudy sky",
+      "bg": "sky_ocean",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "FLOODED PEAKS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of several snow capped mountain peaks sticking out of a vast endless ocean under a dark grey cloudy sky, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 37.48
+    },
+    {
+      "narration": "The water rises until Everest's summit disappears under a mile of foam.",
+      "visual_prompt": "the very top of mount everest being covered by a massive crashing wave of blue water and white foam",
+      "bg": "sky_ocean",
+      "camera": "pull_out",
+      "role": "boom",
+      "header_badge": "SUMMIT LOST",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "SUMMIT UNDER",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "summit",
+          "enter_time": 43.3
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of the very top of mount everest being covered by a massive crashing wave of blue water and white foam, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 43.58
+    },
+    {
+      "narration": "Pressure at the bottom of this new ocean would crush steel tanks.",
+      "visual_prompt": "a thick metal storage tank being crushed and crumpled into a ball by the weight of deep blue water",
+      "bg": "sky_ocean",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "EXTREME PRESSURE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "PRESSURE",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "crush",
+        "enter_time": 48.32
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of a thick metal storage tank being crushed and crumpled into a ball by the weight of deep blue water, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 46.72
+    },
+    {
+      "narration": "Breathing becomes impossible as the rising water displaces all the oxygen nearby.",
+      "visual_prompt": "tiny white oxygen bubbles floating upward through dark murky deep blue water toward a distant surface light",
+      "bg": "sky_ocean",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "NO OXYGEN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of tiny white oxygen bubbles floating upward through dark murky deep blue water toward a distant surface light, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 50.42
+    },
+    {
+      "narration": "Every land animal is gone, leaving a world of deep, silent blue.",
+      "visual_prompt": "a calm and endless dark blue ocean with no land or mountains visible under a clear bright sun",
+      "bg": "sky_ocean",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "WATER WORLD",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of a calm and endless dark blue ocean with no land or mountains visible under a clear bright sun, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 57.4
+    },
+    {
+      "narration": "The sun shines on a planet covered in ocean water.",
+      "visual_prompt": "a view of planet earth from outer space completely covered in blue water with no brown continents visible",
+      "bg": "space_void",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "GLOBAL OCEAN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of a view of planet earth from outer space completely covered in blue water with no brown continents visible, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 61.76
+    },
+    {
+      "narration": "Strangely, the weight of the water would crush the mountains downward.",
+      "visual_prompt": "the snowy peak of a mountain sitting silently at the bottom of a dark blue ocean with small fish",
+      "bg": "sky_ocean",
+      "camera": "parallax_dolly",
+      "role": "turn",
+      "header_badge": "THE TWIST",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of the snowy peak of a mountain sitting silently at the bottom of a dark blue ocean with small fish, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 66.36
+    },
+    {
+      "narration": "Could we survive a wave that reaches the edge of space?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans looking at a wave",
+      "bg": "space_void",
+      "camera": "slam_zoom",
+      "role": "loop",
+      "header_badge": "SURVIVAL?",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking at a wave, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 69.02
+    }
+  ],
+  "thumb_sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, facing a massive blue tsunami wave, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, label, words, photorealistic, semi-realistic, realistic face, skin pores, beard, stubble, mustache, adult man, old man, child, toddler, chibi, blonde hair, brown hair, blue jacket, green shirt, jacket over hoodie, extra heads, cloned boy, two boys, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if a mega tsunami swallowed Mount Everest?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
