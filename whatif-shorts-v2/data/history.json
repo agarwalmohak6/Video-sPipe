@@ -87,6 +87,17 @@
       "description": "What happens if a wave over five miles high hits Earth? The science of the world's biggest tsunami. #WhatIfShorts #Tsunami #MountEverest #Science #Space",
       "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
       "created_at": "2026-12-11T06:04:09.362305+05:30"
+    },
+    {
+      "file": "2026-12-11-Video3.mp4",
+      "tag": "2026-12-11-Video3",
+      "date": "2026-12-11",
+      "number": 3,
+      "topic": "What if humans grew giant eagle wings overnight?",
+      "title": "What If Humans Grew Giant Eagle Wings?",
+      "description": "Imagine waking up with a fifteen foot wingspan! Could your body actually handle the flight? #WhatIfShorts #Science #Wings #Anime #Evolution",
+      "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
+      "created_at": "2026-12-11T18:06:11.932195+05:30"
     }
   ]
 }
