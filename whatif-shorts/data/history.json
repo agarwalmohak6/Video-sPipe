@@ -273,6 +273,17 @@
       "description": "What happens when you jump from the edge of the world? Science gets weird and deadly.\n\n#WhatIfShorts #Space #Science #Physics #SpaceTravel",
       "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
       "created_at": "2026-12-11T05:01:09.012432+05:30"
+    },
+    {
+      "file": "2026-12-11-Video2.mp4",
+      "tag": "2026-12-11-Video2",
+      "date": "2026-12-11",
+      "number": 2,
+      "topic": "What if the Sahara Desert froze into solid ice?",
+      "title": "What If the Sahara Desert Froze into Ice?",
+      "description": "Imagine the world's hottest desert turning into a giant block of ice. The global consequences would change Earth forever.\n\n#WhatIfShorts #Science #ClimateChange #Sahara #Space",
+      "model": "kaggle-proxy/google/gemini-3-flash-preview+GPU-VisionQA",
+      "created_at": "2026-12-11T17:29:22.069528+05:30"
     }
   ]
 }

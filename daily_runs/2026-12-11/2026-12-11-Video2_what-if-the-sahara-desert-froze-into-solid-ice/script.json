@@ -1,0 +1,537 @@
+{
+  "thumb_headline": [
+    "SAHARA",
+    "TURNS TO",
+    "SOLID ICE"
+  ],
+  "thumb_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie standing on a massive blue ice glacier covering golden sand dunes.",
+  "title": "What If the Sahara Desert Froze into Ice?",
+  "description": "Imagine the world's hottest desert turning into a giant block of ice. The global consequences would change Earth forever.\n\n#WhatIfShorts #Science #ClimateChange #Sahara #Space",
+  "scenes": [
+    {
+      "narration": "If the huge Sahara Desert froze into solid ice, the entire Earth would freeze.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie standing on frozen sand dunes covered in thick white ice and snow.",
+      "bg": "sky_sand",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "THE HOOK",
+      "props": [
+        {
+          "id": "ice",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        },
+        {
+          "id": "sun",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 0.0
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie standing on frozen sand dunes covered in thick white ice and snow, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Sunlight that heated the sand now bounces off the white ice into outer space.",
+      "visual_prompt": "Bright yellow sun rays hitting a white ice surface and reflecting upwards into a dark star-filled sky above a frozen desert.",
+      "bg": "space_void",
+      "camera": "pan_right",
+      "particles": "stars",
+      "header_badge": "ALBEDO EFFECT",
+      "props": [
+        {
+          "id": "sun",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.335873
+        },
+        {
+          "id": "ice",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 4.335873
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of Bright yellow sun rays hitting a white ice surface and reflecting upwards into a dark star-filled sky above a frozen desert, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Global temperatures drop ten degrees as the planet loses its massive heat absorbing radiator.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie shivering violently while holding a large silver glass thermometer.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "TEN DEGREES",
+      "props": [
+        {
+          "id": "ice",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.041111
+        },
+        {
+          "id": "heart",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 8.041111
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "GLOBAL TEMP",
+        "from": 100,
+        "to": 20,
+        "suffix": "%",
+        "enter_word": "drop",
+        "enter_time": 8.6
+      },
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie shivering violently while holding a large silver glass thermometer, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The air becomes dry and heavy, stopping all rainfall across the northern African continent.",
+      "visual_prompt": "A large stone Sphinx statue covered in frost standing in a dry frozen desert under thick gray clouds with no rain falling.",
+      "bg": "sky_sand",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "ZERO RAIN",
+      "props": [
+        {
+          "id": "cloud",
+          "pos": "top_mid",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.992789000000002
+        },
+        {
+          "id": "ice",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 12.992789000000002
+        }
+      ],
+      "pills": [
+        {
+          "text": "DRY AIR",
+          "color": "yellow",
+          "pos": "top_right",
+          "enter_word": "dry",
+          "enter_time": 13.42
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A large stone Sphinx statue covered in frost standing in a dry frozen desert under thick gray clouds with no rain falling, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Without heat from the desert, the wind patterns feeding the Amazon rainforest completely stop.",
+      "visual_prompt": "Tropical green rainforest trees standing perfectly still next to a wall of solid white ice, with no wind or moving leaves visible.",
+      "bg": "sky_grass",
+      "camera": "push_in",
+      "particles": "pollen",
+      "header_badge": "WIND SHIFT",
+      "props": [
+        {
+          "id": "arrow_flow",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 17.683424000000002
+        },
+        {
+          "id": "trees",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 17.683424000000002
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Tropical green rainforest trees standing perfectly still next to a wall of solid white ice, with no wind or moving leaves visible, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The Amazon dies because it no longer receives nutrient rich dust from Saharan winds.",
+      "visual_prompt": "Brown dead trees with no leaves standing in a dry forest next to a pile of gray dust on the ground.",
+      "bg": "soil_layers",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "AMAZON DIES",
+      "props": [
+        {
+          "id": "stump",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 22.431723
+        },
+        {
+          "id": "arrow_flow",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 22.431723
+        }
+      ],
+      "pills": [
+        {
+          "text": "NO NUTRIENTS",
+          "color": "red",
+          "pos": "top_left",
+          "enter_word": "dust",
+          "enter_time": 25.52
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Brown dead trees with no leaves standing in a dry forest next to a pile of gray dust on the ground, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Atlantic hurricanes vanish, leaving the ocean calm, freezing cold, and dangerously still for life.",
+      "visual_prompt": "A flat blue ocean with large chunks of white ice floating on the surface under a bright clear daytime sky.",
+      "bg": "sky_ocean",
+      "camera": "pan_right",
+      "particles": "bubbles",
+      "header_badge": "STILL SEAS",
+      "props": [
+        {
+          "id": "tsunami_wave",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.992245
+        },
+        {
+          "id": "ice",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 26.992245
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A flat blue ocean with large chunks of white ice floating on the surface under a bright clear daytime sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Cities are buried under massive snowdrifts and thick slabs of permanent blue frozen ice.",
+      "visual_prompt": "A tall stone pyramid partially buried under a massive white snowdrift with thick blue ice covering the surrounding desert ground.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "BURIED",
+      "props": [
+        {
+          "id": "city_buildings",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.432245
+        },
+        {
+          "id": "ice",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 32.432245
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A tall stone pyramid partially buried under a massive white snowdrift with thick blue ice covering the surrounding desert ground, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "The Nile River stops flowing, turning into a solid glacier across the frozen landscape.",
+      "visual_prompt": "A wide winding river made of solid jagged blue ice cutting through a white snowy valley with small rocky hills.",
+      "bg": "sky_sand",
+      "camera": "pan_left",
+      "particles": null,
+      "header_badge": "FROZEN NILE",
+      "props": [
+        {
+          "id": "ice",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.967710000000004
+        },
+        {
+          "id": "mountain",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 36.967710000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of A wide winding river made of solid jagged blue ice cutting through a white snowy valley with small rocky hills, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Millions flee south as the Mediterranean Sea begins to freeze along the northern coast.",
+      "visual_prompt": "A group of cartoon people wearing heavy coats walking across a frozen white beach toward the open blue ocean water.",
+      "bg": "sky_ocean",
+      "camera": "pull_out",
+      "particles": null,
+      "header_badge": "MIGRATION",
+      "props": [
+        {
+          "id": "ice",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 41.364853000000004
+        },
+        {
+          "id": "house",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 41.364853000000004
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of A group of cartoon people wearing heavy coats walking across a frozen white beach toward the open blue ocean water, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Migratory birds drop from the sky, unable to survive the wall of freezing air.",
+      "visual_prompt": "Three small brown birds falling through the air toward a snowy ground while white snowflakes fall from the sky.",
+      "bg": "sky_grass",
+      "camera": "zoom_pulse",
+      "particles": null,
+      "header_badge": "NO ESCAPE",
+      "props": [
+        {
+          "id": "ice",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.705284000000006
+        },
+        {
+          "id": "moon",
+          "pos": "top_right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 45.705284000000006
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D cartoon art of Three small brown birds falling through the air toward a snowy ground while white snowflakes fall from the sky, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "A new global ice age begins, locking the northern hemisphere in a permanent winter.",
+      "visual_prompt": "The planet Earth seen from space with the entire top half covered in a thick layer of white ice and snow.",
+      "bg": "space_void",
+      "camera": "pan_right",
+      "particles": "stars",
+      "header_badge": "ICE AGE",
+      "props": [
+        {
+          "id": "earth",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 49.82666700000001
+        },
+        {
+          "id": "ice",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 49.82666700000001
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of The planet Earth seen from space with the entire top half covered in a thick layer of white ice and snow, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "This frozen desert triggers a total food collapse, ending life as we know it.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking at empty wooden shelves in a grocery store.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "particles": null,
+      "header_badge": "COLLAPSE",
+      "props": [
+        {
+          "id": "phone",
+          "pos": "left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 54.02922900000001
+        },
+        {
+          "id": "money_bill",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 54.02922900000001
+        }
+      ],
+      "pills": [
+        {
+          "text": "FOOD SHORTAGE",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "food",
+          "enter_time": 55.5
+        }
+      ],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie looking at empty wooden shelves in a grocery store, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Earth becomes a white snowball, proving we need the desert\u2019s burning, golden heat.",
+      "visual_prompt": "The spherical planet Earth completely covered in a solid layer of white ice and snow, glowing under the light of a distant yellow sun.",
+      "bg": "space_void",
+      "camera": "pull_out",
+      "particles": "stars",
+      "header_badge": "STAY HOT",
+      "props": [
+        {
+          "id": "sun",
+          "pos": "top_left",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 57.85090700000001
+        },
+        {
+          "id": "mascot",
+          "pos": "bottom",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 57.85090700000001
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "PLANET HEAT",
+        "from": 20,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "heat",
+        "enter_time": 58.26
+      },
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D cartoon art of The spherical planet Earth completely covered in a solid layer of white ice and snow, glowing under the light of a distant yellow sun, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    },
+    {
+      "narration": "Climate shifts are terrifying. Follow WhatIfShorts for more what-ifs.",
+      "visual_prompt": "Cute 2D cartoon guy with messy dark hair in a bright orange hoodie holding a silver smartphone with a colorful screen.",
+      "bg": "tech_grid",
+      "camera": "zoom_pulse",
+      "particles": "sparks",
+      "header_badge": "WHAT IF?",
+      "props": [
+        {
+          "id": "phone",
+          "pos": "center",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 62.085351
+        },
+        {
+          "id": "mascot",
+          "pos": "right",
+          "type": "mascot",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null,
+          "enter_time": 62.085351
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie holding a silver smartphone with a colorful screen, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark"
+    }
+  ],
+  "thumb_sdxl_prompt": "2D cartoon art of Cute 2D cartoon guy with messy dark hair in a bright orange hoodie standing on a massive blue ice glacier covering golden sand dunes, clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded cartoon illustration, bold black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, words, photorealistic, realistic photo, photography, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if the Sahara Desert froze into solid ice?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
