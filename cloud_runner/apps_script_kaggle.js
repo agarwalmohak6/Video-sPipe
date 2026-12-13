@@ -68,8 +68,10 @@ function getKaggleStatus_(kernelSlug) {
     payload: JSON.stringify({ userName: KAGGLE_USER, kernelSlug: kernelSlug }),
     muteHttpExceptions: true,
   });
-  if (resp.getResponseCode() !== 200) return "UNKNOWN";
-  return String(JSON.parse(resp.getContentText()).status || "UNKNOWN").toUpperCase();
+  if (resp.getResponseCode() !== 200) return "NOT_CREATED";
+  const data = JSON.parse(resp.getContentText() || "{}");
+  // Protobuf JSON omits enum default 0 (QUEUED) as an empty object `{}`
+  return String(data.status || "QUEUED").toUpperCase();
 }
 
 function pushKaggleCloudRun_(pipelineKey, topicOverride) {
