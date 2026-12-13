@@ -7,7 +7,7 @@ import urllib.request
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
-WORK_DIR = "/tmp/video_work"
+WORK_DIR = os.environ.get("WHATIF_WORK_DIR") or "/tmp/video_work"
 FONT_DIR = "/tmp/fonts"
 FPS = 30
 

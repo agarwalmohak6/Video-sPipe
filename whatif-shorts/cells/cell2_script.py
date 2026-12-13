@@ -7,7 +7,7 @@ TOPIC = "AUTO"
 ASPECT = "9:16"   # "9:16" (1080x1920 Shorts/Reels) or "16:9" (1920x1080)
 # ================================================================
 
-WORK_DIR = "/tmp/video_work"
+WORK_DIR = os.environ.get("WHATIF_WORK_DIR") or "/tmp/video_work"
 OUT_DIR = "/kaggle/working" if os.path.exists("/kaggle/working") else os.path.abspath("output")
 os.makedirs(WORK_DIR, exist_ok=True)
 os.makedirs(OUT_DIR, exist_ok=True)

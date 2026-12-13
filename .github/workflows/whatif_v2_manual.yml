@@ -16,9 +16,10 @@ on:
         options:
           - "1"
           - "2"
-  schedule:
-    - cron: "41 23 * * *"  # 05:11 IST / 23:41 UTC (daily V2 short #1, staggered after V1)
-    - cron: "19 4 * * *"   # 09:49 IST / 04:19 UTC (daily V2 short #2)
+  # Scheduled crons moved to Google Apps Script -> Kaggle Cloud (works on private repos with 0 GitHub Actions minutes)
+  # schedule:
+  #   - cron: "41 23 * * *"  # 05:11 IST / 23:41 UTC (daily V2 short #1, staggered after V1)
+  #   - cron: "19 4 * * *"   # 09:49 IST / 04:19 UTC (daily V2 short #2)
 
 permissions:
   contents: write
@@ -67,6 +68,7 @@ jobs:
             --always-run
 
       - name: Send Triggered email notification
+        continue-on-error: true
         if: steps.gate.outputs.should_run == 'true'
         env:
           CUSTOM_TOPIC: ${{ inputs.topic }}
@@ -190,6 +192,7 @@ jobs:
           done
 
       - name: Send Completed email notification
+        continue-on-error: true
         if: success() && steps.gate.outputs.should_run == 'true'
         env:
           DRIVE_STATUS: ${{ steps.gdrive.outputs.drive_status }}
@@ -206,6 +209,7 @@ jobs:
             --repo-tree-base "${{ github.server_url }}/${{ github.repository }}/tree/main"
 
       - name: Send Failed email notification
+        continue-on-error: true
         if: failure()
         run: |
           python3 whatif-shorts-v2/cloud_notify.py send-email \

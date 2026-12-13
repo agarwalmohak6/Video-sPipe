@@ -2,7 +2,7 @@ import json, os, subprocess
 import numpy as np
 import soundfile as sf
 
-WORK_DIR = "/tmp/video_work"
+WORK_DIR = os.environ.get("WHATIF_WORK_DIR") or "/tmp/video_work"
 with open(f"{WORK_DIR}/script.json") as f:
     script_data = json.load(f)
 with open(f"{WORK_DIR}/audio_meta.json") as f:

@@ -23,7 +23,7 @@ os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 WORK_DIR = "/tmp/kf_work"
 RAW_DIR = f"{WORK_DIR}/raw"
 os.makedirs(RAW_DIR, exist_ok=True)
-OUT_DIR = "/kaggle/working" if os.path.exists("/kaggle/working") else os.path.abspath("output_kf")
+OUT_DIR = os.environ.get("WHATIF_KF_OUT_DIR") or ("/kaggle/working" if os.path.exists("/kaggle/working") else os.path.abspath("output_kf"))
 os.makedirs(OUT_DIR, exist_ok=True)
 
 for pkg, mod in [
@@ -73,7 +73,10 @@ configure_hf_auth()
 
 
 def find_spec():
-    candidates = [
+    candidates = []
+    if os.environ.get("WHATIF_SPEC_PATH"):
+        candidates.append(os.environ["WHATIF_SPEC_PATH"])
+    candidates += [
         "/kaggle/input/whatif-shorts-v2-spec/episode_spec.json",
         "/kaggle/input/datasets/mohakagarwal15/whatif-shorts-v2-spec/episode_spec.json",
         "/kaggle/input/whatif-shorts-spec/episode_spec.json",

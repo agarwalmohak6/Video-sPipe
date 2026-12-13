@@ -164,11 +164,20 @@ def send_gmail(subject, body, gmail_user, gmail_app_password, recipient=None, sm
     msg["To"] = to_addr
     msg.set_content(body)
 
-    with smtp_cls("smtp.gmail.com", 465, timeout=30) as srv:
-        srv.login(gmail_user, gmail_app_password)
-        srv.send_message(msg)
-    print(f"Email sent -> {to_addr}: {subject}")
-    return True
+    import time as _time
+    for attempt in range(2):
+        try:
+            with smtp_cls("smtp.gmail.com", 465, timeout=30) as srv:
+                srv.login(gmail_user, gmail_app_password)
+                srv.send_message(msg)
+            print(f"Email sent -> {to_addr}: {subject}")
+            return True
+        except Exception as e:
+            if attempt == 0:
+                _time.sleep(2)
+            else:
+                print(f"Email warning (non-fatal): {e}")
+                return False
 
 
 def write_rclone_config(conf_text, out_path):

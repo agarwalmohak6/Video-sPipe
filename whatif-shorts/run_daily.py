@@ -45,7 +45,7 @@ HISTORY_PATH = os.path.join(DATA_DIR, "history.json")
 CATALOG_MD = os.path.join(BASE_DIR, "generated_videos.md")
 DEFAULT_DESKTOP_DIR = "/Users/apple/Desktop/Video'sPipeOutput"
 DESKTOP_OUTPUT_DIR = os.environ.get("WHATIF_OUTPUT_DIR") or DEFAULT_DESKTOP_DIR
-WORK_DIR = "/tmp/video_work"
+WORK_DIR = os.environ.get("WHATIF_WORK_DIR") or "/tmp/video_work"
 KB_AUTH_DIR = "/tmp/kb_daily_auth"
 
 for d in (DATA_DIR, CACHE_DIR, DATASET_DIR, KERNEL_DIR, DESKTOP_OUTPUT_DIR, WORK_DIR, KB_AUTH_DIR):
@@ -473,7 +473,27 @@ def run_local_mps_keyframes(spec_payload, out_dir, cands=2):
     return os.path.join(out_dir, "raw")
 
 
-def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, force_local=False, require_gpu=True, kaggle_only=False):
+def run_inprocess_keyframes(spec_payload, download_dir, env):
+    os.makedirs(download_dir, exist_ok=True)
+    spec_f = os.path.join(download_dir, "episode_spec.json")
+    with open(spec_f, "w") as f:
+        json.dump(spec_payload, f, indent=2)
+    out_kf = os.path.join(download_dir, "kf_out")
+    os.makedirs(out_kf, exist_ok=True)
+    sub_env = {**env, "WHATIF_SPEC_PATH": spec_f, "WHATIF_KF_OUT_DIR": out_kf}
+    print("Running Dual-GPU Keyframe Generator in-process inside Kaggle session...", flush=True)
+    subprocess.run([sys.executable, os.path.join(KERNEL_DIR, "generate_keyframes.py")], env=sub_env, check=True)
+    zpath = os.path.join(out_kf, "keyframes_bundle.zip")
+    if not os.path.exists(zpath):
+        raise FileNotFoundError(f"Missing keyframes_bundle.zip in {out_kf}")
+    extract_dir = os.path.join(download_dir, "raw")
+    os.makedirs(extract_dir, exist_ok=True)
+    with zipfile.ZipFile(zpath, "r") as zf:
+        zf.extractall(extract_dir)
+    return extract_dir
+
+
+def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, force_local=False, require_gpu=True, kaggle_only=False, in_kaggle=False):
     winners_dir = os.path.join(cache_dir, "winners")
     expected_keys = ["hero"] + [f"s{i:02d}" for i in range(len(script_data["scenes"]))]
     if not refresh_kf and all(os.path.exists(os.path.join(winners_dir, f"{k}.jpg")) for k in expected_keys):
@@ -504,7 +524,9 @@ def obtain_keyframes(script_data, cache_dir, env, proxy_cfg, refresh_kf=False, f
     }
 
     kaggle_wait_mins = max(15, int(os.environ.get("WHATIF_KAGGLE_WAIT_MINS", "240") or "240"))
-    if kaggle_only:
+    if in_kaggle:
+        extract_dir = run_inprocess_keyframes(spec_payload, dl_dir, env)
+    elif kaggle_only:
         if not env.get("KAGGLE_API_TOKEN"):
             raise RuntimeError("Kaggle GPU required (--kaggle-only set), but KAGGLE_API_TOKEN is missing.")
         extract_dir = run_kaggle_keyframe_farm(
@@ -570,11 +592,33 @@ def save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_u
     return bundle_dir, sub_name
 
 
+def sync_v1_bundle_to_gdrive(date_str):
+    if os.environ.get("GITHUB_ACTIONS"):
+        return
+    if not shutil.which("rclone"):
+        return
+    day_dir = os.path.join(DAILY_RUNS_DIR, date_str)
+    if not os.path.isdir(day_dir):
+        return
+    try:
+        rem = subprocess.run(["rclone", "listremotes"], capture_output=True, text=True, check=True)
+        remotes = [line.strip().rstrip(":") for line in rem.stdout.splitlines() if line.strip()]
+        if not remotes:
+            return
+        remote = "gdrive" if "gdrive" in remotes else remotes[0]
+        dst = f"{remote}:Video'sPipeOutput/{date_str}"
+        subprocess.run(["rclone", "copy", day_dir, dst, "--transfers=2"], check=True)
+        print(f"Google Drive synced -> {dst}/", flush=True)
+    except Exception as e:
+        print(f"Google Drive local sync skipped ({str(e)[:100]})", flush=True)
+
+
 def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, model_used, created_at):
     _, sub_name = save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
+    sync_v1_bundle_to_gdrive(date_str)
 
     try:
-        subprocess.run(["git", "add", "-A"], cwd=REPO_ROOT, check=True)
+        subprocess.run(["git", "add", DAILY_RUNS_DIR, HISTORY_PATH, CATALOG_MD], cwd=REPO_ROOT, check=True)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT)
         if diff.returncode != 0:
             msg = f"Daily run {date_str}: {video_tag} - {script_data['title']}"
@@ -588,7 +632,7 @@ def publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, m
         print(f"GitHub daily push warning (local files preserved): {e}")
 
 
-def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kaggle_only=False, refresh_kf=False, force_local=False, push_github=True, bundle_only=False):
+def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kaggle_only=False, in_kaggle=False, refresh_kf=False, force_local=False, push_github=True, bundle_only=False):
     hist = load_history()
     used_topics = [v["topic"] for v in hist["videos"]]
     date_str = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")
@@ -640,10 +684,10 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
         require_gpu = True
         force_local = False
 
-    if use_gpu and (kaggle_env.get("KAGGLE_API_TOKEN") or (force_local and not kaggle_only and os.path.exists(MPS_PYTHON))):
+    if use_gpu and (in_kaggle or kaggle_env.get("KAGGLE_API_TOKEN") or (force_local and not kaggle_only and os.path.exists(MPS_PYTHON))):
         sig = hashlib.sha1(json.dumps([s["sdxl_prompt"] for s in script_data["scenes"]]).encode()).hexdigest()[:10]
         ep_cache = os.path.join(CACHE_DIR, f"{slugify(topic)}_{sig}")
-        winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local, require_gpu=require_gpu, kaggle_only=kaggle_only)
+        winners_dir = obtain_keyframes(script_data, ep_cache, kaggle_env, proxy_cfg, refresh_kf=refresh_kf, force_local=force_local, require_gpu=require_gpu, kaggle_only=kaggle_only, in_kaggle=in_kaggle)
         if winners_dir:
             shutil.copytree(winners_dir, kf_work_dir)
             req_files = ["hero.jpg"] + [f"s{idx:02d}.jpg" for idx in range(len(script_data["scenes"]))]
@@ -705,6 +749,7 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
         publish_daily_to_github(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
     elif bundle_only:
         save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_used, created_at)
+        sync_v1_bundle_to_gdrive(date_str)
     return out_path
 
 
@@ -715,6 +760,7 @@ if __name__ == "__main__":
     ap.add_argument("--no-gpu", action="store_true", help="Disable GPU keyframes (use vector fallback)")
     ap.add_argument("--require-gpu", action="store_true", help="Fail instead of falling back to vector shapes if GPU keyframes are unavailable")
     ap.add_argument("--kaggle-only", action="store_true", help="Run keyframe generation strictly on Kaggle GPU (never fallback to local MPS or vectors)")
+    ap.add_argument("--in-kaggle", action="store_true", help="Run keyframes directly in-process inside the current Kaggle GPU session")
     ap.add_argument("--local-gpu", action="store_true", help="Skip Kaggle queue and render directly on Apple M1 MPS")
     ap.add_argument("--refresh-kf", action="store_true", help="Ignore cached keyframes and re-generate on GPU")
     ap.add_argument("--no-push", action="store_true", help="Skip automatic GitHub commit/push and daily bundle")
@@ -728,6 +774,7 @@ if __name__ == "__main__":
                 use_gpu=(not args.no_gpu),
                 require_gpu=(not args.no_gpu),
                 kaggle_only=args.kaggle_only,
+                in_kaggle=args.in_kaggle,
                 refresh_kf=args.refresh_kf,
                 force_local=args.local_gpu,
                 push_github=(not args.no_push and not args.bundle_only),
