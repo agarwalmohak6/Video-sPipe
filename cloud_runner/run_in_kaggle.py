@@ -158,8 +158,24 @@ def setup_rclone_from_secrets(kaggle_token):
                 payload = json.loads(cu.decrypt_text(enc_blob, kaggle_token))
                 conf_text = (payload.get("rclone_conf") or "").strip()
                 if conf_text:
-                    print("[Secrets] Decrypted private rclone configuration.", flush=True)
+                    print("[Secrets] Decrypted mounted private rclone configuration.", flush=True)
                 break
+    if not conf_text and kaggle_token:
+        dl_sec = "/tmp/whatif_sec_dl"
+        shutil.rmtree(dl_sec, ignore_errors=True)
+        os.makedirs(dl_sec, exist_ok=True)
+        env = {**os.environ, "KAGGLE_API_TOKEN": kaggle_token}
+        r = subprocess.run(
+            ["kaggle", "datasets", "download", "-d", "mohakagarwal15/whatif-cloud-secrets", "-p", dl_sec, "--unzip"],
+            env=env, capture_output=True, text=True,
+        )
+        enc_p = os.path.join(dl_sec, "secrets.enc")
+        if r.returncode == 0 and os.path.exists(enc_p):
+            payload = json.loads(cu.decrypt_text(open(enc_p).read().strip(), kaggle_token))
+            conf_text = (payload.get("rclone_conf") or "").strip()
+            if conf_text:
+                print("[Secrets] Fetched & decrypted private rclone configuration via Kaggle API.", flush=True)
+        shutil.rmtree(dl_sec, ignore_errors=True)
     if not conf_text:
         raise RuntimeError("Missing rclone configuration (neither secrets.enc nor RCLONE_GDRIVE_CONF found).")
 

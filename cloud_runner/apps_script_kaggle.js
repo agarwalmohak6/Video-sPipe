@@ -9,19 +9,18 @@
 const OWNER = "agarwalmohak6";
 const REPO = "Video-sPipe";
 const KAGGLE_USER = "mohakagarwal15";
-const SECRETS_DATASET = "mohakagarwal15/whatif-cloud-secrets";
 const TIMEZONE = "Asia/Kolkata";
 
 const PIPELINES = {
   v1: {
-    kernelSlug: "whatifshorts-cloud-v1",
-    title: "WhatIfShorts Cloud V1",
+    kernelSlug: "whatif-cloud-v1-runner",
+    title: "WhatIf Cloud V1 Runner",
     historyPath: "whatif-shorts/data/history.json",
     dailyLimit: 1,
   },
   v2: {
-    kernelSlug: "whatifshorts-cloud-v2",
-    title: "WhatIfShorts Cloud V2",
+    kernelSlug: "whatif-cloud-v2-runner",
+    title: "WhatIf Cloud V2 Runner",
     historyPath: "whatif-shorts-v2/data/history.json",
     dailyLimit: 2,
   },
@@ -116,7 +115,7 @@ function pushKaggleCloudRun_(pipelineKey, topicOverride) {
     enableTpu: false,
     enableInternet: true,
     machineShape: "NvidiaTeslaP100",
-    datasetDataSources: [SECRETS_DATASET],
+    datasetDataSources: [],
   };
 
   const resp = UrlFetchApp.fetch("https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel", {
