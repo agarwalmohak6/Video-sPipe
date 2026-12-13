@@ -1,0 +1,417 @@
+{
+  "thumb_headline": [
+    "FIRE BREATHING",
+    "HUMAN",
+    "DRAGONS?"
+  ],
+  "thumb_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans breathing massive flames, night sky background.",
+  "title": "What If You Could Breathe Fire?",
+  "description": "What happens if humans become living flamethrowers? It is not as cool as you think. #WhatIfShorts #Dragon #Science #Anime #Fire",
+  "scenes": [
+    {
+      "narration": "Could your next sneeze actually burn your entire house down?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans sneezing fire.",
+      "bg": "city_day",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, sneezing fire, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 1.12
+    },
+    {
+      "narration": "Imagine waking up today with a literal furnace inside your chest.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans clutching chest.",
+      "bg": "city_day",
+      "camera": "pull_out",
+      "role": "tether",
+      "header_badge": "THE CHANGE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, clutching chest, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 5.42
+    },
+    {
+      "narration": "Your lungs would need a thick lining of heat resistant scales.",
+      "visual_prompt": "internal view of red scales lining the walls of human lungs.",
+      "bg": "body_interior",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "BIOLOGY",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "HEAT RESISTANCE",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "enter_word": "scales",
+        "enter_time": 9.04
+      },
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of internal view of red scales lining the walls of human lungs, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 10.66
+    },
+    {
+      "narration": "A special gland near your throat would spray flammable liquid methane.",
+      "visual_prompt": "internal view of a biological gland spraying mist inside a throat.",
+      "bg": "body_interior",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "FUEL",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of internal view of a biological gland spraying mist inside a throat, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 14.4
+    },
+    {
+      "narration": "Your teeth would click together to create a tiny electric spark.",
+      "visual_prompt": "close up of white human teeth clicking to create a spark.",
+      "bg": "body_interior",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "IGNITION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of close up of white human teeth clicking to create a spark, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 17.32
+    },
+    {
+      "narration": "Suddenly you are exhaling a massive plume of bright orange flame.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans shooting fire.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "FIREPOWER",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, shooting fire, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 20.66
+    },
+    {
+      "narration": "Every morning coffee is heated by just blowing on the mug.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans heating coffee.",
+      "bg": "city_day",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "UTILITY",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, heating coffee, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 27.46
+    },
+    {
+      "narration": "But your sense of taste would be completely destroyed by heat.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans looking sad.",
+      "bg": "city_day",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "SIDE EFFECT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking sad, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 29.72
+    },
+    {
+      "narration": "Humidity would become a nightmare because wet air snuffs the spark.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans in rain.",
+      "bg": "night_city",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "THE WEAKNESS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, in rain, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 32.58
+    },
+    {
+      "narration": "Public transport becomes impossible as crowds accidentally ignite each other daily.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans on subway.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "DANGER",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, on subway, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 39.14
+    },
+    {
+      "narration": "Gas stations are now the most dangerous places on the planet.",
+      "visual_prompt": "a modern gas station with red warning signs and no fire symbols.",
+      "bg": "city_day",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "NO SMOKING",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "HIGH VOLTAGE",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "dangerous",
+          "enter_time": 43.72
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of a modern gas station with red warning signs and no fire symbols, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 43.72
+    },
+    {
+      "narration": "Your body requires ten thousand calories just to fuel one blast.",
+      "visual_prompt": "a mountain of burgers and pizzas on a wooden table.",
+      "bg": "city_day",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "ENERGY COST",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "CALORIES",
+        "from": 2000,
+        "to": 10000,
+        "suffix": "K",
+        "enter_word": "calories",
+        "enter_time": 47.62
+      },
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of a mountain of burgers and pizzas on a wooden table, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 47.62
+    },
+    {
+      "narration": "You would spend all day eating just to keep your fire.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans eating.",
+      "bg": "city_day",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "LIFESTYLE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, eating, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 51.02
+    },
+    {
+      "narration": "Forests across the globe would vanish within a few single weeks.",
+      "visual_prompt": "a wide view of a dry forest catching fire very quickly.",
+      "bg": "sky_grass",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "ECO-CRISIS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of a wide view of a dry forest catching fire very quickly, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 54.42
+    },
+    {
+      "narration": "Paradoxically your own fire would likely freeze your internal organs.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans shivering.",
+      "bg": "sky_grass",
+      "camera": "parallax_dolly",
+      "role": "turn",
+      "header_badge": "THE TURN",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "ENDOTHERMIC",
+          "color": "blue",
+          "pos": "top_right",
+          "enter_word": "freeze",
+          "enter_time": 58.96
+        }
+      ],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, shivering, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 60.32
+    },
+    {
+      "narration": "Could your next sneeze actually burn your entire house down?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans sneezing.",
+      "bg": "city_day",
+      "camera": "slam_zoom",
+      "role": "loop",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, sneezing, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 62.68
+    }
+  ],
+  "thumb_sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, breathing massive flames, night sky background, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, label, words, photorealistic, semi-realistic, realistic face, skin pores, beard, stubble, mustache, adult man, old man, child, toddler, chibi, blonde hair, brown hair, blue jacket, green shirt, jacket over hoodie, extra heads, cloned boy, two boys, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if humans could breathe fire like dragons?",
+  "aspect": "9:16",
+  "out_dir": "/tmp/repo/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work_cloud/keyframes"
+}
