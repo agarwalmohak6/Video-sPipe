@@ -115,6 +115,7 @@ function pushKaggleCloudRun_(pipelineKey, topicOverride) {
     enableGpu: true,
     enableTpu: false,
     enableInternet: true,
+    machineShape: "NvidiaTeslaP100",
     datasetDataSources: [SECRETS_DATASET],
   };
 
