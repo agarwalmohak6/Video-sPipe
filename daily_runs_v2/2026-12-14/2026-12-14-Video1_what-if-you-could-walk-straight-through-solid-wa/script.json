@@ -1,0 +1,410 @@
+{
+  "thumb_headline": [
+    "WALK THROUGH",
+    "ANY WALL",
+    "GONE WRONG"
+  ],
+  "thumb_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans halfway merged through a brick wall, eyes wide in shock, city backdrop.",
+  "title": "The Danger of Walking Through Walls",
+  "description": "Ever wanted to walk through walls? The physics are actually terrifying. #WhatIf #QuantumTunneling #ScienceShorts #Physics #WhatIfShorts",
+  "scenes": [
+    {
+      "narration": "What if every wall in your house suddenly turned into thin air?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing in a living room, hand touching a semi-transparent wall.",
+      "bg": "night_city",
+      "camera": "push_in",
+      "role": "hook",
+      "header_badge": "THE QUESTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "left",
+          "mood": "shocked",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing in a living room, hand touching a semi-transparent wall, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 1.56
+    },
+    {
+      "narration": "You walk toward your bedroom door and simply pass through solid wood.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, walking effortlessly through a solid brown wooden door.",
+      "bg": "night_city",
+      "camera": "pan_right",
+      "role": "tether",
+      "header_badge": "GHOST MODE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, walking effortlessly through a solid brown wooden door, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 4.88
+    },
+    {
+      "narration": "Atoms stop bumping into others because the electromagnetic force is gone.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking at his hands overlapping with a chair.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "ATOMIC SHIFT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking at his hands overlapping with a chair, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 10.3
+    },
+    {
+      "narration": "Quantum tunneling usually only happens to tiny particles on a subatomic level.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, in a sterile lab with glowing blue computer screens.",
+      "bg": "lab_clean",
+      "camera": "crane_up",
+      "role": "escalate",
+      "header_badge": "QUANTUM PHYSICS",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, in a sterile lab with glowing blue computer screens, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 12.6
+    },
+    {
+      "narration": "You walk through skyscrapers and brick walls like they are made of smoke.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, walking through a massive grey brick skyscraper wall.",
+      "bg": "city_day",
+      "camera": "pan_left",
+      "role": "escalate",
+      "header_badge": "CITY GHOST",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "NO LIMITS",
+          "color": "yellow",
+          "pos": "top_left",
+          "enter_word": "skyscrapers",
+          "enter_time": 18.18
+        }
+      ],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, walking through a massive grey brick skyscraper wall, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 18.18
+    },
+    {
+      "narration": "Gravity still pulls you down but the floor no longer pushes back.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking surprised as his feet sink into green grass.",
+      "bg": "sky_grass",
+      "camera": "parallax_dolly",
+      "role": "escalate",
+      "header_badge": "THE DESCENT",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, looking surprised as his feet sink into green grass, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 24.34
+    },
+    {
+      "narration": "You begin to sink through the carpet and the wooden floorboards beneath.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, waist-deep inside a house floor with carpet edges showing.",
+      "bg": "night_city",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "NO FRICTION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, waist-deep inside a house floor with carpet edges showing, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 28.0
+    },
+    {
+      "narration": "Panic sets in as you realize it's a ghost world.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling through a dark void while looking up in fear.",
+      "bg": "space_void",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "GLOBAL TERROR",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling through a dark void while looking up in fear, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 30.58
+    },
+    {
+      "narration": "You fall through the foundation and into the dark dirt under home.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling through brown soil layers with tree roots above.",
+      "bg": "soil_layers",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "THE DEEP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling through brown soil layers with tree roots above, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 33.36
+    },
+    {
+      "narration": "There is no friction to slow you down as you drop through.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling past glowing orange mineral rocks deep underground.",
+      "bg": "soil_layers",
+      "camera": "push_in",
+      "role": "escalate",
+      "header_badge": "ACCELERATION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "whoosh",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling past glowing orange mineral rocks deep underground, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 38.04
+    },
+    {
+      "narration": "Air cannot enter your lungs because oxygen molecules pass right through you.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, gasping and clutching his neck in a dark space.",
+      "bg": "body_interior",
+      "camera": "pull_out",
+      "role": "escalate",
+      "header_badge": "SUFFOCATION",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, gasping and clutching his neck in a dark space, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 41.22
+    },
+    {
+      "narration": "Light still hits your eyes but you can no longer touch anything.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, reaching for a floating underground boulder that he cannot grab.",
+      "bg": "soil_layers",
+      "camera": "pan_right",
+      "role": "escalate",
+      "header_badge": "NO TOUCH",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, reaching for a floating underground boulder that he cannot grab, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 45.86
+    },
+    {
+      "narration": "You fall toward the core at nine point eight meters per second.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling toward a bright glowing orange pool of magma.",
+      "bg": "soil_layers",
+      "camera": "crane_down",
+      "role": "escalate",
+      "header_badge": "EARTH CORE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": {
+        "label": "VELOCITY",
+        "from": 0,
+        "to": 98,
+        "suffix": "m/s",
+        "enter_word": "meters",
+        "enter_time": 48.84
+      },
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling toward a bright glowing orange pool of magma, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 49.34
+    },
+    {
+      "narration": "Thousands of miles of rock and magma fly past as you fall.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling very fast with white wind motion lines around.",
+      "bg": "soil_layers",
+      "camera": "slam_zoom",
+      "role": "escalate",
+      "header_badge": "THE PLUNGE",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "none",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, falling very fast with white wind motion lines around, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 50.34
+    },
+    {
+      "narration": "You will spend eternity orbiting the center of the earth in darkness.",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, floating calmly in a pitch black void with orange light.",
+      "bg": "space_void",
+      "camera": "push_in",
+      "role": "turn",
+      "header_badge": "THE TRAP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [
+        {
+          "text": "TRAPPED",
+          "color": "red",
+          "pos": "top_right",
+          "enter_word": "eternity",
+          "enter_time": 54.28
+        }
+      ],
+      "meter": null,
+      "sfx": "boom",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, floating calmly in a pitch black void with orange light, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 57.16
+    },
+    {
+      "narration": "What happens when every wall in your house turns into thin air?",
+      "visual_prompt": "same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing in a normal living room looking confused.",
+      "bg": "night_city",
+      "camera": "pull_out",
+      "role": "loop",
+      "header_badge": "THE LOOP",
+      "props": [
+        {
+          "type": "mascot",
+          "pos": "center",
+          "mood": "happy",
+          "motion": "bob",
+          "enter_word": null
+        }
+      ],
+      "pills": [],
+      "meter": null,
+      "sfx": "chime",
+      "sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, standing in a normal living room looking confused, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+      "particles": null,
+      "split_time": 58.72
+    }
+  ],
+  "thumb_sdxl_prompt": "2D anime cartoon illustration of same 18yo 2D cel-shaded anime boy, messy spiky black hair, brown eyes, plain bright orange pullover hoodie, dark grey jeans, halfway merged through a brick wall, eyes wide in shock, city backdrop, clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "art_style": "clean 2D flat cel-shaded anime cartoon illustration, bold clean black ink outlines, vibrant flat colors, uncluttered, no text, no watermark",
+  "neg_prompt": "text, letters, watermark, label, words, photorealistic, semi-realistic, realistic face, skin pores, beard, stubble, mustache, adult man, old man, child, toddler, chibi, blonde hair, brown hair, blue jacket, green shirt, jacket over hoodie, extra heads, cloned boy, two boys, 3d render, cgi, blurry, swirl, vortex, paint splatter, deformed face, extra limbs, mutated hands, ugly, dark mud",
+  "topic": "What if you could walk straight through solid walls?",
+  "aspect": "9:16",
+  "out_dir": "/home/runner/work/Video-sPipe/Video-sPipe/whatif-shorts-v2/output",
+  "keyframes_dir": "/tmp/video_work/keyframes"
+}
