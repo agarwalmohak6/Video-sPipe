@@ -7,12 +7,12 @@ import tempfile
 from PIL import Image, ImageDraw
 
 from episode import COUNT, FPS, LINES, SHOTS, SOURCES, TITLE, frame
-from harbor import coast
 from neural import CACHE, neural_voice
 from preview import encode, evidence
 from review import inspect, preflight, require
 from sound import mix, narration
-from story import GOLD, H, W, caption_end, font, label, logo
+from story import GOLD, caption_end, font
+from covers import install_cover, moon_plan
 
 MOVIE = 'WhatIfShorts-Moon-Pilot.mp4'
 
@@ -34,21 +34,13 @@ def stamp(seconds):
     return f'00:{minutes:02d}:{ms//1000:02d},{ms%1000:03d}'
 
 
-def captions(lines):
+def captions(lines, count=COUNT):
     blocks = []
     for i, line in enumerate(lines):
         for a, b, words, _ in line.cues():
-            b = caption_end(lines, i, b, COUNT)
+            b = caption_end(lines, i, b, count)
             blocks.append(f"{len(blocks)+1}\n{stamp(a)} --> {stamp(b)}\n{' '.join(words)}\n")
     return '\n'.join(blocks)
-
-
-def thumbnail():
-    im = coast(1.93)
-    im.alpha_composite(logo(), (32,76))
-    label(im, (510, 1372), 'DOUBLE THE', 113, 'white', 11)
-    label(im, (510, 1556), 'MOON?', 190, GOLD, 13)
-    return im.convert('RGB')
 
 
 def storyboard(lines):
@@ -94,14 +86,11 @@ def package(output, workers=3, voice_dir=None, assets=CACHE):
                   'script':[{'start':line.start, 'end':round(line.start+line.ends[-1],3),
                              'text':line.text} for line in lines],
                   'shots':[{'from':a,'until_exclusive':b,'action':action} for a,b,action,_ in SHOTS]}
+        report['cover'] = install_cover(moon_plan(), folder, TITLE, SHOTS, pilot=True)
         for name, data in [('script', script), ('review', report)]:
             (folder/f'{name}.json').write_text(json.dumps(data, indent=2)+'\n', encoding='utf-8')
         (folder/'captions.srt').write_text(captions(lines), encoding='utf-8')
-        thumbnail().save(folder/'thumbnail.png')
         storyboard(lines).save(folder/'storyboard_preview.jpg', quality=91)
-        with Image.open(folder/'thumbnail.png') as im:
-            require(im.size == (W,H), 'Bad thumbnail dimensions')
-            im.verify()
         (folder/'README.md').write_text(
             f'# {TITLE}\n\nReview cut · {COUNT/FPS:g} seconds · 1080 × 1920 · 30 fps\n\n'
             f'Voice track — {voice["voice"]}.\n\n'

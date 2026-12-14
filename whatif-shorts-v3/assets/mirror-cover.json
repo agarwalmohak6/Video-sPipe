@@ -1,0 +1,37 @@
+{
+  "episode": "What if your reflection moved first?",
+  "concepts": [
+    {
+      "headline": "IT WAVED FIRST",
+      "shot": 1,
+      "visual": "A boy has his hands tucked away. His smiling reflection raises a hand against the glass.",
+      "promise": "See a reflection act on its own before its owner moves.",
+      "tradeoff": "Both gestures need to stay in the crop. The illuminated palm keeps the difference clear."
+    },
+    {
+      "headline": "TIME RUNS BACKWARDS",
+      "shot": 8,
+      "visual": "A red second hand with a short trail moves against the clock.",
+      "promise": "See time reverse inside the mirror.",
+      "tradeoff": "A still clock needs an extra visual cue and misses the boy's reaction."
+    },
+    {
+      "headline": "TRAPPED INSIDE",
+      "shot": 12,
+      "visual": "One boy waves from the framed glass in an empty room.",
+      "promise": "Learn where the missing boy went.",
+      "tradeoff": "Gives away the final twist before the first tap."
+    }
+  ],
+  "selected": "IT WAVED FIRST",
+  "decision": "The two poses create one clear question. The warm and cool halves separate the boy from the reflection even on a small screen.",
+  "payoff": "The reflection waves first. When the boy answers the tap they trade places, and the boy left behind repeats the wave.",
+  "checked_sha256": "5687bd1f737d572349aa65376be0a36e5f6911f5822933c847c468e387229ba3",
+  "review": {
+    "headline_matches": true,
+    "mobile_readable": true,
+    "face_clear": true,
+    "brand_correct": true,
+    "claim_supported": true
+  }
+}

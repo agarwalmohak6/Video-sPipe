@@ -1,14 +1,8 @@
-# WhatIfShorts V3 — experimental, not approved for production
+# WhatIfShorts V3 · private review cuts
 
-First gate: a 10-second sample from the actual selected animation backend, inspected against both user references. No V2 fallback. No public upload, paid services, or main branch writes.
+The [daily workflow](DAILY.md) covers new topics, the free Michael voice, episode-specific thumbnails and two private Drive deliveries. Use `daily.py` for new stories. The Moon pilot uses `generate.py` and its reviewed cover. The original ten-second sample below is retained for development only.
 
-Pilot: Moon doubles in diameter at constant density and initial separation. Mass increases eightfold; do not imply ocean heights increase eightfold. Use original orange hoodie mascot and existing brand assets only after identity verification.
-
-Required evidence: renderer/model version, commit SHA, asset commercial-use licenses, source claims, actual MP4, shot-level subject motion review, audio/caption review, editorial approval. Automated checks cannot establish monetization eligibility or visual quality.
-
-Stages: GPU feasibility -> actual motion sample -> editorial gate -> full pilot -> multi-topic validation -> rollout approval.
-
-Production remains blocked until all stages pass. No credentials in artifacts. No automatic publication. Preserve V2 unchanged.
+V3 stays on `development/whatif-v3`. Rendering and review are separate from public release. Nothing in the renderer uploads or publishes a Short.
 
 ## Generate one full pilot
 

@@ -1,0 +1,37 @@
+{
+  "episode": "What if the Moon doubled in diameter?",
+  "concepts": [
+    {
+      "headline": "TWICE AS WIDE?",
+      "shot": 1,
+      "visual": "The observer points to the huge Moon. The trawler and lighthouse anchor the harbor below.",
+      "promise": "Show what changes when the Moon doubles in diameter.",
+      "tradeoff": "The scale reads instantly. The boat has to stay visible to hint at the tidal payoff."
+    },
+    {
+      "headline": "HOW HIGH?",
+      "shot": 9,
+      "visual": "The trawler floats by the tide staff under a bright Moon.",
+      "promise": "Find out why a single high-water prediction is impossible.",
+      "tradeoff": "The boat question is strong but the change to the Moon is harder to identify."
+    },
+    {
+      "headline": "SAME MOON, DIFFERENT TIDES?",
+      "shot": 13,
+      "visual": "Compare a single trawler in open water and inside a narrow bay.",
+      "promise": "See how the coastline changes the rise.",
+      "tradeoff": "Two views divide attention at small sizes and give away the final comparison."
+    }
+  ],
+  "selected": "TWICE AS WIDE?",
+  "decision": "One Moon, one pointing gesture and a readable question establish the experiment before playback. The small boat ties the opening to the end.",
+  "payoff": "At the same density and initial separation the Moon has eight times the mass. Local geography affects how far the boat rises.",
+  "checked_sha256": "fb7f9ee86a7ccdc4b3e76f12d8520c872782c8df56721a93bd1300e7a68a6473",
+  "review": {
+    "headline_matches": true,
+    "mobile_readable": true,
+    "face_clear": true,
+    "brand_correct": true,
+    "claim_supported": true
+  }
+}

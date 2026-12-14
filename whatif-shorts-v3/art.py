@@ -145,10 +145,17 @@ def observer(d, t, *, boat_gesture=0.):
     p('M-173 210 C-97 170 -42 214 -29 262 L-74 228 -118 214Z', 'ffc958')
     p('M-213 277 L-165 378 -121 420 -145 370 -27 504 -101 474 -214 615Z', 'b33021')
     p('M-19 382 L-66 338 -17 405 M-28 525 L7 507 -102 543', None, '7c2526', 5)
+    portrait(d, t, lift, shock, breeze)
+    c.restore()
+
+
+def portrait(d, t, lift, shock, breeze, *, tilt=None, smile=False):
+    """Head in local neck coordinates, facing right."""
+    c, p, e = d.c, d.path, d.oval
     # Independent head pitch and blink. Eyeline tracks the growing disc.
     c.save()
     c.translate(0, 14)
-    c.rotate(-.135 - .36*lift + .037*sin(5.6*t))
+    c.rotate(-.135 - .36*lift + .037*sin(5.6*t) if tilt is None else tilt)
     c.translate(0, -14)
     p('M-119 -172 C-75 -296 88 -277 142 -193 L154 -119 145 -97 177 -59 153 -49 145 -20 136 -3 C132 28 119 48 99 45 L18 25 -60 -21 -101 -50Z',
       gradient(50, -186, 134, 26, 'e6875f', 'ffbd88', 'ffdb9d'), INK, 6)
@@ -168,8 +175,11 @@ def observer(d, t, *, boat_gesture=0.):
     c.restore()
     p([(70, -131-17*shock), (102, -141-14*shock), (125, -135-12*shock)], None, '29172b', 7)
     p('M79 -48 L74 -40 M89 -48 L84 -40 M99 -49 L94 -43', None, 'd56c5b', 3)
-    e(132, -8, 12+2*shock, 1.5+shock*10, '712638', INK, 3)
-    if shock > .52:
+    if smile:
+        p('M98 -16 C105 -1 123 1 141 -10', None, '592435', 4.5)
+    else:
+        e(132, -8, 12+2*shock, 1.5+shock*10, '712638', INK, 3)
+    if shock > .52 and not smile:
         e(132, -5, 8, 3*shock, 'fc957b')
     # Wind has a different phase on each tuft.
     w = int(7*breeze)
@@ -183,5 +193,3 @@ def observer(d, t, *, boat_gesture=0.):
     p('M-6 -78 C-29 -116 -68 -87 -49 -52 C-40 -34 -18 -27 -4 -43', 'f19b6d', INK, 5)
     p('M-36 -62 C-42 -88 -14 -85 -16 -57 L-25 -53', None, '92393c', 4)
     c.restore()
-    c.restore()
-

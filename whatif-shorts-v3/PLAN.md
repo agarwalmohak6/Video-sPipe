@@ -1,6 +1,6 @@
 # WhatIfShorts V3 development plan
 
-**Decision pending** · Review the ten-second Moon sample for motion, identity and pacing. Replace the scratch narration before considering an episode for release. All V3 work stays on `development/whatif-v3` until a separate rollout decision.
+The Moon pilot has a reviewed cut. New private episodes follow the [daily workflow](DAILY.md). The original pilot design and review criteria are preserved below. V3 stays on `development/whatif-v3` until a separate rollout decision.
 
 ## 1 · Prove the animation
 

@@ -89,9 +89,9 @@ def narration(directory, script=LINES, duration_s=N/SR):
     return tuple(lines), takes, {'voice':'local takes, rights review pending', 'voice_sha256':hashes}
 
 
-def mix(path, lines, takes, scratch, *, count=COUNT):
+def mix(path, lines, takes, scratch, *, count=COUNT, beats=None, accents=()):
     total = SR * count // FPS
-    full = count != COUNT
+    full = beats is not None or count != COUNT
     rng = np.random.default_rng(358)
     speech, music, fx = [np.zeros(total) for _ in range(3)]
 
@@ -108,7 +108,24 @@ def mix(path, lines, takes, scratch, *, count=COUNT):
     chords = [(110, 164.81, 220, 261.63), (87.31, 130.81, 174.61, 220),
               (130.81, 196, 261.63, 329.63), (98, 146.83, 196, 246.94),
               (110, 164.81, 220, 329.63), (73.42, 146.83, 174.61, 293.66)]
-    if full:
+    if beats is not None:
+        # New episodes use their own shot boundaries and last spoken syllable.
+        finish = count/FPS
+        end_voice = lines[-1].start + lines[-1].ends[-1]
+        if not beats or beats[0] != 0 or end_voice > finish-.80:
+            raise ValueError("Leave room for the closing chord")
+        harmony, hits, washes = [], [], []
+        order = (0, 1, 2, 3, 4, 5, 1, 3)
+        for i, (a, b) in enumerate(zip(beats, [*beats[1:], finish])):
+            for start in np.arange(a, b-.64, 2.45):
+                harmony.append((start, order[len(harmony) % len(order)]))
+            hits.append(a)
+            washes.append((max(0., a-.24), min(1.55, b-a), 810+155*(i%4), .022))
+        harmony.append((max(beats[-1], end_voice-1.27), 2))
+        t = clock(finish-end_voice)
+        add(music, end_voice, .053*np.sin(tau*783.99*t)*np.exp(-4*t)*envelope(t, .02, .18))
+        reveal, ticks = beats[len(beats)//2], [beats[i] for i in (1, 2, 3)]
+    elif full:
         harmony = [(0, 0), (2.43, 1), (5.23, 2), (6.97, 3), (8.30, 1), (10.67, 2),
                    (12.70, 4), (15.32, 5), (17.13, 3), (19.80, 1), (21.81, 2),
                    (23.57, 5), (26.31, 4), (27.80, 1), (30.30, 2), (33.10, 3),
@@ -155,6 +172,15 @@ def mix(path, lines, takes, scratch, *, count=COUNT):
         add(fx, reveal+.057*i, .039*tone)
         if i in (0, 2, 4):
             add(fx, ticks[i//2], .052*tone)
+    # Episode cues are (shot number, offset in seconds, Hz, decay in seconds).
+    for number, offset, hz, decay in accents:
+        start = beats[number-1]+offset
+        if not (1 <= number <= len(beats) and beats[number-1] <= start < (beats+[count/FPS])[number]
+                and 40 <= hz <= 3000 and .015 <= decay <= .8):
+            raise ValueError('Check sound cue timing and pitch')
+        t = clock(decay*5)
+        strike = np.sin(tau*hz*t)+.37*np.sin(tau*hz*2.64*t)+.21*np.sin(tau*hz*4.39*t)
+        add(fx, start, .132*strike*envelope(t,.002,.02)*np.exp(-t/decay))
     # Duck the bed beneath dialogue. Keep some space for encoding overshoot.
     gain = np.ones(total)
     time = np.arange(total)/SR

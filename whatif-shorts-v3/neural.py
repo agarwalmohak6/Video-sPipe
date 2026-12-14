@@ -65,7 +65,11 @@ def synthesize(session, styles, cue):
         raise ValueError('Speech outside the approved trim. Check the voice and timestamps.')
     if not 0 <= (b-a)/24000-cue.ends[-1] <= .075 or np.std(raw[a:b]) < .004:
         raise ValueError('Silent or mistimed neural take')
-    take = resample_poly(raw[a:b].astype(float), SR//24000, 1)
+    return master_take(raw[a:b])
+
+
+def master_take(samples):
+    take = resample_poly(samples.astype(float), SR//24000, 1)
     take = sosfilt(butter(2, 68, 'highpass', fs=SR, output='sos'), take)
     # Preserve pitch and phrasing. Tame the occasional plosive before mixing.
     take = .86*np.tanh(take*(.166/.86/np.std(take)))
