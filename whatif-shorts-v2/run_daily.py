@@ -200,9 +200,23 @@ def generate_script_via_proxy(topic, proxy_cfg):
                 continue
             data = json.loads(m.group(0))
             scenes = data.get("scenes") if isinstance(data, dict) else None
-            if isinstance(scenes, list) and len(scenes) >= 8:
-                return data, f"kaggle-proxy/{model}"
-            print(f"  Proxy {model} skipped: invalid/short scenes (finish={choice.finish_reason})")
+            if isinstance(scenes, list) and 9 <= len(scenes) <= 11:
+                word_count = sum(
+                    len(str(scene.get("narration", "")).split())
+                    for scene in scenes if isinstance(scene, dict)
+                )
+                if 95 <= word_count <= 115:
+                    return data, f"kaggle-proxy/{model}"
+                print(
+                    f"  Proxy {model} skipped: narration has {word_count} words; "
+                    f"target is 95-115 (finish={choice.finish_reason})"
+                )
+            else:
+                print(
+                    f"  Proxy {model} skipped: expected 9-11 scenes, got "
+                    f"{len(scenes) if isinstance(scenes, list) else 'invalid'} "
+                    f"(finish={choice.finish_reason})"
+                )
         except Exception as e:
             print(f"  Proxy {model} skipped: {str(e)[:140]}")
     return None, None
