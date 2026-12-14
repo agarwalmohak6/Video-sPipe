@@ -150,7 +150,30 @@ function pushKaggleCloudRun_(pipelineKey, topicOverride) {
   return true;
 }
 
+// Only remove the two legacy handlers owned by this installation.
+function pauseWhatIfTriggers() {
+  const handlers = ["triggerV1Scheduled", "triggerV2Scheduled"];
+  ScriptApp.getProjectTriggers().forEach((t) => {
+    if (handlers.includes(t.getHandlerFunction())) ScriptApp.deleteTrigger(t);
+  });
+}
+
+function whatIfPaused_() {
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/cloud_runner?ref=main`;
+  const response = UrlFetchApp.fetch(url, {headers: getGitHubHeaders_(), muteHttpExceptions: true});
+  if (response.getResponseCode() !== 200) throw new Error("Cannot verify WhatIf schedule state");
+  const files = JSON.parse(response.getContentText());
+  if (!Array.isArray(files) || !files.some(f => f.name === "run_in_kaggle.py")) {
+    throw new Error("Cannot verify the cloud runner directory");
+  }
+  return files.some(f => f.name === "WHATIF_V1_V2_PAUSED");
+}
+
 function triggerScheduled_(pipelineKey, targetCount) {
+  if (whatIfPaused_()) {
+    Logger.log("WhatIfShorts V1/V2 paused");
+    return;
+  }
   const cfg = PIPELINES[pipelineKey];
   const todayCount = countTodayVideos_(cfg.historyPath);
   if (todayCount >= targetCount) {
@@ -192,7 +215,8 @@ function verifySetup() {
 }
 
 function setupTriggers() {
-  ScriptApp.getProjectTriggers().forEach((t) => ScriptApp.deleteTrigger(t));
+  pauseWhatIfTriggers();
+  if (whatIfPaused_()) return;
   // V1 (1x daily) + catch-up backup
   ScriptApp.newTrigger("triggerV1Scheduled").timeBased().everyDays(1).atHour(4).nearMinute(10).inTimezone(TIMEZONE).create();
   ScriptApp.newTrigger("triggerV1Scheduled").timeBased().everyDays(1).atHour(4).nearMinute(50).inTimezone(TIMEZONE).create();

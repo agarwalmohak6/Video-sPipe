@@ -30,6 +30,8 @@ concurrency:
 
 jobs:
   generate:
+    # Pause V1/V2 without removing their dispatch settings or prior runs.
+    if: ${{ false }}
     name: Generate & Publish V2 Video
     runs-on: ubuntu-latest
     timeout-minutes: 350

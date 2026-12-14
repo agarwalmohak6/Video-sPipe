@@ -326,7 +326,10 @@ def main():
     args = ap.parse_args()
 
     if args.cmd == "should-skip-slot":
-        if args.always_run:
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        if os.path.isfile(os.path.join(root, "cloud_runner", "WHATIF_V1_V2_PAUSED")):
+            should_run, reason = False, "WhatIfShorts V1/V2 paused"
+        elif args.always_run:
             should_run, reason = True, f"Primary cloud schedule active ({args.event})"
         else:
             should_run, reason = check_slot(args.event, args.daily_runs_dir)

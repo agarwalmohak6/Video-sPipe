@@ -35,6 +35,9 @@ from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(BASE_DIR)
+if __name__ == "__main__" and os.path.isfile(os.path.join(REPO_ROOT, "cloud_runner", "WHATIF_V1_V2_PAUSED")):
+    print("WhatIfShorts V1/V2 paused")
+    sys.exit(0)
 DAILY_RUNS_DIR = os.path.join(REPO_ROOT, "daily_runs")
 CELLS_DIR = os.path.join(BASE_DIR, "cells")
 DATA_DIR = os.path.join(BASE_DIR, "data")

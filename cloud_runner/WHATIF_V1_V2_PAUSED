@@ -1,0 +1,13 @@
+WhatIfShorts V1 and V2 generation is paused. This file is a stop switch.
+The GitHub Actions run check, cloud entry point and updated local schedules
+honor it. ANB Hindi and V3 are independent.
+
+The Google Apps Script installed online is a separate copy. In that project
+use pauseWhatIfTriggers() from apps_script_kaggle.js to remove only the V1
+and V2 clocks. An older deployed copy can still wake a Kaggle session, but
+the runner from main exits before generating a short.
+
+To resume only when requested, remove this file, then use setupTriggers()
+in the updated Apps Script project to recreate the six clock entries for
+both pipelines if they were removed. Sync local clones before relying on
+the local pause. Existing renders and episode histories are preserved.

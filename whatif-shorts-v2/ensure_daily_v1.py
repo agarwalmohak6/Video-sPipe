@@ -91,6 +91,9 @@ def sync_v1_bundle_to_gdrive(date_str):
 
 
 def main():
+    if os.path.isfile(os.path.join(REPO_ROOT, "cloud_runner", "WHATIF_V1_V2_PAUSED")):
+        print("WhatIfShorts V1/V2 paused")
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()

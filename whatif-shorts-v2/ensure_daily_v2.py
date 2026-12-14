@@ -109,6 +109,9 @@ def maybe_send_email(stage):
 
 
 def main():
+    if os.path.isfile(os.path.join(REPO_ROOT, "cloud_runner", "WHATIF_V1_V2_PAUSED")):
+        print("WhatIfShorts V1/V2 paused")
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="Ignore daily count gate and run 1 video now")
     args = ap.parse_args()

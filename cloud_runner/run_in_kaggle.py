@@ -15,6 +15,9 @@ import zipfile
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_REPO_ROOT = os.path.dirname(SCRIPT_DIR)
+if __name__ == "__main__" and os.path.isfile(os.path.join(SCRIPT_DIR, "WHATIF_V1_V2_PAUSED")):
+    print("WhatIfShorts V1/V2 paused")
+    sys.exit(0)
 sys.path.insert(0, SCRIPT_DIR)
 import crypto_utils as cu  # noqa: E402
 
