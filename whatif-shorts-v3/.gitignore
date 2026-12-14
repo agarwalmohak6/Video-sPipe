@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.mp4
+*.wav
+*.mp3
+review.json
+.env*
+.venv/
+runs/

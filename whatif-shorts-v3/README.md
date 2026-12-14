@@ -9,3 +9,54 @@ Required evidence: renderer/model version, commit SHA, asset commercial-use lice
 Stages: GPU feasibility -> actual motion sample -> editorial gate -> full pilot -> multi-topic validation -> rollout approval.
 
 Production remains blocked until all stages pass. No credentials in artifacts. No automatic publication. Preserve V2 unchanged.
+
+## Run the development preview
+
+Read the [development plan and shot review](PLAN.md) before deciding whether to continue to a full pilot.
+
+The first implementation is a hand-directed Moon scene rendered by Python, NumPy, Cairo and Pillow on the CPU. It needs no model weights, credentials or uploader. It reads two verified assets from the adjoining V2 assets directory without running V2. The GPU path has not been benchmarked.
+
+Tested with Python 3.13.5, Cairo 1.18.4 and FFmpeg/ffprobe 7.1.6. Install the Python dependencies in an isolated environment. Building Pycairo may require Cairo development headers and pkg-config. The default scratch mix requires the FFmpeg Flite filter with the AWB voice. Encoding requires libx264 and AAC.
+
+From the repository root, run
+
+```sh
+cd whatif-shorts-v3
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 -m unittest -v
+python3 preview.py runs/moon-001 --workers 3
+python3 review.py runs/moon-001/WhatIfShorts-Moon-V3.mp4
+```
+
+Each run needs a fresh output directory. The renderer checks the script timing and asset hashes, renders the action frame by frame, mixes narration with original music and effects, then decodes the encoded file for technical review. It writes a ten-second MP4 and a private `review.json` record. A failed render exits with an error and does not release a preview from the temporary directory. Use fewer workers on memory-constrained systems.
+
+## Replace the scratch voice
+
+For a private local recording, use `python3 preview.py runs/moon-002 --voice-dir /path/to/takes`. Supply five mono 48 kHz PCM16 WAV files named `01.wav` through `05.wav`, one for each line of `story.LINES`, trimmed to the first word. Place `words.json` alongside them. Generate a timing template with
+
+```sh
+python3 -c 'from story import LINES; import json; print(json.dumps([dict(text=l.text, ends=l.ends) for l in LINES], indent=2))'
+```
+
+Replace the example ends with measured word end times in seconds from the beginning of each recording. Keep at most 75 ms after the last word. A drift of over 160 ms on any word calls for retiming the picture. Missing recordings, misaligned metadata and mismatched text cause an error. Listen to the actual takes and check their rights. Metadata alone cannot establish what is said. A replacement narration reuses the authored animation and renders new captions and audio.
+
+## What the checks cover
+
+- 300 decoded frames at 30 fps with matching 10.000-second H.264 and AAC tracks, 1080 × 1920, no unexpected stream offset.
+- Black or flat frames, action-region motion, missing audio, waveform peaks and integrated loudness. The preview mix target is −18 to −12 LUFS with true peak no higher than −1 dBTP.
+- Caption word order, complete scene coverage and source hashes. The report records the Git revision in a clean checkout. Otherwise compare the file hashes with the reviewed revision.
+- A movement threshold can miss incorrect action. It cannot diagnose a wrong character, false claim or an unrelated scene. Every result remains `PREVIEW_ONLY` and `publishable: false`. No code path promotes it to production.
+
+## Science and asset record
+
+| Element | Evidence and limits |
+| --- | --- |
+| Size and mass | For a spherical Moon, mass equals mean density times πD³/6. Doubling D with the same mean density gives 2³ times the mass. See [Mercer University’s density exercise](https://physics.mercer.edu/labs/manuals/manualMECHlab/errorAnalysisDensity/ErrorAnalysis.pdf). The change is hypothetical. |
+| Lunar influence | Keep the initial center-to-center distance fixed. At fixed geometry the Moon’s gravitational acceleration and its difference across Earth scale with lunar mass. This does not multiply the Sun’s contribution. See [NOAA’s treatment of tide-generating force](https://tidesandcurrents.noaa.gov/publications/Understanding_Tides_by_Steacy_finalFINAL11_30.pdf) and [NASA on tides](https://science.nasa.gov/moon/tides/). |
+| Local water levels | [NOAA’s discussion of coastal geometry](https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html) explains why basin shape, depth and other conditions matter. The boat, gauge, animated contours, apparent Moon size and elapsed time are illustrative. No site-specific forecast or orbital evolution is simulated. |
+| Character and artwork | Original vector redraw of the black-haired orange-hoodie observer. The relief, harbor, boat, lights, sky, music and effects are generated from this source. Visual identity and final design still need owner sign-off. No reference footage or reference audio is included. |
+| Watermark and font | The existing logo and Poppins ExtraBold are pinned in `story.HASHES`. The font names SIL Open Font License 1.1 in its metadata. Confirm rights to the channel mark before distribution. |
+| Narration | Local Flite AWB is a temporary timing track only. Replace with approved narration and document recording or service rights for commercial use. |
+
