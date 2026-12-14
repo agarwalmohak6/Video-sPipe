@@ -9,7 +9,6 @@ import numpy as np
 from story import COUNT, FPS, H, W, LINES, SHOTS, verify_assets
 
 SCALE = 6
-DURATION = COUNT / FPS
 
 
 def require(ok, reason):
@@ -17,7 +16,7 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def preflight(lines=None):
+def preflight(lines=None, *, count=COUNT, shots=SHOTS):
     verify_assets()
     lines = LINES if lines is None else lines
     last_end = 0
@@ -27,11 +26,11 @@ def preflight(lines=None):
         require(all(a < b for a, b in zip((0,)+line.ends, line.ends)), 'Bad word order')
         require(0 <= line.split < len(line.ends), 'Invalid caption group')
         last_end = line.start+line.ends[-1]
-    require(last_end <= DURATION, 'Narration exceeds runtime')
-    require([n for a, b, *_ in SHOTS for n in range(a, b)] == list(range(COUNT)), 'Bad shot coverage')
+    require(last_end <= count / FPS, 'Narration exceeds runtime')
+    require([n for a, b, *_ in shots for n in range(a, b)] == list(range(count)), 'Bad shot coverage')
 
 
-def streams(metadata):
+def streams(metadata, count=COUNT):
     video, audio = [[s for s in metadata['streams'] if s['codec_type'] == kind]
                     for kind in ['video', 'audio']]
     require(len(video)==len(audio)==1, 'Expected exactly one video and one audio track')
@@ -42,21 +41,21 @@ def streams(metadata):
             'Unexpected audio encoding')
     require(Fraction(v['avg_frame_rate'])==FPS and Fraction(v['r_frame_rate'])==FPS,
             'Unexpected frame rate')
-    require(int(v['nb_frames'])==COUNT, 'Wrong frame count')
+    require(int(v['nb_frames'])==count, 'Wrong frame count')
     for s in [v, a]:
-        require(abs(float(s['duration'])-DURATION)<.001, 'Wrong stream duration')
+        require(abs(float(s['duration'])-count / FPS)<.001, 'Wrong stream duration')
         require(abs(float(s['start_time']))<.001, 'Audio/video offset')
     return {'duration_s':float(v['duration']), 'frames':int(v['nb_frames']), 'fps':FPS,
             'width':v['width'], 'height':v['height'], 'audio_s':float(a['duration'])}
 
 
-def motion(frames):
+def motion(frames, count=COUNT, shots=SHOTS):
     """Compare luma inside each action area. A heuristic, not a subject classifier."""
-    require(frames.shape==(COUNT, H//SCALE, W//SCALE), 'Wrong decoded shape')
+    require(frames.shape==(count, H//SCALE, W//SCALE), 'Wrong decoded shape')
     require(np.all(frames.mean(axis=(1, 2))>7), 'Black frame')
     require(np.all(frames.std(axis=(1, 2))>5), 'Flat frame')
     result=[]
-    for start, end, action, roi in SHOTS:
+    for start, end, action, roi in shots:
         x1, y1, x2, y2 = (n//SCALE for n in roi)
         region = frames[start:end, y1:y2, x1:x2].astype('int16')
         # A sliding 0.5 s window flags locally frozen action even with changing titles.
@@ -68,8 +67,8 @@ def motion(frames):
     return result
 
 
-def measure_audio(audio, lines=LINES):
-    require(len(audio)>=48000*DURATION, 'Short decoded audio')
+def measure_audio(audio, lines=LINES, count=COUNT):
+    require(len(audio)>=48000*count / FPS, 'Short decoded audio')
     peak = float(np.max(np.abs(audio)))
     require(.04 < peak < .995, 'Missing or clipped audio')
     for line in lines:
@@ -78,17 +77,17 @@ def measure_audio(audio, lines=LINES):
     return round(peak, 4)
 
 
-def inspect(path, lines=LINES):
-    preflight(lines)
+def inspect(path, lines=LINES, *, count=COUNT, shots=SHOTS):
+    preflight(lines, count=count, shots=shots)
     info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', path]))
-    result = streams(info)
+    result = streams(info, count)
     cmd = ['ffmpeg', '-v', 'error', '-xerror', '-i', path]
     data = subprocess.check_output(cmd + ['-an', '-vf', f'scale={W//SCALE}:{H//SCALE}:flags=area',
                                           '-fps_mode', 'passthrough', '-pix_fmt', 'gray', '-f', 'rawvideo', '-'])
     frames = np.frombuffer(data, np.uint8).reshape(-1, H//SCALE, W//SCALE)
-    result['motion'] = motion(frames)
+    result['motion'] = motion(frames, count, shots)
     pcm = subprocess.check_output(cmd+['-vn', '-f', 'f32le', '-'])
-    result['sample_peak'] = measure_audio(np.frombuffer(pcm, dtype='<f4').reshape(-1, 2), lines)
+    result['sample_peak'] = measure_audio(np.frombuffer(pcm, dtype='<f4').reshape(-1, 2), lines, count)
     loud = subprocess.run(['ffmpeg', '-hide_banner', '-i', path, '-af', 'ebur128=peak=true',
                            '-vn', '-f', 'null', '-'], check=True, capture_output=True, text=True).stderr
     summary = loud.rsplit('Summary:', 1)[-1]

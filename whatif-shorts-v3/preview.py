@@ -19,8 +19,8 @@ from sound import mix, narration
 from story import ROOT, COUNT, FPS, W, H, HASHES, frame
 
 
-def draw(index, lines):
-    return frame(index, lines).tobytes()
+def draw(index, lines, painter):
+    return painter(index, lines).tobytes()
 
 
 def evidence(lines, voice):
@@ -40,20 +40,20 @@ def evidence(lines, voice):
                      for line in lines for word, a, b in zip(line.text.split(), (0,)+line.ends, line.ends)]}
 
 
-def encode(movie, audio, workers, lines):
+def encode(movie, audio, workers, lines, *, count=COUNT, painter=frame, crf=16):
     command = ['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-i', audio, '-map', '0:v', '-map', '1:a',
                '-vf', 'scale=out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709',
-               '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '16',
+               '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', str(crf),
                '-threads', '4', '-preset', 'fast', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', movie]
     with mp.get_context('spawn').Pool(workers) as pool, subprocess.Popen(command, stdin=subprocess.PIPE) as enc:
         try:
             # Bounded batches keep the memory footprint independent of video length.
-            for start in range(0, COUNT, 12):
-                for buf in pool.imap(partial(draw, lines=lines), range(start, min(COUNT, start+12))):
+            for start in range(0, count, 12):
+                for buf in pool.imap(partial(draw, lines=lines, painter=painter), range(start, min(count, start+12))):
                     enc.stdin.write(buf)
-                if start%60==0:
-                    print(f'Rendered through frame {start+11}', flush=True)
+                if start % 120 == 0 or start+12 >= count:
+                    print(f'Rendered through frame {min(start+12, count)-1}', flush=True)
         finally:
             enc.stdin.close()
         if enc.wait():

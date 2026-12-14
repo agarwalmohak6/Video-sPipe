@@ -10,6 +10,23 @@ Stages: GPU feasibility -> actual motion sample -> editorial gate -> full pilot 
 
 Production remains blocked until all stages pass. No credentials in artifacts. No automatic publication. Preserve V2 unchanged.
 
+## Generate one full pilot
+
+After installing the dependencies below, run the following from this directory. Each invocation creates one review package. There is no network call, schedule, V2 fallback or publication step.
+
+```sh
+python3 -m unittest -v
+python3 generate.py runs/moon-pilot-001 --workers 4
+```
+
+The full pilot has its own script in `episode.py`, 16 voice cues and 14 shots over exactly 40 seconds. The same review functions check the full 1,200 frames using the pilot's shot regions. The old 300-frame preview remains available separately. The generated directory holds the MP4, thumbnail, storyboard, SRT, script with sources, technical report and reading notes. Copy the completed directory to a private review destination after verifying the output.
+
+To use local recordings, pass `--voice-dir /path/to/takes`. Follow the format below with `episode.LINES` in place of `story.LINES` and files `01.wav` through `16.wav`. The default AWB voice is for draft review only. The illustrated coast and orbit are hypothetical. Human review of the pilot is pending. The ten-second CLI check below is scoped to the sample. To recheck the full MP4 use
+
+```sh
+python3 -c 'from episode import COUNT, LINES, SHOTS; from review import inspect; print(inspect("runs/moon-pilot-001/WhatIfShorts-Moon-Pilot.mp4", LINES, count=COUNT, shots=SHOTS))'
+```
+
 ## Run the development preview
 
 Read the [development plan and shot review](PLAN.md) before deciding whether to continue to a full pilot.

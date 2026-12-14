@@ -80,13 +80,13 @@ def label(im, xy, text, size, color='white', edge=4, glow=False):
                             stroke_width=edge, stroke_fill=DARK)
 
 
-def caption(im, t, lines):
+def caption(im, t, lines, count=COUNT):
     for i, line in enumerate(lines):
         for a, b, words, offsets in line.cues():
             start = 0 if i == 0 and a == line.start else a
             end = b
             if b == line.start + line.ends[-1]:
-                end = COUNT / FPS + .05 if i == len(lines)-1 else min(b+.14, lines[i+1].start)
+                end = count / FPS + .05 if i == len(lines)-1 else min(b+.14, lines[i+1].start)
             if not start <= t+.035 < end:
                 continue
             size = 83
