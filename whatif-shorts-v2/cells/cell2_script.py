@@ -1028,7 +1028,9 @@ def sanitize_script(data, topic):
         if idx == 0 and not any(p["type"] == "mascot" for p in clean_props):
             clean_props.insert(0, {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "bob", "enter_word": None})
             clean_props = clean_props[:4]
-        # Empty overlays are intentional: the generated scene carries the story.
+        # Keep vector fallback populated when GPU art is unavailable.
+        if not clean_props:
+            clean_props = [{"type": "mascot", "pos": "center", "mood": "worried" if s.get("role") in ("hook", "boom", "turn") else "happy", "motion": "bob", "enter_word": None}]
         s["props"] = clean_props
         raw_pills = [pl for pl in _as_list(s.get("pills")) if isinstance(pl, dict) and pl.get("text")]
         s["pills"] = [] if idx in (0, 1) else raw_pills[:1]
