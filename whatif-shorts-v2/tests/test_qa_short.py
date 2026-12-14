@@ -2,7 +2,9 @@ import os
 import struct
 import tempfile
 import unittest
+import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "cells"))
 from qa_short import png_dimensions
 
 
