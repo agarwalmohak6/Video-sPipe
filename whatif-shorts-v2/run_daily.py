@@ -200,9 +200,23 @@ def generate_script_via_proxy(topic, proxy_cfg):
                 continue
             data = json.loads(m.group(0))
             scenes = data.get("scenes") if isinstance(data, dict) else None
-            if isinstance(scenes, list) and len(scenes) >= 8:
-                return data, f"kaggle-proxy/{model}"
-            print(f"  Proxy {model} skipped: invalid/short scenes (finish={choice.finish_reason})")
+            if isinstance(scenes, list) and 9 <= len(scenes) <= 11:
+                word_count = sum(
+                    len(str(scene.get("narration", "")).split())
+                    for scene in scenes if isinstance(scene, dict)
+                )
+                if 95 <= word_count <= 115:
+                    return data, f"kaggle-proxy/{model}"
+                print(
+                    f"  Proxy {model} skipped: narration has {word_count} words; "
+                    f"target is 95-115 (finish={choice.finish_reason})"
+                )
+            else:
+                print(
+                    f"  Proxy {model} skipped: expected 9-11 scenes, got "
+                    f"{len(scenes) if isinstance(scenes, list) else 'invalid'} "
+                    f"(finish={choice.finish_reason})"
+                )
         except Exception as e:
             print(f"  Proxy {model} skipped: {str(e)[:140]}")
     return None, None
@@ -624,7 +638,7 @@ def save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_u
             "-c:a", "aac", "-b:a", "128k", mp4_dst,
         ], check=True)
 
-    for src_name in ("thumbnail.png", "storyboard_preview.jpg"):
+    for src_name in ("thumbnail.png", "storyboard_preview.jpg", "qa_report.json"):
         src_p = os.path.join(script_data["out_dir"], src_name)
         if os.path.exists(src_p):
             shutil.copy2(src_p, os.path.join(bundle_dir, src_name))
@@ -726,17 +740,20 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
         model_used = "studio/script"
 
     if not script_data:
-        for k, v in c2.BUILTIN_SCRIPTS.items():
-            if k.lower().strip("? .") not in {t.lower().strip("? .") for t in used_topics}:
-                topic = k
-                script_data = json.loads(json.dumps(v))
-                model_used = "studio/fallback"
-                break
-
-    if not script_data:
-        raise RuntimeError("Could not generate script from Kaggle Model Proxy or fallback.")
+        raise RuntimeError(
+            "Script generation failed for the selected topic. "
+            "No unrelated built-in script will be substituted. Check Kaggle Model Proxy/API access and retry."
+        )
 
     script_data = c2.sanitize_script(script_data, topic)
+    spoken_words = sum(len(str(s.get("narration", "")).split()) for s in script_data["scenes"])
+    scene_count = len(script_data["scenes"])
+    if not (9 <= scene_count <= 11 and 95 <= spoken_words <= 115):
+        raise RuntimeError(
+            f"Shorts quality gate failed: {scene_count} scenes / {spoken_words} spoken words. "
+            "Required: 9-11 scenes and 95-115 words (about 40-50 seconds). "
+            "No video was rendered; regenerate the script instead of publishing an overlong cut."
+        )
     script_data = audit_prompts_via_proxy(script_data, proxy_cfg)
 
     kf_work_dir = os.path.join(WORK_DIR, "keyframes")
@@ -789,6 +806,18 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
         subprocess.run([sys.executable, os.path.join(CELLS_DIR, cell_name)], check=True)
 
     rendered_mp4 = os.path.join(script_data["out_dir"], "final_whatif_short.mp4")
+    qa_report = os.path.join(script_data["out_dir"], "qa_report.json")
+    qa_cmd = [
+        sys.executable, os.path.join(CELLS_DIR, "qa_short.py"),
+        "--video", rendered_mp4,
+        "--script", os.path.join(WORK_DIR, "script.json"),
+        "--audio-meta", os.path.join(WORK_DIR, "audio_meta.json"),
+        "--thumbnail", os.path.join(script_data["out_dir"], "thumbnail.png"),
+        "--report", qa_report,
+    ]
+    print("Running pre-upload Shorts quality gate...", flush=True)
+    subprocess.run(qa_cmd, check=True)
+    # Only QA-passing exports can be copied into the episode history or pushed.
     shutil.copy2(rendered_mp4, out_path)
 
     for src_name, dst_prefix in [("storyboard_preview.jpg", f"{video_tag}_storyboard.jpg"), ("thumbnail.png", f"{video_tag}_thumbnail.png")]:

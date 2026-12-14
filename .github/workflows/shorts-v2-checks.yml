@@ -1,0 +1,42 @@
+name: WhatIfShorts V2 checks
+
+on:
+  push:
+    branches:
+      - main
+      - growth/shorts-retention-v1
+    paths:
+      - "whatif-shorts-v2/**"
+      - ".github/workflows/shorts-v2-checks.yml"
+  pull_request:
+    paths:
+      - "whatif-shorts-v2/**"
+      - ".github/workflows/shorts-v2-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whatifshorts-v2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-checks:
+    name: Python syntax and QA unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Show runtime
+        run: python --version
+      - name: Compile V2 Python files
+        run: python -m compileall -q whatif-shorts-v2
+      - name: Run QA helper unit tests
+        working-directory: whatif-shorts-v2
+        run: python -m unittest discover -s tests -v
