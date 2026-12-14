@@ -1,0 +1,25 @@
+name: WhatIfShorts V2 checks
+
+on:
+  push:
+    paths:
+      - "whatif-shorts-v2/**"
+      - ".github/workflows/shorts-v2-checks.yml"
+  pull_request:
+    paths:
+      - "whatif-shorts-v2/**"
+      - ".github/workflows/shorts-v2-checks.yml"
+
+jobs:
+  python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile V2 Python files
+        run: python -m compileall -q whatif-shorts-v2
+      - name: Run QA helper tests
+        working-directory: whatif-shorts-v2
+        run: python -m unittest discover -s tests -v
