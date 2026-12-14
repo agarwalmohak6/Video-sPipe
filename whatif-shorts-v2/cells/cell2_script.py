@@ -164,51 +164,55 @@ CAMERA_MODES = [
 ]
 
 SYSTEM_MSG = (
-    "You are an acclaimed YouTube Shorts narrative director for WhatIfShorts. "
-    "Write engaging, natural-paced 75-to-90 second stories (165-190 spoken words total) "
-    "that hook viewers immediately with an unanswered question and personal stakes. "
-    "Write strictly for natural spoken grammar: flowing, conversational sentences with contractions (it's, you'd, doesn't) "
-    "and standard punctuation (periods, commas, question marks ONLY — NEVER insert '...' ellipses mid-sentence!). "
-    "NEVER refer to the hero's clothing in narration (say 'you' or explain the science directly, NEVER 'the guy in the orange hoodie'). "
-    "Every scene MUST pair a concrete, literal 2D anime cartoon visual_prompt with the spoken line (zero abstract metaphors). "
-    "Write ALL numbers as plain English words for text-to-speech."
+    "You are the lead retention editor for WhatIfShorts, a science-first YouTube Shorts channel. "
+    "Create a complete 40-to-50 second story (95-115 spoken words total) with a powerful first-second visual and verbal hook. "
+    "Use direct second-person language, conversational contractions, concrete stakes, escalating cause-and-effect, and one surprising payoff. "
+    "Every sentence must add a new fact, consequence, image, or twist. Remove filler, repeated explanations, generic introductions, and generic subscribe outros. "
+    "Do not invent scientific facts, exact statistics, or certainty: label speculative biology/physics clearly as hypothetical. "
+    "Use natural spoken grammar and punctuation. Spell out numbers for text-to-speech. "
+    "Each scene must have one concrete visual that directly depicts its narration."
 )
 
 
 def build_user_prompt(topic):
-    return f"""Create a 75-to-90 second natural-paced 2D anime cartoon Short script on: {topic!r}
+    return f"""Create a highly engaging 40-to-50 second YouTube Short about: {topic!r}
 
-RETENTION & GRAMMAR PACING RULES (165-190 TOTAL SPOKEN WORDS across 15-16 SCENES):
-- Scene 0 (0-4s STAKES HOOK — 9 to 13 words): Open immediately on an evocative unanswered question or high-stakes shock. NO dry textbook summary!
-- Scene 1 (4-10s PERSONAL TETHER — 11 to 14 words): Pull the viewer's everyday world in using "you / look right now..." plus a sharp twist.
-- Scenes 2-13 (10-72s SIX ESCALATING STAGES — 10 to 13 words per scene): Clear cause-and-effect science using natural complete sentences punctuated properly with periods/commas (NEVER mid-clause '...' ellipses!).
-- Scene 14 (72-80s THE TURN — 10 to 13 words): Surprising scientific irony or twist.
-- Final Scene (80-86s LOOP-BACK CLOSER — 9 to 12 words): Memorable closing line leading naturally back to Scene 0's question.
+RETENTION-FIRST STORY STRUCTURE (95-115 SPOKEN WORDS TOTAL, 9-11 SCENES):
+- Scene 0 (first 0-2 seconds, 4-7 words): Start inside the most surprising moment. No greeting, channel intro, setup, or "imagine if" preamble.
+- Scene 1 (2-6 seconds, 8-11 words): Make the consequence personal to the viewer using "you".
+- Scenes 2-7: Deliver a clear chain of escalating cause -> effect -> bigger consequence. Every scene must add new information; do not restate the premise.
+- Penultimate scene: Reveal the most surprising consequence or scientific twist.
+- Final scene: Close with a short thought-provoking question that loops back to the opening. No generic "follow/subscribe" spoken outro.
+- Keep total narration between 95 and 115 words. Use 9-11 scenes. Aim for 4-6 seconds per scene.
+- Prefer short, punchy sentences that are easy to understand on first listen. No long clauses or dense textbook explanations.
+- Do not claim an outcome is certain when it is speculative. Separate known science from the hypothetical assumption.
 
-CRITICAL HERO & VISUAL_PROMPT RULES:
-- Every scene MUST include a literal, story-exact `visual_prompt` (18-26 concrete words) matching `narration`.
-- Whenever a human/hero appears in `visual_prompt`, ALWAYS start cleanly with: "{HERO_CHAR}" and keep it a consistent full-scene or waist-up 2D anime shot (NO hyper-real close-up faces!).
-- NEVER describe him as "the guy", "a young man", or wearing a different jacket/shirt/hair color. Always plain bright orange pullover hoodie & dark grey jeans.
-- AVOID SDXL traps: NEVER use abstract metaphors ("silver portal", "glowing web"), NEVER include signs, city/brand text, or speech bubbles!
+VISUAL & CHARACTER RULES:
+- Every scene MUST include a literal, story-exact visual_prompt (18-26 concrete words) matching narration.
+- Whenever the hero appears, begin with: "{HERO_CHAR}" and keep the same orange hoodie, dark grey jeans, hair and age.
+- Vary composition and camera movement. Never repeat the same camera move in adjacent scenes.
+- Show a meaningful visual change every scene. Avoid reusing the same mascot pose/background repeatedly.
+- No abstract metaphors, logos, readable text, watermarks, fake UI, or random unrelated props inside generated keyframes.
 
-OUTPUT SCHEMA (ONLY these exact JSON keys):
-- thumb_headline: MUST be a JSON array of 2 or 3 crisp uppercase strings (4-14 chars each), e.g. ["WHAT IF", "GOLD METEORS", "HIT EARTH?"]. NEVER return a single string!
-- thumb_prompt: 20-30 word dramatic, expressive cover art scene featuring {HERO_CHAR} facing clear visual conflict, clean open sky/dark space at top and bottom.
-- title: short viral title under 55 chars.
-- description: 2 punchy curiosity lines + 5 hashtags including #WhatIfShorts.
-- scenes: array of 15-16 scenes, each with:
-  - narration: 9-13 plain spoken words written naturally for the ear (ALL numbers spelled out in English!)
-  - visual_prompt: 18-26 literal, concrete, uncluttered 2D cartoon scene description matching `narration` 1-to-1!
+OUTPUT SCHEMA:
+- thumb_headline: JSON array of 2-3 crisp uppercase strings, each ideally 1-4 words; total headline under 28 characters where possible.
+- thumb_prompt: 20-30 words, one instantly readable central visual conflict, clear hero expression, strong foreground/background separation, open space for headline.
+- title: clear curiosity-driven title under 60 characters. Do not use misleading claims or excessive punctuation.
+- description: two concise curiosity lines and 3-5 relevant hashtags including #WhatIfShorts.
+- scenes: array of 9-11 scenes, each containing:
+  - narration: 7-13 natural spoken words; all numbers spelled out in English.
+  - visual_prompt: 18-26 literal, concrete, uncluttered 2D anime cartoon scene description.
   - bg: one of {sorted(ALLOWED_BGS)}
-  - camera: one of {CAMERA_MODES} (vary every scene — NO two adjacent scenes share the same camera move!)
+  - camera: one of {CAMERA_MODES}; vary adjacent scenes.
   - role: one of ["hook", "tether", "escalate", "boom", "turn", "loop"]
-  - header_badge: 1-3 word uppercase tag (first scene "THE QUESTION", then concise stage tags like "THE SHOCKWAVE", "THE TURN")
-  - props: []
-  - pills: 0 or 1 crisp short pill callout on up to 4 key scenes only ({{"text": "...", "color": "white"|"yellow"|"red"|"blue", "pos": "top_left"|"top_right", "enter_word": "lowercase_spoken_word"}})
-  - meter: optional stat bar {{"label": "...", "from": 0, "to": 100, "suffix": "%", "enter_word": "lowercase_word"}} or null (on 1-2 scenes max, NONE on scene 0 or 1)
+  - header_badge: 1-3 uppercase words.
+  - props: 0-3 relevant props only.
+  - pills: 0 or 1 short callout on at most 3 key scenes.
+  - meter: optional only when a sourced, defensible numeric value is genuinely relevant; otherwise null.
   - sfx: "boom" | "chime" | "whoosh" | "none"
 
-Return ONLY valid raw JSON (no markdown fences)."""
+Return ONLY valid raw JSON. No markdown fences.
+"""
 
 
 # ================================================================
