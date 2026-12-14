@@ -52,16 +52,30 @@ STORIES = [
 ("Losing GPS wouldn't end civilization, but we'd notice its absence.", "Busy city with people navigating using signs and maps")]),
 ]
 
+# Continuity notes describe a single evolving story, not independent posters.
+CONTINUITY = [
+    "Same coastal neighborhood at night; recurring apartment window, waterfront and hill; moon stays enormous.",
+    "Same modern city and nearby park; recurring dinosaur herd; consistent daylight and scale.",
+    "Same skyscraper, stairwell and lobby; recurring residents; consistent architecture.",
+    "Same ring orientation throughout; recurring city and observatory; consistent night lighting.",
+    "Same city and recurring phone user; follow the disruption from street to transport and infrastructure.",
+]
+
 def curated_scripts(hero):
     result = {}
-    for topic, title, headline, beats in STORIES:
+    for story_index, (topic, title, headline, beats) in enumerate(STORIES):
         scenes = []
         for i, (narration, visual) in enumerate(beats):
             if "Orange hoodie hero" in visual:
                 visual = visual.replace("Orange hoodie hero", hero)
+            previous = beats[i-1][1].replace("Orange hoodie hero", hero) if i else "opening action"
+            visual = (visual + ". Continuity: " + CONTINUITY[story_index]
+                      + " Previous shot context: " + previous
+                      + ". Depict the current action only, preserve recurring character design and screen direction; "
+                      "dynamic mid-action pose, clear foreground and background depth, no collage, no text.")
             scenes.append({"narration": narration, "visual_prompt": visual,
                            "role": "hook" if i == 0 else "tether" if i == 1 else "turn" if i == len(beats)-2 else "loop" if i == len(beats)-1 else "escalate",
-                           "header_badge": "THE QUESTION" if i == 0 else "THE TWIST" if i == len(beats)-2 else "WHAT IF",
+                           "header_badge": "",
                            "props": [], "pills": [], "meter": None, "sfx": "none"})
         result[topic] = {"title": title, "description": title + " Explore the hypothetical consequences. #WhatIfShorts #Science #Shorts",
                          "thumb_headline": headline, "thumb_prompt": hero + ", " + beats[0][1] + ", dramatic clear composition",
