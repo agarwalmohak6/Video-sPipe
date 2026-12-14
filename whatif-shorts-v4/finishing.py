@@ -1,0 +1,200 @@
+"""Finish a reviewed picture master, timed Hindi captions and clean audio. No network or upload."""
+from hashlib import file_digest
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+from v4 import FORMATS, PROFILE, digest, read, require, write
+
+HEADER = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Voice,Noto Sans Devanagari,86,&H00FFFFFF,&H00FFFFFF,&H00131315,&H60000000,-1,0,0,0,100,100,0,0,1,5,2,2,80,170,488,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+INPUTS = ("picture.mp4", "sound.wav", "cover.jpg")
+BANNED = re.compile(r"diagram\s+not\s+to\s+scale|not to scale|placeholder|temp text|lorem ipsum|stock footage|watermark|TODO|TBD|shot [0-9]+", re.I)
+
+
+def filehash(path):
+    with path.open("rb") as f:
+        return file_digest(f, "sha256").hexdigest()
+
+
+def stamp(t):
+    cs = round(100*t)
+    return f"{cs//360000}:{cs//6000%60:02}:{cs//100%60:02}.{cs%100:02}"
+
+
+def clean(s):
+    require(isinstance(s, str) and s.strip() and not BANNED.search(s), "Check on-screen words")
+    require(not re.search(r"[{}\\\x00-\x1f]", s), "Plain text only")
+    return s
+
+
+def evidence(ids, p):
+    require(isinstance(ids, list) and ids and set(ids) <= p["claims"].keys(), "Unlinked claim")
+
+
+def timeline(p, edit, duration):
+    low, high = PROFILE["duration_seconds"]
+    require(low <= duration <= high, "Adjust duration")
+    require(edit["digest"] == digest(p), "Edit belongs to another revision")
+    require(edit["voice"].strip() and edit["rights"].strip(), "Document narrator and asset rights")
+    beats = edit["beats"]
+    order = FORMATS[p["format"]]
+    require([b["stage"] for b in beats] == list(order), "Incomplete story arc")
+    require(beats[0]["start"] == 0 and beats[1]["start"] <= 8, "Show the puzzle immediately")
+    starts = [b["start"] for b in beats] + [duration]
+    count, previous, linked = 0, 0, set()
+    lines = [HEADER]
+    for i, b in enumerate(beats):
+        start, end = starts[i:i+2]
+        require(start < end and b["visual"].strip() and b["captions"], "Incomplete beat")
+        require(b["captions"][0]["start"] <= start + 2.5, "Late narration in beat")
+        evidence(b["claims"], p)
+        linked.update(b["claims"])
+        for label in b.get("labels", []):
+            require(len(clean(label).split()) <= 4, "Long label")
+        for cue in b["captions"]:
+            a, z = cue["start"], cue["end"]
+            require(start <= a < z <= end and a >= previous and z-a >= .72, "Check caption timing")
+            require(previous or a <= 1.2, "Late opening")
+            tokens = clean(cue["text"]).split()
+            require(len(tokens) <= 5 and len(cue["text"]) <= 36 and len(tokens)/(z-a) <= 3.7,
+                    "Shorten the caption or allow more reading time")
+            at = cue.get("emphasis")
+            if at is not None:
+                require(type(at) is int and 0 <= at < len(tokens), "Unknown emphasis word")
+                tokens[at] = r"{\c&H0045DFFF&}" + tokens[at] + r"{\r}"
+            lines.append(f"Dialogue: 0,{stamp(a)},{stamp(z)},Voice,,0,0,0,,{' '.join(tokens)}\n")
+            previous = z
+            count += len(tokens)
+    require(set(p["core"]) <= linked, "Missing central evidence")
+    require(set(beats[-2]["claims"]) & set(p["core"]), "Result must answer the question")
+    require(previous <= duration - PROFILE["final_hold_seconds"], "Let the ending breathe")
+    require(count*60/previous <= PROFILE["max_wpm"], "Narration too fast")
+    cover = edit["cover"]
+    evidence(cover["claims"], p)
+    require(set(cover["claims"]) <= linked and cover["frame_reason"].strip(), "Cover must match film")
+    if cover["headline"]:
+        require(len(clean(cover["headline"]).split()) <= 5, "Shorten headline")
+    require(duration - previous <= 3.5, "Excessive tail")
+    return "".join(lines)
+
+
+def run(command, directory):
+    p = subprocess.run(command, cwd=directory, capture_output=True, text=True)
+    require(p.returncode == 0, p.stderr[-1000:] or "Media check failed")
+    return p.stdout
+
+
+def probe(path):
+    return json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-show_format",
+                           "-of", "json", path.name], path.parent))
+
+
+def picture(info, kind):
+    streams = [s for s in info["streams"] if s["codec_type"] == "video"]
+    require(len(streams) == 1, "One picture stream required")
+    s = streams[0]
+    require((s["width"], s["height"]) == (1080, 1920), "Expected 1080 × 1920")
+    require(s.get("sample_aspect_ratio", "1:1") in ("1:1", "N/A"), "Use square pixels")
+    require(all(d.get("rotation", 0) == 0 for d in s.get("side_data_list", [])), "Bake in rotation")
+    if kind == "cover":
+        require(s["codec_name"] == "mjpeg", "Expected JPEG")
+        return
+    require(s["avg_frame_rate"] in ("30/1", "60/1"), "Use 30 or 60 fps")
+    if kind == "final":
+        require(s["codec_name"] == "h264" and s["pix_fmt"] == "yuv420p", "Unexpected final codec")
+    return float(s["duration"])
+
+
+def audio_length(info, codec):
+    streams = [s for s in info["streams"] if s["codec_type"] == "audio"]
+    require(len(streams) == 1 and streams[0]["codec_name"].startswith(codec), "Check audio codec")
+    return float(streams[0]["duration"])
+
+
+def verify_inputs(p, directory):
+    edit = read(directory / "edit.json")
+    for name in INPUTS:
+        require(filehash(directory / name) == edit["hashes"][name], "Changed asset " + name)
+    duration = picture(probe(directory / "picture.mp4"), "input")
+    sound = audio_length(probe(directory / "sound.wav"), "pcm_")
+    require(abs(sound-duration) < .05, "Picture and sound lengths differ")
+    picture(probe(directory / "cover.jpg"), "cover")
+    require((directory / "cover.jpg").stat().st_size < 2_000_000, "Reduce JPEG size")
+    require(all(edit["review"][k] is True for k in
+                ("source_match", "voice_clear", "clean_frames", "phone_cover", "complete_ending")),
+            "Finish editorial review first")
+    return timeline(p, edit, duration), duration
+
+
+def measure(path):
+    raw = run(["ffmpeg", "-nostdin", "-v", "error", "-i", path.name, "-map", "0:a:0",
+               "-af", "ebur128=peak=true:metadata=1,ametadata=print:file=-",
+               "-f", "null", "-"], path.parent)
+    def last(key):
+        return float(re.findall(r"lavfi\.r128\." + key + r"=([^\s]+)", raw)[-1])
+    level, peak = last("I"), last("true_peak")
+    require(math.isfinite(level) and -18 <= level <= -13 and 0 < peak < 1,
+            "Check dialogue loudness or clipping")
+    return {"integrated_lufs": level, "peak_dbtp": round(20*math.log10(peak), 2)}
+
+
+def encode_args(target):
+    return ["ffmpeg", "-nostdin", "-v", "error", "-n", "-i", "picture.mp4", "-i", "sound.wav",
+            "-map", "0:v:0", "-map", "1:a:0", "-map_metadata", "-1", "-vf", "ass=words.ass",
+            "-af", "loudnorm=I=-16:LRA=8:TP=-1.8", "-ar", "48000", "-ac", "2",
+            "-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p", "-crf", "16",
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(target)]
+
+
+def check_output(path, duration):
+    meta = probe(path)
+    seconds = picture(meta, "final")
+    require(abs(seconds-duration) < .05 and abs(seconds-audio_length(meta, "aac")) < .05,
+            "Truncated or unsynchronized export")
+    return {"seconds": seconds, "sha256": filehash(path), **measure(path)}
+
+
+def assemble(p, directory):
+    from v4 import authorized
+    require(directory == authorized(p), "Wrong project")
+    captions, duration = verify_inputs(p, directory)
+    target = directory / "review.mp4"
+    require(not target.exists(), "Review file exists. Preserve the previous revision.")
+    with tempfile.TemporaryDirectory(dir=directory) as tmp:
+        stage = Path(tmp)
+        for name in INPUTS[:2]:
+            (stage / name).symlink_to((directory / name).resolve())
+        (stage / "words.ass").write_text(captions, encoding="utf-8")
+        run(encode_args("review.mp4"), stage)
+        report = check_output(stage / "review.mp4", duration)
+        report["edit_sha256"] = filehash(directory / "edit.json")
+        (stage / "review.mp4").rename(target)
+        (stage / "words.ass").replace(directory / "words.ass")
+        write(directory / "technical.json", report)
+    return report
+
+
+def inspect(p, directory):
+    from v4 import authorized
+    require(directory == authorized(p), "Wrong project")
+    _, duration = verify_inputs(p, directory)
+    report = check_output(directory / "review.mp4", duration)
+    report["edit_sha256"] = filehash(directory / "edit.json")
+    require(report == read(directory / "technical.json"), "Changed review cut or edit")
+    return report

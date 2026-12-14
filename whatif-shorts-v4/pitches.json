@@ -1,0 +1,140 @@
+[
+  {
+    "id": "pamban",
+    "genre": "Indian engineering",
+    "format": "mechanism",
+    "subject": "New Pamban railway bridge",
+    "question": "पंबन पुल पर जब पटरी 17 मीटर ऊपर उठती है, तो नीचे क्या जाता है?",
+    "lead": "How do you lift a railway line for a ship?",
+    "visual": "Frame the ship through the gap from water level. Keep one tower fixed in view as the middle section rises.",
+    "reveal": "The central section can rise 17 metres. As it goes up, counterweights inside the towers move down. Cables link the two movements.",
+    "close": "Return to the same waterline after the vessel clears. The track settles back into one continuous line.",
+    "why": "A cutaway shows how the weights help the motors lift the deck.",
+    "avoid": "Keep the train off the moving section. Label 17 m as vertical travel. Omit span length because Railways gives 72.5 m for the lift span and the designer gives 75.7 m for the movable deck. These could be different measurements.",
+    "sources": {
+      "rail": ["primary", "Ministry of Railways", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2119836&lang=1&reg=3", "7 April 2025 · From Legacy to Modernity, paragraph on the central section"],
+      "design": ["primary", "TYPSA design team", "https://www.typsa.com/en/new-vertical-lift-bridge-at-pamban-island-in-india/", "Historic bridge, tower drive, counterweights and 17 m manoeuvre"],
+      "press": ["reporting", "The Indian Express", "https://indianexpress.com/article/explained/new-pamban-bridge-1964-cyclone-9920845/lite/", "Old bridge double-leaf section and comparison of new lift"]
+    },
+    "claims": {
+      "lift": ["The new Pamban rail bridge in Tamil Nadu can raise its central section up to 17 metres to let larger vessels through.", "rail", "design", "press"],
+      "balance": ["Cables running over wheels connect the deck to counterweights inside the towers. The weights balance much of the load, reducing the work required of the motors.", "design"],
+      "old": ["The old bridge opened in two rolling leaves. The new moving section rises vertically as a unit.", "design", "press"]
+    },
+    "core": ["lift", "balance"]
+  },
+  {
+    "id": "chandrayaan",
+    "genre": "Space mystery",
+    "format": "reconstruction",
+    "subject": "Chandrayaan-1 after radio contact ended",
+    "question": "चंद्रयान-1 से संपर्क टूट गया था। फिर करीब सात साल बाद वो मिला कैसे?",
+    "lead": "How did scientists find a silent Chandrayaan-1?",
+    "visual": "Put 2009 and 2016 on the same view of the Moon. A silent orbiter crosses the same point twice.",
+    "reveal": "The spacecraft never had to answer. Two radar echoes arrived about one orbit apart, and follow-up observations confirmed the identification.",
+    "close": "Pair the two crossings in one view. The predicted return and the second echo line up.",
+    "why": "The viewer can predict when the silent spacecraft will pass again.",
+    "avoid": "Use the exact years or nearly seven years. The observation was in July 2016, the announcement in March 2017. Keep the radio silent. No invented revival or live telemetry.",
+    "sources": {
+      "isro": ["primary", "ISRO", "https://www.isro.gov.in/ISRO_EN/Chandrayaan_1.html", "Mission summary, final sentence"],
+      "jpl": ["primary", "NASA JPL", "https://www.jpl.nasa.gov/news/new-nasa-radar-technique-finds-lost-lunar-spacecraft/", "9 March 2017 · 2 July observations, timing and follow-up"]
+    },
+    "claims": {
+      "loss": ["ISRO ended the Chandrayaan-1 mission after losing communication on 29 August 2009.", "isro", "jpl"],
+      "echo": ["On 2 July 2016, researchers observed two crossings in four hours. Their spacing matched one expected lunar orbit of Chandrayaan-1.", "jpl"],
+      "confirm": ["JPL used reflected radio waves and follow-up observations to locate the spacecraft in lunar orbit.", "jpl"]
+    },
+    "core": ["loss", "echo", "confirm"]
+  },
+  {
+    "id": "wheat",
+    "genre": "Trade geography",
+    "format": "map",
+    "subject": "The 2017 wheat shipment to Afghanistan",
+    "question": "अफ़ग़ानिस्तान में समंदर नहीं है। फिर गेहूँ जहाज़ से कैसे पहुँचा?",
+    "lead": "Where did a ship carrying wheat to landlocked Afghanistan stop?",
+    "visual": "Keep a single sack of wheat in focus as the coast comes into view. Let the viewer guess where it changes vehicles.",
+    "reveal": "The ship stopped in Iran. Trucks completed the trip to Afghanistan, and the wheat was welcomed in Zaranj.",
+    "close": "Pull back to show both legs at once. The coast is where the mode of transport changes.",
+    "why": "A single sack connects the map to an everyday object.",
+    "avoid": "Mark the route as illustrative in the source notes. Avoid tonnage, present-day claims, claims of political intent or an invented exact road trace. Never draw a ship inland.",
+    "sources": {
+      "embassy": ["primary", "Indian Embassy in Tehran", "https://www.indianembassytehran.gov.in/eoithr_listview/MzY5", "1 November 2017 · first consignment at Chabahar"],
+      "news": ["reporting", "RFE/RL", "https://www.rferl.org/a/iran-afghanistan-india-trade-chabahar-port/28848517.html", "11 November 2017 · transfer to trucks and Zaranj ceremony"],
+      "record": ["primary", "Indian delegation at the UN", "https://documents.un.org/api/symbol/access?l=en&s=A%2F72%2FPV.56&t=pdf#page=13", "A/72/PV.56, page 13 · India's statement, same government as embassy"]
+    },
+    "claims": {
+      "destination": ["Afghanistan is landlocked.", "record", "news"],
+      "ship": ["The shipment left Kandla in India on 29 October 2017 and reached Chabahar in Iran on 1 November.", "embassy", "news"],
+      "road": ["The wheat was transferred to trucks for the road leg to Nimroz. A reception took place in Zaranj on 11 November 2017.", "news", "record"]
+    },
+    "core": ["destination", "ship", "road"]
+  },
+  {
+    "id": "geese",
+    "genre": "Wildlife science",
+    "format": "mechanism",
+    "subject": "Bar-headed geese crossing the Himalayas",
+    "question": "इतनी ऊँचाई पर पहुँचकर ये पक्षी फिर नीचे क्यों उड़ते हैं?",
+    "lead": "Why lose altitude when another mountain lies ahead?",
+    "visual": "Follow one flock over a Himalayan ridge. A second ridge is already visible as the birds drop into the valley.",
+    "reveal": "The thinner the air, the more costly sustained flight becomes. For the geese studied, descending and climbing again could save energy.",
+    "close": "Trace the observed dips against the ridges. Compare them with a hypothetical high route in a different line style.",
+    "why": "The apparently wasteful descent turns out to be the clue.",
+    "avoid": "Identify the species and attribute the result to the study. Both sources discuss the same research. Avoid claims about every bird, Everest summits or a fabricated energy percentage.",
+    "sources": {
+      "study": ["study", "Bishop et al. in Science", "https://pubmed.ncbi.nlm.nih.gov/25593180/", "2015 · abstract, doi 10.1126/science.1258732"],
+      "press": ["reporting", "Science News", "https://www.sciencenews.org/article/mountain-migration-roller-coaster-bar-headed-geese", "15 January 2015 · reporting on the same 2015 study"]
+    },
+    "claims": {
+      "descent": ["The tracked bar-headed geese repeatedly climbed and descended with Himalayan terrain.", "study", "press"],
+      "energy": ["The study found that this strategy could conserve energy because the cost of flight rises as the air becomes less dense.", "study", "press"]
+    },
+    "core": ["descent", "energy"]
+  },
+  {
+    "id": "apollo",
+    "genre": "History of invention",
+    "format": "reconstruction",
+    "subject": "Apollo 13 and the mismatched filters",
+    "question": "अपोलो 13 में फ़िल्टर थे। फिर भी वे फ़िट क्यों नहीं हुए?",
+    "lead": "Apollo 13 had spare filters. Why wouldn’t they fit?",
+    "visual": "Match two silhouettes at the same scale. One cartridge is square and the other is round.",
+    "reveal": "The two spacecraft modules used different shapes. A team on Earth tested an adapter using items available to the crew.",
+    "close": "Come back to the same shapes and show the connecting adapter. The carbon dioxide filters now have a path for air.",
+    "why": "Two shapes make a problem in space instantly understandable.",
+    "avoid": "This was carbon dioxide removal. Keep oxygen production separate. Avoid a fabricated countdown, film dialogue, actor likenesses or claiming that one device alone brought the crew home.",
+    "sources": {
+      "nasa": ["primary", "NASA History", "https://www.nasa.gov/history/houston-weve-had-a-problem/", "Mission account · square canisters, ground testing and crew procedure"],
+      "rsc": ["reporting", "Chemistry World", "https://www.rsc.org/images/Apollo13_tcm18-175383.pdf#page=3", "Royal Society of Chemistry, March 2010 · pages 59–60, filter comparison"]
+    },
+    "claims": {
+      "mismatch": ["Apollo 13's command module used square carbon dioxide filter canisters. The lunar module used round ones.", "nasa", "rsc"],
+      "adapter": ["The ground team tested an adapter using replicas of available items. An improvised connection let the crew use the square canisters to remove carbon dioxide.", "nasa", "rsc"]
+    },
+    "core": ["mismatch", "adapter"]
+  },
+  {
+    "id": "panama",
+    "genre": "Water and trade",
+    "format": "map",
+    "subject": "The 2023 Panama Canal drought",
+    "question": "दो महासागरों को जोड़ने वाली नहर में पानी की कमी कैसे हो गई?",
+    "lead": "How can a canal between two oceans run short of water?",
+    "visual": "Rotate the familiar overhead map into a side view. The ship has to climb to a lake before it can cross.",
+    "reveal": "The locks raise ships to Lake Gatún, about 26 metres above sea level. Drought reduced the freshwater available for operations in 2023.",
+    "close": "Overlay the lake level on the same cross-section. The water supply that matters comes from above sea level.",
+    "why": "Turning the map sideways reveals the missing height difference.",
+    "avoid": "Date the restrictions to 2023. Avoid claiming a full closure, a completely dry lake, equal water use by every lock or a current delay estimate.",
+    "sources": {
+      "locks": ["primary", "Panama Canal Authority", "https://pancanal.com/en/history-of-the-panama-canal/", "Lock operation, 26 metres and gravity feed from Gatún"],
+      "report": ["primary", "Panama Canal Authority", "https://pancanal.com/wp-content/uploads/2021/08/Informe-2023EngFINAL.pdf#page=122", "Annual Report 2023 · drought, rainfall and falling Gatún levels"],
+      "trade": ["report", "UN Trade and Development", "https://unctad.org/system/files/official-document/rmt2024_en.pdf#page=50", "Review of Maritime Transport 2024, chapter II · disruption in 2023"]
+    },
+    "claims": {
+      "height": ["Locks lift ships to Lake Gatún, about 26 metres above sea level, using lake water supplied by gravity.", "locks"],
+      "drought": ["A 2023 drought reduced water availability at the Panama Canal. Daily ship transits were restricted.", "report", "trade"]
+    },
+    "core": ["height", "drought"]
+  }
+]
