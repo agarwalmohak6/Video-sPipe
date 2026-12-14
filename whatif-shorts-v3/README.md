@@ -12,19 +12,25 @@ Production remains blocked until all stages pass. No credentials in artifacts. N
 
 ## Generate one full pilot
 
-After installing the dependencies below, run the following from this directory. Each invocation creates one review package. There is no network call, schedule, V2 fallback or publication step.
+The full pilot uses the Michael neural narrator in [Kokoro v1.0](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX). With Python 3.13, Cairo development headers, pkg-config and FFmpeg available, run these commands from this directory. The setup command downloads about 326 MB once and checks the model and voice hashes. The renderer itself runs offline.
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 neural.py
 python3 -m unittest -v
-python3 generate.py runs/moon-pilot-001 --workers 4
+python3 generate.py runs/moon-pilot-002 --workers 4
 ```
 
-The full pilot has its own script in `episode.py`, 16 voice cues and 14 shots over exactly 40 seconds. The same review functions check the full 1,200 frames using the pilot's shot regions. The old 300-frame preview remains available separately. The generated directory holds the MP4, thumbnail, storyboard, SRT, script with sources, technical report and reading notes. Copy the completed directory to a private review destination after verifying the output.
+Use a new output path for each render. The 43.4-second pilot contains 12 takes and 14 shots over 1,302 frames. The ending compares the same boat at an open coast and in a funnel bay, then returns to the observer. Both water levels are illustrative. The package includes the MP4, thumbnail, storyboard, captions, script, technical review and notes. Review the completed package privately.
 
-To use local recordings, pass `--voice-dir /path/to/takes`. Follow the format below with `episode.LINES` in place of `story.LINES` and files `01.wav` through `16.wav`. The default AWB voice is for draft review only. The illustrated coast and orbit are hypothetical. Human review of the pilot is pending. The ten-second CLI check below is scoped to the sample. To recheck the full MP4 use
+The full renderer fails on missing or changed assets. To use a different cache, give the same `--assets /path/to/cache` to both commands. For local recordings, use `generate.py` with `--voice-dir /path/to/takes` and follow the recording format below with `episode.LINES` and files `01.wav` through `12.wav`. The original ten-second scratch preview is a separate command.
+
+The pronunciations, native sample trims and word boundaries in `episode.py` belong to this recording. If you edit the text, update the corresponding phonemes, listen to a new take and realign the caption and shot timings. The model uses 25 ms duration steps. Review joined words and pauses by ear. Run this check on a completed default pilot.
 
 ```sh
-python3 -c 'from episode import COUNT, LINES, SHOTS; from review import inspect; print(inspect("runs/moon-pilot-001/WhatIfShorts-Moon-Pilot.mp4", LINES, count=COUNT, shots=SHOTS))'
+python3 -c 'from episode import COUNT, LINES, SHOTS; from review import inspect; print(inspect("runs/moon-pilot-002/WhatIfShorts-Moon-Pilot.mp4", LINES, count=COUNT, shots=SHOTS))'
 ```
 
 ## Run the development preview
@@ -75,5 +81,5 @@ Replace the example ends with measured word end times in seconds from the beginn
 | Local water levels | [NOAA’s discussion of coastal geometry](https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html) explains why basin shape, depth and other conditions matter. The boat, gauge, animated contours, apparent Moon size and elapsed time are illustrative. No site-specific forecast or orbital evolution is simulated. |
 | Character and artwork | Original vector redraw of the black-haired orange-hoodie observer. The relief, harbor, boat, lights, sky, music and effects are generated from this source. Visual identity and final design still need owner sign-off. No reference footage or reference audio is included. |
 | Watermark and font | The existing logo and Poppins ExtraBold are pinned in `story.HASHES`. The font names SIL Open Font License 1.1 in its metadata. Confirm rights to the channel mark before distribution. |
-| Narration | Local Flite AWB is a temporary timing track only. Replace with approved narration and document recording or service rights for commercial use. |
+| Narration | The full pilot uses synthetic US English, [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) and [am_michael](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices). The model card lists Apache 2.0. Verify applicable voice and usage rights before release. Flite AWB is isolated to the historical ten-second sample. |
 

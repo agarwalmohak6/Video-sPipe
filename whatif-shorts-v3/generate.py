@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 
 from episode import COUNT, FPS, LINES, SHOTS, SOURCES, TITLE, frame
 from harbor import coast
+from neural import CACHE, neural_voice
 from preview import encode, evidence
 from review import inspect, preflight, require
 from sound import mix, narration
@@ -54,7 +55,7 @@ def storyboard(lines):
     out = Image.new('RGB', (1460, 3*559+124), '#080f21')
     draw = ImageDraw.Draw(out)
     draw.text((26, 24), 'WhatIfShorts   /   MOON PILOT', font=font(43), fill='white')
-    draw.text((1422, 58), '40 SEC    •    14 SHOTS', fill=GOLD, font=font(30), anchor='rm')
+    draw.text((1422, 58), f'{COUNT/FPS:g} SEC    •    {len(SHOTS)} SHOTS', fill=GOLD, font=font(30), anchor='rm')
     for i, (a,b,*_) in enumerate(SHOTS):
         n = a+round((b-a)*.68)
         x,y = 24+284*(i%5), 112+559*(i//5)
@@ -64,22 +65,25 @@ def storyboard(lines):
     return out
 
 
-def package(output, workers=3, voice_dir=None):
+def package(output, workers=3, voice_dir=None, assets=CACHE):
     check()
     if output.exists():
         raise FileExistsError('Use a new output directory for each generation')
     output.parent.mkdir(exist_ok=True, parents=True)
-    lines, takes, voice = narration(voice_dir, LINES, COUNT/FPS)
+    if voice_dir is None:
+        lines, takes, voice = neural_voice(LINES, assets)
+    else:
+        lines, takes, voice = narration(voice_dir, LINES, COUNT/FPS)
     check(lines)
     with tempfile.TemporaryDirectory(dir=output.parent) as staging:
         temp = Path(staging)
         folder = temp/'package'
         folder.mkdir()
         movie, audio = folder/MOVIE, temp/'mix.wav'
-        mix(audio, lines, takes, voice_dir is None, count=COUNT)
+        mix(audio, lines, takes, scratch=False, count=COUNT)
         encode(movie, audio, workers, lines, count=COUNT, painter=frame, crf=19)
         report = evidence(lines, voice)
-        report['backend'] = 'WhatIfShorts V3 Moon pilot CPU v0.2'
+        report['backend'] = 'WhatIfShorts V3 Moon pilot CPU v0.3'
         report.update(inspect(movie, lines, count=COUNT, shots=SHOTS))
         script = {'title':TITLE, 'sources':SOURCES, 'fps':FPS, 'duration':COUNT/FPS,
                   'assumptions':['Fixed initial center-to-center distance', 'Constant mean density',
@@ -96,11 +100,11 @@ def package(output, workers=3, voice_dir=None):
             require(im.size == (W,H), 'Bad thumbnail dimensions')
             im.verify()
         (folder/'README.md').write_text(
-            f'# {TITLE}\n\nReview cut · 40 seconds · 1080 × 1920 · 30 fps\n\n'
+            f'# {TITLE}\n\nReview cut · {COUNT/FPS:g} seconds · 1080 × 1920 · 30 fps\n\n'
             f'Voice track — {voice["voice"]}.\n\n'
             'Watch the MP4 with sound and again muted. Captions are already visible. '
             'The SRT is included for editing. Check that the eight icons read as equivalent mass '
-            'and that the boat movement reads as an illustration.\n\n'
+            'and compare the waterlines on the open coast and in the bay. The two rises are illustrative.\n\n'
             'See script.json for sources and review.json for technical measurements. '
             'The voice, rights, editorial review and owner approval are still pending.\n',
             encoding='utf-8')
@@ -115,5 +119,6 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--workers', type=int, choices=range(1,9), default=3)
     parser.add_argument('--voice-dir', type=Path)
+    parser.add_argument('--assets', type=Path, default=CACHE, help='Local Kokoro directory')
     args = parser.parse_args()
-    package(args.output, args.workers, args.voice_dir)
+    package(args.output, args.workers, args.voice_dir, args.assets)

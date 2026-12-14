@@ -93,12 +93,12 @@ def gradient(x1, y1, x2, y2, *colors):
     return g
 
 
-def observer(d, t):
+def observer(d, t, *, boat_gesture=0.):
     # Head and forearm use local spaces so that joints stay connected.
     c, p, e = d.c, d.path, d.oval
     lift = smooth(t, .28, 1.44)
     shock = smooth(t, .84, 1.39)
-    point = smooth(t, .87, 1.74)
+    point = max(smooth(t, .87, 1.74), boat_gesture)
     breeze = sin(6*t) + .4*sin(12*t)
     c.save()
     c.translate(234 - 43*lift, 1058 - 34*shock + 3*sin(6*t))

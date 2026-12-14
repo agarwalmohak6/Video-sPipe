@@ -7,3 +7,5 @@ review.json
 .env*
 .venv/
 runs/
+*.onnx
+am_michael.bin

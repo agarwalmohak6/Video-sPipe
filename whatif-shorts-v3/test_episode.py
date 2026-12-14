@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from episode import COUNT, LINES, SHOTS
+from episode import COUNT, FPS, LINES, SHOTS
 from generate import captions, check, package
 from review import streams
 
@@ -12,7 +12,7 @@ from review import streams
 class EpisodeTests(TestCase):
     def test_complete_timeline(self):
         check()
-        self.assertEqual((COUNT, len(SHOTS)), (1200,14))
+        self.assertEqual((COUNT, len(SHOTS)), (1302,14))
         self.assertEqual(SHOTS[-1][1], COUNT)
 
     def test_bad_caption_split(self):
@@ -40,8 +40,46 @@ class EpisodeTests(TestCase):
     def test_failure_leaves_no_deliverable(self):
         with TemporaryDirectory() as folder:
             run = Path(folder)/'trial'
-            with patch('generate.narration',return_value=(LINES, [], {})), patch(
+            with patch('generate.neural_voice',return_value=(LINES, [], {})), patch(
                     'generate.mix',side_effect=ValueError('audio failed')):
                 with self.assertRaisesRegex(ValueError,'audio failed'):
                     package(run)
             self.assertFalse(run.exists())
+
+    def test_full_pilot_requires_neural_assets_or_explicit_takes(self):
+        with TemporaryDirectory() as tmp, patch('generate.narration') as fallback:
+            out = Path(tmp)/'pilot'
+            with self.assertRaisesRegex(FileNotFoundError, 'neural voice'):
+                package(out, assets=Path(tmp))
+            fallback.assert_not_called()
+            self.assertFalse(out.exists())
+
+    def test_unexpected_voice_rejected(self):
+        from neural import neural_voice
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/'kokoro.onnx').write_bytes(b'wrong model')
+            with self.assertRaisesRegex(ValueError, 'Unexpected voice asset'):
+                neural_voice(LINES, folder)
+
+    def test_authored_neural_track(self):
+        from neural import VOCAB
+        for i, cue in enumerate(LINES):
+            a, b = cue.crop
+            self.assertTrue(0 < len(cue.phones) <= 510)
+            self.assertFalse(set(cue.phones)-set(VOCAB))
+            self.assertAlmostEqual((b-a)/24000-cue.ends[-1], .032, delta=.001)
+            end = cue.start + (b-a)/24000
+            if i+1 < len(LINES):
+                self.assertLess(end, LINES[i+1].start)
+            self.assertTrue(all(b-a >= .60 for a,b,*_ in cue.cues()))
+        self.assertGreater(COUNT/FPS-end, .80)
+        self.assertLess(SHOTS[-1][0]/FPS, LINES[-1].start)
+
+    def test_two_coasts_share_a_baseline_then_diverge(self):
+        from illustrations import coast_levels
+        a, b = coast_levels(0)
+        self.assertEqual(a, b)
+        open_water, bay = coast_levels(4.5)
+        self.assertLess(bay, open_water)
+        self.assertLess(open_water, a)

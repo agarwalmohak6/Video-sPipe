@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import map_coordinates
 from art import Canvas, W, H, gradient, observer, smooth
-from harbor import sky, stars, moonlight, boat, sea, town, clouds, bay
+from harbor import sky, stars, moonlight, boat, sea, town, clouds
 from moon import fractal, disc, saturate
 from story import label, GOLD
 
@@ -214,7 +214,7 @@ def harbor_view(t, mode):
         d.c.restore()
         d.c.save()
         d.c.translate(-63, 61)
-        observer(d, max(.07, 2.05-.92*t))
+        observer(d, max(.07, 2.05-.92*t), boat_gesture=.36+.02*sin(4.1*t))
         d.c.restore()
     else:
         boat(d, t+5.4, top)
@@ -251,20 +251,43 @@ def section(t):
     return im
 
 
-def survey(t):
-    im = bay(7.43+t*.88)
-    d = Canvas()
-    for i in range(4):
-        u = (t*.75+i*.25)%1
-        d.oval(540, 961-60*t, u*233, u*285, None, 'ffe27b', 4, (1-u)*.97)
-    for j in range(3):
-        y = 636+j*213
-        w = (85+j*90)*smooth(t, .24+j*.22, .64+j*.22)
-        if w > 1:
-            d.path([(540-w,y),(540+w,y)],None,'ffdd54',4,.84)
-            for s in [-1,1]:
-                d.oval(540+s*w,y,9,9,'fff4c6','172d4b',3)
-    im.alpha_composite(d.image())
-    if t > .76:
-        label(im,(540,1233),'SHAPE  +  DEPTH',57,GOLD)
+def coast_levels(t):
+    """Two illustrative rises from a shared baseline, on identical scales."""
+    return (1159-round(73*smooth(t, .3, 2.6)),
+            1159-round(175*smooth(t, .3, 4.25)))
+
+
+def compare_coasts(t):
+    """Stack two animated cross-shore views with fixed staff and starting marks."""
+    im = sky(True).copy()
+    for j, (level, title) in enumerate(zip(coast_levels(t), ('OPEN COAST', 'FUNNEL BAY'))):
+        scene = sky(False).copy()
+        moonlight(scene, 775, 828, 89, .04*t, .37)
+        scene.alpha_composite(clouds(), (-332+int(30*t), 501))
+        d = Canvas()
+        if j:
+            for side in [1, -1]:
+                d.c.save()
+                if side == -1:
+                    d.c.translate(W, 0)
+                    d.c.scale(-1, 1)
+                for i, color in enumerate(['675684','354473','192e59']):
+                    d.path([(-10,790+i*53), (104,855+i*50), (146,845+i*57),
+                            (266,930+i*44), (350,950+i*45), (500,1063+i*36),
+                            (506,1170), (-10,1170)], color)
+                d.c.restore()
+        scene.alpha_composite(d.image())
+        scene.alpha_composite(sea(t+1.9, level, 800), (0,level))
+        d = Canvas()
+        boat(d, t+3.8, level)
+        for x in range(72, 950, 40):
+            d.path([(x,1253),(x+18,1253)],None,'b8f7ff',5,.88)
+        color = '8ffaff' if not j else 'ffdb48'
+        if level < 1125:
+            arrow(d,303,1250,level+94,color,8)
+        im_y = 194 + 580*j
+        scene.alpha_composite(d.image())
+        im.alpha_composite(scene.crop((0,721,W,1295)), (0,im_y))
+        label(im, (283,im_y+63), title, 48, '#9bffff' if not j else GOLD, 5)
+    label(im, (533,1582), 'ILLUSTRATIVE WATER LEVELS', 31, '#bdefff', 2)
     return im
