@@ -168,7 +168,8 @@ SYSTEM_MSG = (
     "Create a complete 40-to-50 second story (95-115 spoken words total) with a powerful first-second visual and verbal hook. "
     "Use direct second-person language, conversational contractions, concrete stakes, escalating cause-and-effect, and one surprising payoff. "
     "Every sentence must add a new fact, consequence, image, or twist. Remove filler, repeated explanations, generic introductions, and generic subscribe outros. "
-    "Do not invent scientific facts, exact statistics, or certainty: label speculative biology/physics clearly as hypothetical. "
+    "Do not invent scientific facts, exact statistics, biological organs, chemical mechanisms, or certainty. "
+    "Use established science only for real-world claims; label every invented adaptation as a fictional assumption. "
     "Use natural spoken grammar and punctuation. Spell out numbers for text-to-speech. "
     "Each scene must have one concrete visual that directly depicts its narration."
 )
@@ -186,6 +187,8 @@ RETENTION-FIRST STORY STRUCTURE (95-115 SPOKEN WORDS TOTAL, 9-11 SCENES):
 - Keep total narration between 95 and 115 words. Use 9-11 scenes. Aim for 4-6 seconds per scene.
 - Prefer short, punchy sentences that are easy to understand on first listen. No long clauses or dense textbook explanations.
 - Do not claim an outcome is certain when it is speculative. Separate known science from the hypothetical assumption.
+- Never fabricate a biological organ, fuel, ignition mechanism, calorie cost, survival statistic, or precise number to make the story sound scientific.
+- If the scenario requires impossible biology, state the minimum fictional assumption plainly, then reason from established physics/biology.
 
 VISUAL & CHARACTER RULES:
 - Every scene MUST include a literal, story-exact visual_prompt (18-26 concrete words) matching narration.
