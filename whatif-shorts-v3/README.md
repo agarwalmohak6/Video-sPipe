@@ -20,17 +20,17 @@ python3 -m venv .venv
 python3 -m pip install -r requirements.txt
 python3 neural.py
 python3 -m unittest -v
-python3 generate.py runs/moon-pilot-002 --workers 4
+python3 generate.py runs/moon-pilot-003 --workers 4
 ```
 
-Use a new output path for each render. The 43.4-second pilot contains 12 takes and 14 shots over 1,302 frames. The ending compares the same boat at an open coast and in a funnel bay, then returns to the observer. Both water levels are illustrative. The package includes the MP4, thumbnail, storyboard, captions, script, technical review and notes. Review the completed package privately.
+Use a new output path for each render. The 44.5-second pilot contains 12 takes and 14 shots over 1,335 frames. The ending compares the same boat at an open coast and in a funnel bay, then returns to the observer. Both water levels are illustrative. The new read is 113 words at about 152 words per minute. The film keeps timed captions, branding and the numeric comparison. Scale and time-compression notes live in the review materials. The package includes the MP4, thumbnail, storyboard, captions, script, technical review and notes. Review the completed package privately.
 
 The full renderer fails on missing or changed assets. To use a different cache, give the same `--assets /path/to/cache` to both commands. For local recordings, use `generate.py` with `--voice-dir /path/to/takes` and follow the recording format below with `episode.LINES` and files `01.wav` through `12.wav`. The original ten-second scratch preview is a separate command.
 
 The pronunciations, native sample trims and word boundaries in `episode.py` belong to this recording. If you edit the text, update the corresponding phonemes, listen to a new take and realign the caption and shot timings. The model uses 25 ms duration steps. Review joined words and pauses by ear. Run this check on a completed default pilot.
 
 ```sh
-python3 -c 'from episode import COUNT, LINES, SHOTS; from review import inspect; print(inspect("runs/moon-pilot-002/WhatIfShorts-Moon-Pilot.mp4", LINES, count=COUNT, shots=SHOTS))'
+python3 -c 'from episode import COUNT, LINES, SHOTS; from review import inspect; print(inspect("runs/moon-pilot-003/WhatIfShorts-Moon-Pilot.mp4", LINES, count=COUNT, shots=SHOTS))'
 ```
 
 ## Run the development preview

@@ -12,7 +12,7 @@ from review import streams
 class EpisodeTests(TestCase):
     def test_complete_timeline(self):
         check()
-        self.assertEqual((COUNT, len(SHOTS)), (1302,14))
+        self.assertEqual((COUNT, len(SHOTS)), (1335,14))
         self.assertEqual(SHOTS[-1][1], COUNT)
 
     def test_bad_caption_split(self):
@@ -83,3 +83,26 @@ class EpisodeTests(TestCase):
         open_water, bay = coast_levels(4.5)
         self.assertLess(bay, open_water)
         self.assertLess(open_water, a)
+
+    def test_caption_reading_time_and_pace(self):
+        from story import caption_end
+        words = sum(len(line.text.split()) for line in LINES)
+        self.assertLessEqual(60*FPS*words/COUNT, 155)
+        last = 0
+        for i, line in enumerate(LINES):
+            for start, end, *_ in line.cues():
+                self.assertLessEqual(last, start)
+                last = caption_end(LINES, i, end, COUNT)
+                self.assertGreaterEqual(last-start, .80)
+        self.assertEqual(last, COUNT/FPS)
+
+    def test_no_scene_headings_or_production_notes(self):
+        from episode import frame
+        # Only arithmetic may be added to the animation beyond the logo and captions.
+        with patch('illustrations.label') as chart, patch('story.label') as icons:
+            for start, end, *_ in SHOTS:
+                frame(start+int(.72*(end-start)))
+        labels = [call.args[2] for m in (chart, icons) for call in m.call_args_list]
+        self.assertIn('8×', labels)
+        for label in labels:
+            self.assertRegex(label, r'^[0-9× ]+$')

@@ -12,7 +12,7 @@ from neural import CACHE, neural_voice
 from preview import encode, evidence
 from review import inspect, preflight, require
 from sound import mix, narration
-from story import GOLD, H, W, font, label, logo
+from story import GOLD, H, W, caption_end, font, label, logo
 
 MOVIE = 'WhatIfShorts-Moon-Pilot.mp4'
 
@@ -36,8 +36,9 @@ def stamp(seconds):
 
 def captions(lines):
     blocks = []
-    for line in lines:
+    for i, line in enumerate(lines):
         for a, b, words, _ in line.cues():
+            b = caption_end(lines, i, b, COUNT)
             blocks.append(f"{len(blocks)+1}\n{stamp(a)} --> {stamp(b)}\n{' '.join(words)}\n")
     return '\n'.join(blocks)
 
@@ -83,10 +84,12 @@ def package(output, workers=3, voice_dir=None, assets=CACHE):
         mix(audio, lines, takes, scratch=False, count=COUNT)
         encode(movie, audio, workers, lines, count=COUNT, painter=frame, crf=19)
         report = evidence(lines, voice)
-        report['backend'] = 'WhatIfShorts V3 Moon pilot CPU v0.3'
+        report['backend'] = 'WhatIfShorts V3 Moon pilot CPU v0.4'
+        report['words_per_minute'] = round(len(report['words']) * 60 * FPS / COUNT, 1)
         report.update(inspect(movie, lines, count=COUNT, shots=SHOTS))
         script = {'title':TITLE, 'sources':SOURCES, 'fps':FPS, 'duration':COUNT/FPS,
                   'assumptions':['Fixed initial center-to-center distance', 'Constant mean density',
+                                 'Sizes, separations and time intervals are schematic',
                                  'Illustrative local water levels without a numerical forecast'],
                   'script':[{'start':line.start, 'end':round(line.start+line.ends[-1],3),
                              'text':line.text} for line in lines],
@@ -104,7 +107,7 @@ def package(output, workers=3, voice_dir=None, assets=CACHE):
             f'Voice track — {voice["voice"]}.\n\n'
             'Watch the MP4 with sound and again muted. Captions are already visible. '
             'The SRT is included for editing. Check that the eight icons read as equivalent mass '
-            'and compare the waterlines on the open coast and in the bay. The two rises are illustrative.\n\n'
+            'and compare the waterlines on the open coast and in the bay. The water levels are illustrative. Sizes, distances and time are compressed.\n\n'
             'See script.json for sources and review.json for technical measurements. '
             'The voice, rights, editorial review and owner approval are still pending.\n',
             encoding='utf-8')

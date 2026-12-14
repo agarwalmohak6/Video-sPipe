@@ -80,14 +80,22 @@ def label(im, xy, text, size, color='white', edge=4, glow=False):
                             stroke_width=edge, stroke_fill=DARK)
 
 
+def caption_end(lines, index, end, count):
+    """Leave the last phrase on screen briefly, including the final musical tail."""
+    line = lines[index]
+    if end < line.start + line.ends[-1]:
+        return end
+    if index+1 == len(lines):
+        return count/FPS
+    return min(end+.22, lines[index+1].start)
+
+
 def caption(im, t, lines, count=COUNT):
     for i, line in enumerate(lines):
         for a, b, words, offsets in line.cues():
             start = 0 if i == 0 and a == line.start else a
-            end = b
-            if b == line.start + line.ends[-1]:
-                end = count / FPS + .05 if i == len(lines)-1 else min(b+.14, lines[i+1].start)
-            if not start <= t+.035 < end:
+            end = caption_end(lines, i, b, count)
+            if not start <= t+.02 < end:
                 continue
             size = 83
             while True:
@@ -99,10 +107,10 @@ def caption(im, t, lines, count=COUNT):
                     break
                 size -= 1
             x = 508-width/2
-            y = 1430 + 13*(1-smooth(t, a-.035, a+.065))
+            y = 1430 + 7*(1-smooth(t, a-.02, a+.1))
             draw = ImageDraw.Draw(im)
             for j, word in enumerate(words):
-                active = line.start+offsets[j] <= t+.035 < line.start+offsets[j+1]
+                active = line.start+offsets[j] <= t+.02 < line.start+offsets[j+1]
                 highlight = active or (word.strip('?,.').lower() in {'moon', 'wide', 'mass', 'higher', 'coast'} and j==len(words)-1)
                 for dy, fill, stroke in [(6, DARK, 9), (0, GOLD if highlight else 'white', 6)]:
                     draw.text((x, y+dy-3*active), word, font=f, fill=fill, anchor='lm',
@@ -140,7 +148,7 @@ def comparison(t):
                 d.path([(x-7*sign, y), (x-33*sign, y-14), (x-33*sign, y+14)], 'ffda39')
             im.alpha_composite(d.image())
             if ruler > .74:
-                label(im, (540, y+85), '2× DIAMETER', 54, GOLD)
+                label(im, (540, y+85), '2×', 54, GOLD)
     if t >= 4.02:
         d = Canvas()
         d.glow(540, 780, 514, 'ff8527', .9*exp(-((t-4.14)/.28)**2))
@@ -168,9 +176,7 @@ def comparison(t):
             im.alpha_composite(little, (x-n//2, y-n//2))
         if expand > .55:
             size = round(177*smooth(t, 4.17, 4.45) + 12*exp(-((t-4.46)/.10)**2))
-            label(im, (540, 730), '8×', max(4, size), GOLD, 4, True)
-            if t >= 4.38:
-                label(im, (540, 866), 'MASS', 68, 'white', 3)
+            label(im, (540, 777), '8×', max(4, size), GOLD, 4, True)
     return im
 
 
@@ -182,10 +188,6 @@ def frame(index, lines=LINES):
         im = comparison(t)
     else:
         im = coast(t)
-    if 69 <= index < 116:
-        label(im, (540, 222), 'SAME DISTANCE FROM EARTH', 42, '#d6f1ff', 4)
-    if 175 <= index < 224:
-        label(im, (530, 1322), 'ILLUSTRATIVE TIME LAPSE', 35, '#bdefff', 3)
     im.alpha_composite(logo(), (32, 76))
     caption(im, t, lines)
     return im.convert('RGB')

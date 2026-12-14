@@ -119,42 +119,30 @@ def diagram(t, kind):
         moonlight(im, 540, 333, mr, t*.12, .34)
     im.alpha_composite(earth(2*r, t + {'pull':0,'tides':4.4,'force':6.86}.get(kind, 0)), (540-r,y-r))
     d = Canvas()
-    titles = []
     if kind=='distance':
         d.path([(539, 454), (539, 685)], None, 'ffe25c', 4)
         for pos in [454, 685]:
             d.path([(507, pos), (571, pos)], None, 'ffe25c', 5)
         d.oval(539, 456+(95*t)%228, 8, 8, 'ffffcb')
-        titles.append(((540, 565), 'SAME DISTANCE', 51, GOLD))
-        if t>1.89:
-            titles.append(((540, 1219), 'SAME DENSITY', 54, GOLD))
     elif kind=='pull':
-        for sign, length, begin in [(-1, 144, .05), (1, 76, 2.23)]:
+        for sign, length, begin in [(-1, 144, .35), (1, 76, 2.44)]:
             f = smooth(t, begin, begin+.55)
             if f:
                 base = y+sign*(r-21)
                 end = base - (length+7*sin(5*t))*f
                 arrow(d, 540, base, end, 'ffe342')
                 d.oval(540, base, 12, 12, 'fff7dd', '192441', 3)
-                titles.append(((746,base-18), 'NEAR' if sign<0 else 'FAR', 42, GOLD))
-        titles.append(((540, 1275), 'LUNAR PULL', 58, 'white'))
     elif kind=='tides':
         for sign in [-1, 1]:
             arrow(d, 540, y+sign*173, y+sign*(292+46*smooth(t, .05, 2)), '88fbff')
-        titles.append(((540, 511), 'TIDAL EFFECT', 50, GOLD))
     elif kind=='force':
         n = round(1+7*smooth(t, .7, 1.8))
         for i in range(8):
             x = 243+85*i
             d.rect(x, 1094, 65, 21, 'ffda39' if i<n else '30466c')
-        titles.append(((540, 1201), f'{n}× LUNAR TIDAL FORCE', 52, GOLD))
     elif kind=='sun':
         arrow(d, 540, 725, 623-32*sin(t*3), 'ffce4a')
-        titles.append(((540, 1235), 'SOLAR TIDES', 54, GOLD))
     im.alpha_composite(d.image())
-    for args in titles:
-        label(im, *args)
-    label(im, (540, 1588), 'DIAGRAM  /  NOT TO SCALE', 31, '#acdaf5', 2)
     return im
 
 
@@ -185,7 +173,6 @@ def dimensions(t):
                 d.path(hi+[hi[0]],tint[2], '0b1b39', 6)
                 d.path([hi[1],hi[2],hi[3]], None, 'edfff8', 2, .82)
     im.alpha_composite(d.image())
-    label(im,(540,284),'VOLUME',68)
     label(im,(540,1242),'  ×  '.join('2' if v>.5 else '1' for v in (factors[0], factors[2], factors[1])),76,GOLD)
     return im
 
@@ -219,10 +206,6 @@ def harbor_view(t, mode):
     else:
         boat(d, t+5.4, top)
     im.alpha_composite(d.image())
-    if mode=='question':
-        label(im, (250, 757-round(14*sin(4*t))), 'HOW HIGH?', 45, GOLD)
-    if mode=='rise':
-        label(im, (530, 1316), 'ILLUSTRATIVE TIME LAPSE', 34, '#bdefff', 3)
     return im
 
 
@@ -246,8 +229,6 @@ def section(t):
         ridge=[(x,1140-353*smooth(x,18,1020)+i*57+7*sin(.052*x+i)+6*cos(.093*x)) for x in xs]
         d.path(ridge+[(1093,H),(-4,H)],col,'26344a',3)
     im.alpha_composite(d.image())
-    label(im,(530,1216),'SHALLOW WATER',56,GOLD)
-    label(im,(540,1588),'ILLUSTRATIVE CROSS SECTION',31,'#bdefff',2)
     return im
 
 
@@ -260,7 +241,7 @@ def coast_levels(t):
 def compare_coasts(t):
     """Stack two animated cross-shore views with fixed staff and starting marks."""
     im = sky(True).copy()
-    for j, (level, title) in enumerate(zip(coast_levels(t), ('OPEN COAST', 'FUNNEL BAY'))):
+    for j, level in enumerate(coast_levels(t)):
         scene = sky(False).copy()
         moonlight(scene, 775, 828, 89, .04*t, .37)
         scene.alpha_composite(clouds(), (-332+int(30*t), 501))
@@ -288,6 +269,14 @@ def compare_coasts(t):
         im_y = 194 + 580*j
         scene.alpha_composite(d.image())
         im.alpha_composite(scene.crop((0,721,W,1295)), (0,im_y))
-        label(im, (283,im_y+63), title, 48, '#9bffff' if not j else GOLD, 5)
-    label(im, (533,1582), 'ILLUSTRATIVE WATER LEVELS', 31, '#bdefff', 2)
+        # Guide the eye from the open coast to the bay as each is mentioned.
+        shift = smooth(t, 1.85, 2.38)
+        weight = shift if j else 1-shift
+        light = .28+.72*weight
+        rail = Canvas(W, 574)
+        color = '8ffaff' if not j else 'ffdb48'
+        rail.rect(0, 0, 12, 574, color, alpha=light)
+        rail.rect(0, 569, W, 5, color, alpha=light)
+        rail.glow(0, 286, 218, color, .35*weight)
+        im.alpha_composite(rail.image(), (0,im_y))
     return im
