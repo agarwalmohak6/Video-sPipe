@@ -25,6 +25,31 @@ def png_dimensions(path):
     return struct.unpack(">II", header[16:24])
 
 
+def script_creative_checks(script):
+    """Return lightweight, deterministic creative-structure checks (not a virality score)."""
+    scenes = script.get("scenes") or []
+    narration = [
+        " ".join(str(scene.get("narration", "")).lower().split())
+        for scene in scenes if isinstance(scene, dict)
+    ]
+    visuals = [
+        str(scene.get("visual_prompt", "")).strip()
+        for scene in scenes if isinstance(scene, dict)
+    ]
+    nonempty_narration = [line for line in narration if line]
+    duplicates = len(nonempty_narration) - len(set(nonempty_narration))
+    hook_words = len(narration[0].split()) if narration else 0
+    return {
+        "visual_prompt_coverage": sum(bool(v) for v in visuals),
+        "scene_count": len(scenes),
+        "duplicate_narration_lines": duplicates,
+        "hook_word_count": hook_words,
+        "title_present": bool(str(script.get("title", "")).strip()),
+        "description_present": bool(str(script.get("description", "")).strip()),
+        "thumbnail_headline_present": bool(script.get("thumb_headline")),
+    }
+
+
 def probe_video(path):
     result = subprocess.run(
         [
@@ -75,6 +100,18 @@ def main():
     word_count = sum(len(line.split()) for line in narration)
     check("scene_count", 9 <= len(scenes) <= 11, f"{len(scenes)} scenes; target 9-11")
     check("spoken_word_count", 95 <= word_count <= 115, f"{word_count} words; target 95-115")
+
+    creative = script_creative_checks(script)
+    check("visual_prompt_coverage", creative["visual_prompt_coverage"] == creative["scene_count"],
+          f"{creative['visual_prompt_coverage']}/{creative['scene_count']} scenes have visual prompts")
+    check("title_present", creative["title_present"], "Script title is required")
+    check("description_present", creative["description_present"], "Video description is required", critical=False)
+    check("thumbnail_headline_present", creative["thumbnail_headline_present"],
+          "Thumbnail headline metadata is required", critical=False)
+    check("hook_length", 3 <= creative["hook_word_count"] <= 14,
+          f"{creative['hook_word_count']} words in opening scene; target 3-14", critical=False)
+    check("duplicate_narration", creative["duplicate_narration_lines"] == 0,
+          f"{creative['duplicate_narration_lines']} exact repeated narration lines", critical=False)
 
     durations = meta.get("scene_durations") or []
     audio_duration = sum(float(x) for x in durations)
