@@ -740,17 +740,20 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
         model_used = "studio/script"
 
     if not script_data:
-        for k, v in c2.BUILTIN_SCRIPTS.items():
-            if k.lower().strip("? .") not in {t.lower().strip("? .") for t in used_topics}:
-                topic = k
-                script_data = json.loads(json.dumps(v))
-                model_used = "studio/fallback"
-                break
-
-    if not script_data:
-        raise RuntimeError("Could not generate script from Kaggle Model Proxy or fallback.")
+        raise RuntimeError(
+            "Script generation failed for the selected topic. "
+            "No unrelated built-in script will be substituted. Check Kaggle Model Proxy/API access and retry."
+        )
 
     script_data = c2.sanitize_script(script_data, topic)
+    spoken_words = sum(len(str(s.get("narration", "")).split()) for s in script_data["scenes"])
+    scene_count = len(script_data["scenes"])
+    if not (9 <= scene_count <= 11 and 95 <= spoken_words <= 115):
+        raise RuntimeError(
+            f"Shorts quality gate failed: {scene_count} scenes / {spoken_words} spoken words. "
+            "Required: 9-11 scenes and 95-115 words (about 40-50 seconds). "
+            "No video was rendered; regenerate the script instead of publishing an overlong cut."
+        )
     script_data = audit_prompts_via_proxy(script_data, proxy_cfg)
 
     kf_work_dir = os.path.join(WORK_DIR, "keyframes")
