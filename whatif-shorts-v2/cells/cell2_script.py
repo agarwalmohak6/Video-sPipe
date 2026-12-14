@@ -165,7 +165,7 @@ CAMERA_MODES = [
 
 SYSTEM_MSG = (
     "You are an acclaimed YouTube Shorts narrative director for WhatIfShorts. "
-    "Write engaging, natural-paced 75-to-90 second stories (165-190 spoken words total) "
+    "Write engaging, natural-paced 35-to-45 second stories (85-105 spoken words total) "
     "that hook viewers immediately with an unanswered question and personal stakes. "
     "Write strictly for natural spoken grammar: flowing, conversational sentences with contractions (it's, you'd, doesn't) "
     "and standard punctuation (periods, commas, question marks ONLY — NEVER insert '...' ellipses mid-sentence!). "
@@ -176,14 +176,15 @@ SYSTEM_MSG = (
 
 
 def build_user_prompt(topic):
-    return f"""Create a 75-to-90 second natural-paced 2D anime cartoon Short script on: {topic!r}
+    return f"""Create a 35-to-45 second natural-paced 2D anime cartoon Short script on: {topic!r}
 
-RETENTION & GRAMMAR PACING RULES (165-190 TOTAL SPOKEN WORDS across 15-16 SCENES):
-- Scene 0 (0-4s STAKES HOOK — 9 to 13 words): Open immediately on an evocative unanswered question or high-stakes shock. NO dry textbook summary!
-- Scene 1 (4-10s PERSONAL TETHER — 11 to 14 words): Pull the viewer's everyday world in using "you / look right now..." plus a sharp twist.
-- Scenes 2-13 (10-72s SIX ESCALATING STAGES — 10 to 13 words per scene): Clear cause-and-effect science using natural complete sentences punctuated properly with periods/commas (NEVER mid-clause '...' ellipses!).
-- Scene 14 (72-80s THE TURN — 10 to 13 words): Surprising scientific irony or twist.
-- Final Scene (80-86s LOOP-BACK CLOSER — 9 to 12 words): Memorable closing line leading naturally back to Scene 0's question.
+RETENTION & GRAMMAR PACING RULES (85-105 TOTAL SPOKEN WORDS across 9-11 SCENES):
+- Scene 0: Show the impossible event immediately; hook in 6-10 words.
+- Scene 1: Establish personal stakes without repeating the hook.
+- Middle scenes: Escalate through distinct visual consequences, one idea per scene.
+- Penultimate scene: Deliver the strongest surprising payoff.
+- Final scene: Resolve the premise or loop naturally, no generic CTA.
+- Treat impossible premises as explicit assumptions. Never invent scientific mechanisms, statistics or named technologies as facts. Qualify uncertainty; omit unsupported numerical meters.
 
 CRITICAL HERO & VISUAL_PROMPT RULES:
 - Every scene MUST include a literal, story-exact `visual_prompt` (18-26 concrete words) matching `narration`.
@@ -196,14 +197,14 @@ OUTPUT SCHEMA (ONLY these exact JSON keys):
 - thumb_prompt: 20-30 word dramatic, expressive cover art scene featuring {HERO_CHAR} facing clear visual conflict, clean open sky/dark space at top and bottom.
 - title: short viral title under 55 chars.
 - description: 2 punchy curiosity lines + 5 hashtags including #WhatIfShorts.
-- scenes: array of 15-16 scenes, each with:
-  - narration: 9-13 plain spoken words written naturally for the ear (ALL numbers spelled out in English!)
+- scenes: array of 9-11 scenes, each with:
+  - narration: 7-12 plain spoken words written naturally for the ear (ALL numbers spelled out in English!)
   - visual_prompt: 18-26 literal, concrete, uncluttered 2D cartoon scene description matching `narration` 1-to-1!
   - bg: one of {sorted(ALLOWED_BGS)}
   - camera: one of {CAMERA_MODES} (vary every scene — NO two adjacent scenes share the same camera move!)
   - role: one of ["hook", "tether", "escalate", "boom", "turn", "loop"]
   - header_badge: 1-3 word uppercase tag (first scene "THE QUESTION", then concise stage tags like "THE SHOCKWAVE", "THE TURN")
-  - props: []
+  - props: [] unless a purposeful overlay is needed; match emotion to scene
   - pills: 0 or 1 crisp short pill callout on up to 4 key scenes only ({{"text": "...", "color": "white"|"yellow"|"red"|"blue", "pos": "top_left"|"top_right", "enter_word": "lowercase_spoken_word"}})
   - meter: optional stat bar {{"label": "...", "from": 0, "to": 100, "suffix": "%", "enter_word": "lowercase_word"}} or null (on 1-2 scenes max, NONE on scene 0 or 1)
   - sfx: "boom" | "chime" | "whoosh" | "none"
@@ -962,7 +963,7 @@ def sanitize_script(data, topic):
         data["thumb_prompt"] = ""
     if not data.get("thumb_prompt"):
         data["thumb_prompt"] = (bv["thumb"] if bv else f"{HERO_CHAR} looking shocked reacting dramatically to {topic.rstrip('?!')}, clear open space at top and bottom")
-    elif "orange hoodie" not in data["thumb_prompt"].lower():
+    elif HERO_CHAR.lower() not in data["thumb_prompt"].lower() and "orange hoodie" not in data["thumb_prompt"].lower():
         data["thumb_prompt"] = f"{HERO_CHAR}, {data['thumb_prompt']}"
     data["thumb_sdxl_prompt"] = compile_sdxl_prompt(data["thumb_prompt"], topic)
     data["art_style"] = ART_STYLE_SHORT
@@ -1018,7 +1019,7 @@ def sanitize_script(data, topic):
             used_pos.add(pos)
             p["pos"] = pos
             if p.get("mood") not in ALLOWED_MOODS:
-                p["mood"] = "happy"
+                p["mood"] = "worried" if s.get("role") in ("hook", "boom", "turn") else "happy"
             if p.get("motion") not in ALLOWED_MOTIONS:
                 p["motion"] = "bob"
             if len(clean_props) < 2:
@@ -1027,8 +1028,7 @@ def sanitize_script(data, topic):
         if idx == 0 and not any(p["type"] == "mascot" for p in clean_props):
             clean_props.insert(0, {"type": "mascot", "pos": "left", "mood": "shocked", "motion": "bob", "enter_word": None})
             clean_props = clean_props[:4]
-        if not clean_props:
-            clean_props = [{"type": "mascot", "pos": "center", "mood": "happy", "motion": "bob", "enter_word": None}]
+        # Empty overlays are intentional: the generated scene carries the story.
         s["props"] = clean_props
         raw_pills = [pl for pl in _as_list(s.get("pills")) if isinstance(pl, dict) and pl.get("text")]
         s["pills"] = [] if idx in (0, 1) else raw_pills[:1]
