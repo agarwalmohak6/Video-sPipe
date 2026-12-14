@@ -638,7 +638,7 @@ def save_daily_bundle(date_str, video_tag, topic, script_data, out_path, model_u
             "-c:a", "aac", "-b:a", "128k", mp4_dst,
         ], check=True)
 
-    for src_name in ("thumbnail.png", "storyboard_preview.jpg"):
+    for src_name in ("thumbnail.png", "storyboard_preview.jpg", "qa_report.json"):
         src_p = os.path.join(script_data["out_dir"], src_name)
         if os.path.exists(src_p):
             shutil.copy2(src_p, os.path.join(bundle_dir, src_name))
@@ -806,6 +806,18 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
         subprocess.run([sys.executable, os.path.join(CELLS_DIR, cell_name)], check=True)
 
     rendered_mp4 = os.path.join(script_data["out_dir"], "final_whatif_short.mp4")
+    qa_report = os.path.join(script_data["out_dir"], "qa_report.json")
+    qa_cmd = [
+        sys.executable, os.path.join(CELLS_DIR, "qa_short.py"),
+        "--video", rendered_mp4,
+        "--script", os.path.join(WORK_DIR, "script.json"),
+        "--audio-meta", os.path.join(WORK_DIR, "audio_meta.json"),
+        "--thumbnail", os.path.join(script_data["out_dir"], "thumbnail.png"),
+        "--report", qa_report,
+    ]
+    print("Running pre-upload Shorts quality gate...", flush=True)
+    subprocess.run(qa_cmd, check=True)
+    # Only QA-passing exports can be copied into the episode history or pushed.
     shutil.copy2(rendered_mp4, out_path)
 
     for src_name, dst_prefix in [("storyboard_preview.jpg", f"{video_tag}_storyboard.jpg"), ("thumbnail.png", f"{video_tag}_thumbnail.png")]:
