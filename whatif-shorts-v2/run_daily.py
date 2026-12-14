@@ -54,6 +54,8 @@ for d in (DATA_DIR, CACHE_DIR, DATASET_DIR, KERNEL_DIR, DESKTOP_OUTPUT_DIR, WORK
 
 sys.path.insert(0, CELLS_DIR)
 import cell2_script as c2  # noqa: E402
+from curated_campaign import curated_scripts
+from pilot_qa import inspect_script, inspect_video
 
 
 def load_history():
@@ -140,32 +142,10 @@ def refresh_kaggle_proxy_env():
 
 def pick_unique_topic(used_topics, proxy_cfg):
     used_lower = {t.lower().strip("? .") for t in used_topics}
-    unused = [cand for cand in c2.TOPIC_POOL if cand.lower().strip("? .") not in used_lower]
-    if unused:
-        return random.choice(unused)
-    if proxy_cfg.get("MODEL_PROXY_API_KEY"):
-        import openai
-        client = openai.OpenAI(
-            api_key=proxy_cfg["MODEL_PROXY_API_KEY"],
-            base_url=proxy_cfg["MODEL_PROXY_URL"].rstrip("/") + "/openapi",
-            timeout=90.0,
-        )
-        prompt = (
-            "Invent ONE brand-new, visually vivid 'What If' science YouTube Shorts question "
-            "(under 12 words) that is NOT in this list:\n" + "\n".join(used_topics[-30:])
-            + "\nReturn ONLY the question line, nothing else."
-        )
-        for m in ["google/gemini-3-flash-preview", "anthropic/claude-sonnet-5@default"]:
-            try:
-                r = client.chat.completions.create(
-                    model=m, messages=[{"role": "user", "content": prompt}], max_tokens=1024
-                )
-                q = (r.choices[0].message.content or "").strip().splitlines()[0].strip('"\' ')
-                if q and q.lower().strip("? .") not in used_lower:
-                    return q
-            except Exception:
-                pass
-    return random.choice(c2.TOPIC_POOL)
+    for cand in curated_scripts(c2.HERO_CHAR):
+        if cand.lower().strip("? .") not in used_lower:
+            return cand
+    raise RuntimeError("Curated campaign exhausted; add reviewed scripts before rendering.")
 
 
 def _proxy_client(proxy_cfg):
@@ -715,29 +695,19 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
     topic = topic_override or pick_unique_topic(used_topics, proxy_cfg)
     print(f"Topic picked: {topic}")
 
-    script_data, model_used = None, None
-    if topic in c2.BUILTIN_SCRIPTS and not use_gpu:
-        script_data = json.loads(json.dumps(c2.BUILTIN_SCRIPTS[topic]))
-        model_used = "studio/script"
-    elif proxy_cfg.get("MODEL_PROXY_API_KEY"):
-        script_data, model_used = generate_script_via_proxy(topic, proxy_cfg)
-    if not script_data and topic in c2.BUILTIN_SCRIPTS:
-        script_data = json.loads(json.dumps(c2.BUILTIN_SCRIPTS[topic]))
-        model_used = "studio/script"
-
-    if not script_data:
-        for k, v in c2.BUILTIN_SCRIPTS.items():
-            if k.lower().strip("? .") not in {t.lower().strip("? .") for t in used_topics}:
-                topic = k
-                script_data = json.loads(json.dumps(v))
-                model_used = "studio/fallback"
-                break
-
-    if not script_data:
-        raise RuntimeError("Could not generate script from Kaggle Model Proxy or fallback.")
+    campaign = curated_scripts(c2.HERO_CHAR)
+    if topic not in campaign:
+        raise RuntimeError("Topic has no reviewed campaign script.")
+    if topic.lower().strip("? .") in {t.lower().strip("? .") for t in used_topics}:
+        raise RuntimeError("Topic already produced.")
+    script_data = campaign[topic]
+    model_used = "studio/curated-campaign"
 
     script_data = c2.sanitize_script(script_data, topic)
     script_data = audit_prompts_via_proxy(script_data, proxy_cfg)
+    qa = inspect_script(script_data)
+    if qa['errors']:
+        raise RuntimeError(f"Script QA failed: {qa}")
 
     kf_work_dir = os.path.join(WORK_DIR, "keyframes")
     if os.path.exists(kf_work_dir):
@@ -789,6 +759,9 @@ def generate_one_video(topic_override=None, use_gpu=True, require_gpu=True, kagg
         subprocess.run([sys.executable, os.path.join(CELLS_DIR, cell_name)], check=True)
 
     rendered_mp4 = os.path.join(script_data["out_dir"], "final_whatif_short.mp4")
+    qa = inspect_video(rendered_mp4)
+    if qa['errors']:
+        raise RuntimeError(f"Video QA failed: {qa}")
     shutil.copy2(rendered_mp4, out_path)
 
     for src_name, dst_prefix in [("storyboard_preview.jpg", f"{video_tag}_storyboard.jpg"), ("thumbnail.png", f"{video_tag}_thumbnail.png")]:
