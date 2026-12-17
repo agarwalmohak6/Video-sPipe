@@ -32,8 +32,22 @@ python3 v4.py pitch pamban
 4. Play the recording all the way through and note the reading of names, numbers and the last line. Save `voice-review.json` as described below. Lay out the cut around that take. Add room at quiet gaps for changes in camera angle or year. Keep speech at the original speed. Use 170–175 seconds with at most 180 words per minute through the last subtitle. Aim near 158. Reserve 1.15–3.5 seconds of natural ambience after the last phrase.
 5. Animate an original scene for each change of idea. Start with an expressive close view and a rapid reveal. Use warm gradients, hatched shadows and independently moving foreground, subject and background. Animate hand contacts, eyes, weight shifts and light changes in the actual rig. For the score, combine a recurring short motif with location-specific foley, a quiet pause before the answer and a resolved final cadence. Test the first twenty seconds at phone size. Compare three truthful covers.
 6. Use `illustration.render(painter, times, duration, target)` under a Python main guard on Linux with pycairo and FFmpeg. The caller supplies original, trusted drawing code. A painter receives a 1080 × 1920 Cairo surface, absolute seconds, zero-based shot index, local seconds and progress. Paint the full frame including any short, checked English headline. Supply 35–90 shot start times beginning at zero. Review every scene. Export a silent H.264 YUV420p 60 fps `picture.mp4`, a stereo 48 kHz PCM `sound.wav` and a 1080 × 1920 `cover.jpg` below 2 MB. Leave room under delivery size limits.
-7. Use the edit structure below. For this profile set `voice` to `Guddu`, add `take_sha256`, `voice_review_sha256` and a chronological `shots` list containing `start` and `action`. The five beats group these shots. Caption text must reproduce the script exactly after whitespace normalization. Record short headlines under labels. Headlines are authored on the canvas. The finisher writes separate `Hindi.srt` subtitles, copies the picture and masters the mix at a target of −16 LUFS.
+7. Use the edit structure below. For this profile set `voice` to `Guddu`, add `take_sha256`, `voice_review_sha256` and a chronological `shots` list containing `start` and `action`. The five beats group these shots. Caption text must reproduce the script exactly after whitespace normalization. Record short headlines under labels. Headlines are authored on the canvas. The finisher writes separate `Hindi.srt` subtitles, overlays the channel badge and masters the mix at a target of −16 LUFS.
 8. Run `python3 v4.py assemble <id>` and `python3 v4.py inspect <id>`. Check the export visually and by ear. Verify the private upload and use the delivery fields below for `record`. This profile records completion under private/ only. Keep the project and any approved archive private.
+
+### Channel logo and thumbnail
+
+Both profiles include the original WhatIfShorts badge from `assets/logo.png`. Supply clean, unbranded masters. Keep the upper left of each shot free from x 48 to 298 and y 84 to 148. On the 1080 × 1920 cover, leave a band beneath the headline for the full 440 × 112 badge at x 325, y 260. Adjust the artwork if the badge covers a subject or text. Check at phone size.
+
+`assemble` exports **review.mp4** and **review-cover.jpg**. Upload these two files for private review. Keep the original `cover.jpg` and its input hash in place. The finisher checks timing and the branded JPEG size, then saves the movie, logo and branded cover hashes in `technical.json`. Use the uploaded **review-cover.jpg** checksum for `remote_cover_sha256`. Unbranded historical reports remain inspectable with their original cover.
+
+For an existing unbranded private preview or finished movie only, use a fresh output prefix in an existing directory.
+
+```sh
+bash brand.sh private/example/preview.mp4 private/example/cover.jpg private/example/branded-preview
+```
+
+This writes a new MP4 and JPEG and verifies the compressed audio, frame count and rate. Add `--master path/to/picture.mp4` for a synchronized, higher quality source. The standalone command never uploads, records a delivery or replaces the normal approval and assembly checks. Do not run it on already branded output.
 
 ### Voice receipt
 

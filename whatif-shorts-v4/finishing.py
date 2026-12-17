@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import branding
 
 from v4 import FORMATS, profile, long_cut, digest, read, require, write
 
@@ -182,9 +183,8 @@ def measure(path):
 
 def encode_args(target):
     return ["ffmpeg", "-nostdin", "-v", "error", "-n", "-i", "picture.mp4", "-i", "sound.wav",
-            "-map", "0:v:0", "-map", "1:a:0", "-map_metadata", "-1", "-vf", "ass=words.ass",
+            *branding.video_args(classic=True),
             "-af", "loudnorm=I=-16:LRA=8:TP=-1.8", "-ar", "48000", "-ac", "2",
-            "-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p", "-crf", "16",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(target)]
 
 
@@ -198,7 +198,7 @@ def check_output(path, duration):
 
 def documentary_args(target):
     return ["ffmpeg", "-nostdin", "-v", "error", "-n", "-i", "picture.mp4", "-i", "sound.wav",
-            "-map", "0:v:0", "-map", "1:a:0", "-map_metadata", "-1", "-c:v", "copy",
+            *branding.video_args(),
             "-af", "loudnorm=I=-16:LRA=8:TP=-1.8", "-ar", "48000", "-ac", "2",
             "-c:a", "aac", "-b:a", "224k", "-metadata:s:a:0", "language=hin",
             "-movflags", "+faststart", str(target)]
@@ -209,9 +209,11 @@ def assemble(p, directory):
     require(directory == authorized(p), "Wrong project")
     captions, duration = verify_inputs(p, directory)
     target = directory / "review.mp4"
-    require(not target.exists(), "Review file exists. Preserve the previous revision.")
+    require(not target.exists() and not (directory / branding.COVER).exists(),
+            "Review file exists. Preserve the previous revision.")
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
         stage = Path(tmp)
+        branding.cover(directory / "cover.jpg", stage)
         for name in INPUTS[:2]:
             (stage / name).symlink_to((directory / name).resolve())
         sub = "Hindi.srt" if long_cut(p) else "words.ass"
@@ -219,8 +221,16 @@ def assemble(p, directory):
         encode = documentary_args if long_cut(p) else encode_args
         run(encode("review.mp4"), stage)
         report = check_output(stage / "review.mp4", duration)
+        require(branding.timing(stage / "review.mp4") == branding.timing(directory / "picture.mp4"),
+                "Frame count or frame rate changed")
+        report.update(branding.fingerprints(stage))
         report["edit_sha256"] = filehash(directory / "edit.json")
-        (stage / "review.mp4").rename(target)
+        target.hardlink_to(stage / "review.mp4")
+        try:
+            (directory / branding.COVER).hardlink_to(stage / branding.COVER)
+        except OSError:
+            target.unlink()
+            raise
         (stage / sub).replace(directory / sub)
         write(directory / "technical.json", report)
     return report
@@ -235,5 +245,10 @@ def inspect(p, directory):
                 "Changed Hindi subtitles")
     report = check_output(directory / "review.mp4", duration)
     report["edit_sha256"] = filehash(directory / "edit.json")
-    require(report == read(directory / "technical.json"), "Changed review cut or edit")
+    expected = read(directory / "technical.json")
+    # Preserve inspection of previously delivered cuts without changing their files.
+    if "logo_sha256" in expected or (directory / branding.COVER).exists():
+        branding.check_cover(directory / branding.COVER)
+        report.update(branding.fingerprints(directory))
+    require(report == expected, "Changed review cut, cover, logo or edit")
     return report

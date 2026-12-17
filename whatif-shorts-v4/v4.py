@@ -166,8 +166,10 @@ def record(p, directory, delivery):
     """Register verified private delivery. Keep the same ID retired across workspaces."""
     from finishing import inspect
     report = inspect(p, directory)
+    cover_hash = (report["cover_sha256"] if "cover_sha256" in report
+                  else read(directory / "edit.json")["hashes"]["cover.jpg"])
     require(delivery.get("remote_sha256") == report["sha256"] and
-            delivery.get("remote_cover_sha256") == read(directory / "edit.json")["hashes"]["cover.jpg"],
+            delivery.get("remote_cover_sha256") == cover_hash,
             "Verify both Drive checksums first")
     require(delivery.get("shared") is False and delivery.get("watched") is True,
             "Check private access and watch the exported film first")
