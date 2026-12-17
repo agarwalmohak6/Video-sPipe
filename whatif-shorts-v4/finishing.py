@@ -7,7 +7,7 @@ import re
 import subprocess
 import tempfile
 
-from v4 import FORMATS, PROFILE, digest, read, require, write
+from v4 import FORMATS, profile, long_cut, digest, read, require, write
 
 HEADER = """[Script Info]
 ScriptType: v4.00+
@@ -48,7 +48,16 @@ def evidence(ids, p):
 
 
 def timeline(p, edit, duration):
-    low, high = PROFILE["duration_seconds"]
+    policy = profile(p)
+    doc = long_cut(p)
+    low, high = policy["duration_seconds"]
+    if doc:
+        require(edit["voice"] == policy["voice"], "Expected Guddu")
+        from illustration import validate_cuts
+        cuts = edit["shots"]
+        require(35 <= len(cuts) <= 90, "Review visual pacing")
+        require(all(s["action"].strip() for s in cuts), "Missing action")
+        validate_cuts([s["start"] for s in cuts], duration)
     require(low <= duration <= high, "Adjust duration")
     require(edit["digest"] == digest(p), "Edit belongs to another revision")
     require(edit["voice"].strip() and edit["rights"].strip(), "Document narrator and asset rights")
@@ -72,7 +81,11 @@ def timeline(p, edit, duration):
             require(start <= a < z <= end and a >= previous and z-a >= .72, "Check caption timing")
             require(previous or a <= 1.2, "Late opening")
             tokens = clean(cue["text"]).split()
-            require(len(tokens) <= 5 and len(cue["text"]) <= 36 and len(tokens)/(z-a) <= 3.7,
+            if doc:
+                require(re.search("[अ-ह]", cue["text"]) and len(tokens) <= 10 and
+                        len(cue["text"]) <= 62 and len(tokens)/(z-a) <= 5.2, "Review Hindi cue")
+            else:
+                require(len(tokens) <= 5 and len(cue["text"]) <= 36 and len(tokens)/(z-a) <= 3.7,
                     "Shorten the caption or allow more reading time")
             at = cue.get("emphasis")
             if at is not None:
@@ -83,8 +96,8 @@ def timeline(p, edit, duration):
             count += len(tokens)
     require(set(p["core"]) <= linked, "Missing central evidence")
     require(set(beats[-2]["claims"]) & set(p["core"]), "Result must answer the question")
-    require(previous <= duration - PROFILE["final_hold_seconds"], "Let the ending breathe")
-    require(count*60/previous <= PROFILE["max_wpm"], "Narration too fast")
+    require(previous <= duration - policy["final_hold_seconds"], "Let the ending breathe")
+    require(count*60/previous <= policy["max_wpm"], "Narration too fast")
     cover = edit["cover"]
     evidence(cover["claims"], p)
     require(set(cover["claims"]) <= linked and cover["frame_reason"].strip(), "Cover must match film")
@@ -139,7 +152,20 @@ def verify_inputs(p, directory):
     require(all(edit["review"][k] is True for k in
                 ("source_match", "voice_clear", "clean_frames", "phone_cover", "complete_ending")),
             "Finish editorial review first")
-    return timeline(p, edit, duration), duration
+    captions = timeline(p, edit, duration)
+    if long_cut(p):
+        import guddu
+        script, meta = guddu.verify(p, directory)
+        require(meta["take_sha256"] == edit["take_sha256"] and
+                filehash(directory / "voice-review.json") == edit["voice_review_sha256"],
+                "Changed voice review")
+        require(meta["sound_sha256"] == edit["hashes"]["sound.wav"], "Review the mix again")
+        streams = probe(directory / "picture.mp4")["streams"]
+        require(len(streams) == 1 and streams[0]["avg_frame_rate"] == "60/1"
+                and streams[0]["codec_name"] == "h264" and streams[0]["pix_fmt"] == "yuv420p",
+                "Use a silent 60 fps H.264 master")
+        captions = guddu.srt([c for b in edit["beats"] for c in b["captions"]], script)
+    return captions, duration
 
 
 def measure(path):
@@ -170,6 +196,14 @@ def check_output(path, duration):
     return {"seconds": seconds, "sha256": filehash(path), **measure(path)}
 
 
+def documentary_args(target):
+    return ["ffmpeg", "-nostdin", "-v", "error", "-n", "-i", "picture.mp4", "-i", "sound.wav",
+            "-map", "0:v:0", "-map", "1:a:0", "-map_metadata", "-1", "-c:v", "copy",
+            "-af", "loudnorm=I=-16:LRA=8:TP=-1.8", "-ar", "48000", "-ac", "2",
+            "-c:a", "aac", "-b:a", "224k", "-metadata:s:a:0", "language=hin",
+            "-movflags", "+faststart", str(target)]
+
+
 def assemble(p, directory):
     from v4 import authorized
     require(directory == authorized(p), "Wrong project")
@@ -180,12 +214,14 @@ def assemble(p, directory):
         stage = Path(tmp)
         for name in INPUTS[:2]:
             (stage / name).symlink_to((directory / name).resolve())
-        (stage / "words.ass").write_text(captions, encoding="utf-8")
-        run(encode_args("review.mp4"), stage)
+        sub = "Hindi.srt" if long_cut(p) else "words.ass"
+        (stage / sub).write_text(captions, encoding="utf-8")
+        encode = documentary_args if long_cut(p) else encode_args
+        run(encode("review.mp4"), stage)
         report = check_output(stage / "review.mp4", duration)
         report["edit_sha256"] = filehash(directory / "edit.json")
         (stage / "review.mp4").rename(target)
-        (stage / "words.ass").replace(directory / "words.ass")
+        (stage / sub).replace(directory / sub)
         write(directory / "technical.json", report)
     return report
 
@@ -193,7 +229,10 @@ def assemble(p, directory):
 def inspect(p, directory):
     from v4 import authorized
     require(directory == authorized(p), "Wrong project")
-    _, duration = verify_inputs(p, directory)
+    subs, duration = verify_inputs(p, directory)
+    if long_cut(p):
+        require((directory / "Hindi.srt").read_text(encoding="utf-8") == subs,
+                "Changed Hindi subtitles")
     report = check_output(directory / "review.mp4", duration)
     report["edit_sha256"] = filehash(directory / "edit.json")
     require(report == read(directory / "technical.json"), "Changed review cut or edit")

@@ -49,6 +49,7 @@ def validate(cards):
         require(len(keys) == len(set(keys)), "Repeated " + field)
     for p in cards:
         require(re.fullmatch(r"[a-z][a-z0-9-]*", p["id"]), "Bad proposal ID")
+        profile(p)
         require(p["format"] in FORMATS, "Missing story structure")
         for field in ("genre", "subject", "visual", "reveal", "close", "why", "avoid"):
             require(len(p[field].strip()) > 5, "Incomplete " + field)
@@ -74,13 +75,52 @@ def validate(cards):
     return cards
 
 
+def long_cut(p):
+    return p.get("profile") == "guddu"
+
+
+def profile(p):
+    if long_cut(p):
+        from guddu import PROFILE as documentary
+        return documentary
+    require(p.get("profile", "classic") == "classic", "Unknown V4 profile")
+    return PROFILE
+
+
+def proposals():
+    # Keep the original digest for previously prepared classic episodes.
+    cards = read(ROOT / "pitches.json")
+    for p in cards:
+        require(re.fullmatch(r"[a-z][a-z0-9-]*", p["id"]), "Bad proposal ID")
+        receipt = WORK / p["id"] / "approval.json"
+        if "profile" not in p and not (receipt.is_file() and read(receipt).get("digest") == digest(p)):
+            p["profile"] = "guddu"
+    for path in sorted(WORK.glob("*/proposal.json")):
+        p = read(path)
+        require(p["id"] == path.parent.name, "Private proposal folder mismatch")
+        p.setdefault("profile", "guddu")
+        cards.append(p)
+    return validate(cards)
+
+
+def choose(key):
+    p = next((p for p in proposals() if key == p["id"]), None)
+    require(p is not None, "Choose an ID from list")
+    return p
+
+
 def digest(p):
-    payload = [p, PROFILE, FORMATS[p["format"]], SCOPE]
+    payload = [p, profile(p), FORMATS[p["format"]], SCOPE]
     return sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 def history():
-    return read(ROOT / "history.json")
+    entries = read(ROOT / "history.json")
+    for path in WORK.glob("*/delivered.json"):
+        row = read(path).get("history")
+        if row:
+            entries.append(row)
+    return entries
 
 
 def rank(cards, used):
@@ -117,7 +157,7 @@ def prepare(p):
     directory = authorized(p)
     path = directory / "brief.json"
     require(not path.exists(), "Brief already exists. Continue in the same project.")
-    write(path, {"digest": digest(p), "proposal": p, "profile": PROFILE,
+    write(path, {"digest": digest(p), "proposal": p, "profile": profile(p),
                  "story_order": FORMATS[p["format"]]})
     return path
 
@@ -134,6 +174,9 @@ def record(p, directory, delivery):
     date.fromisoformat(delivery["date_ist"])
     entry = {k: p[k] for k in ("id", "subject", "reveal", "genre", "format")}
     entry["date_ist"] = delivery["date_ist"]
+    if long_cut(p):
+        write(directory / "delivered.json", dict(delivery, history=entry))
+        return "Recorded private documentary locally."
     entries = read(ROOT / "history.json")
     require(p in rank([p], entries), "Already recorded")
     staged = ROOT / "history.json.tmp"
@@ -158,7 +201,7 @@ def main():
     parser.add_argument("action", choices=("check", "list", "pitch", "prepare", "assemble", "inspect", "record"))
     parser.add_argument("id", nargs="?")
     args = parser.parse_args()
-    cards = validate(read(ROOT / "pitches.json"))
+    cards = proposals()
     if args.action == "check":
         print(len(cards), "proposals,", sum(len(p["claims"]) for p in cards),
               "linked claims. Source content requires editorial review.")

@@ -25,6 +25,7 @@ def takes(p, script):
 
 def synthesize(p, voice, speed):
     folder = v4.authorized(p)
+    v4.require(not v4.long_cut(p), "This profile requires ElevenLabs Guddu")
     v4.require(v4.read(folder / "brief.json")["digest"] == v4.digest(p), "Check approved brief")
     v4.require(.88 <= speed <= 1.0 and voice in (*VOICES, "audition"), "Check voice and rate")
     script = v4.read(folder / "narration.json")
@@ -73,7 +74,7 @@ if __name__ == "__main__":
     parser.add_argument("--speed", default=.94, type=float)
     args = parser.parse_args()
     try:
-        cards = v4.validate(v4.read(v4.ROOT / "pitches.json"))
+        cards = v4.proposals()
         card = next((p for p in cards if p["id"] == args.id), None)
         v4.require(card, "Select a proposal first")
         print(synthesize(card, args.voice, args.speed))
