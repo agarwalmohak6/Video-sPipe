@@ -37,7 +37,12 @@ python3 v4.py pitch pamban
 
 ### Channel logo and thumbnail
 
-Both profiles include the original WhatIfShorts badge from `assets/logo.png`. Supply clean, unbranded masters. Keep the upper left of each shot free from x 48 to 298 and y 84 to 148. On the 1080 × 1920 cover, leave a band beneath the headline for the full 440 × 112 badge at x 325, y 260. Adjust the artwork if the badge covers a subject or text. Check at phone size.
+**Default for new V4 films** — Work the original logo into suitable objects in several shots, such as the side and roof of a moving truck. Match perspective, occlusion and light. Leave real signage, historical detail and evidence intact. Keep the subject, faces, action, explanatory paths and subtitles clear. Check at phone size through the whole move.
+
+During assembly a second, translucent 194 px logo switches between interior positions on cuts. It stays still within a shot and never flashes, slides or bounces. The default uses the shot list, or beat boundaries on classic edits. For deliberate placement use `"watermarks": [[0, 2, 640, 478], [3, 5, 156, 1052]]` in edit.json. Each row specifies first shot, exclusive stop shot (zero-based), left and top in 1080 × 1920 pixels. Reserve gaps for shots with prominent in-scene branding. Inspect every transition for obstructions and avoid stacking marks over the same object. Branding makes casual cropping harder but cannot prevent copying. Keep old exports unchanged.
+
+
+Both profiles include the original WhatIfShorts badge from `assets/logo.png`. Leave the corner badge and secondary overlay to the finisher. Supply a clean cover. Keep the upper left of each shot free from x 48 to 298 and y 84 to 148. On the 1080 × 1920 cover, leave a band beneath the headline for the full 440 × 112 badge at x 325, y 260. Adjust the artwork if the badge covers a subject or text. Check at phone size.
 
 `assemble` exports **review.mp4** and **review-cover.jpg**. Upload these two files for private review. Keep the original `cover.jpg` and its input hash in place. The finisher checks timing and the branded JPEG size, then saves the movie, logo and branded cover hashes in `technical.json`. Use the uploaded **review-cover.jpg** checksum for `remote_cover_sha256`. Unbranded historical reports remain inspectable with their original cover.
 

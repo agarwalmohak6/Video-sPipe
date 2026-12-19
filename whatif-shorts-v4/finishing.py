@@ -181,9 +181,9 @@ def measure(path):
     return {"integrated_lufs": level, "peak_dbtp": round(20*math.log10(peak), 2)}
 
 
-def encode_args(target):
+def encode_args(target, marks=()):
     return ["ffmpeg", "-nostdin", "-v", "error", "-n", "-i", "picture.mp4", "-i", "sound.wav",
-            *branding.video_args(classic=True),
+            *branding.video_args(classic=True, marks=marks),
             "-af", "loudnorm=I=-16:LRA=8:TP=-1.8", "-ar", "48000", "-ac", "2",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(target)]
 
@@ -196,9 +196,9 @@ def check_output(path, duration):
     return {"seconds": seconds, "sha256": filehash(path), **measure(path)}
 
 
-def documentary_args(target):
+def documentary_args(target, marks=()):
     return ["ffmpeg", "-nostdin", "-v", "error", "-n", "-i", "picture.mp4", "-i", "sound.wav",
-            *branding.video_args(),
+            *branding.video_args(marks=marks),
             "-af", "loudnorm=I=-16:LRA=8:TP=-1.8", "-ar", "48000", "-ac", "2",
             "-c:a", "aac", "-b:a", "224k", "-metadata:s:a:0", "language=hin",
             "-movflags", "+faststart", str(target)]
@@ -219,7 +219,7 @@ def assemble(p, directory):
         sub = "Hindi.srt" if long_cut(p) else "words.ass"
         (stage / sub).write_text(captions, encoding="utf-8")
         encode = documentary_args if long_cut(p) else encode_args
-        run(encode("review.mp4"), stage)
+        run(encode("review.mp4", marks=branding.cut_marks(read(directory / "edit.json"))), stage)
         report = check_output(stage / "review.mp4", duration)
         require(branding.timing(stage / "review.mp4") == branding.timing(directory / "picture.mp4"),
                 "Frame count or frame rate changed")
