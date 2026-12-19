@@ -184,7 +184,7 @@ def measure(path):
 def encode_args(target, marks=()):
     return ["ffmpeg", "-nostdin", "-v", "error", "-n", "-i", "picture.mp4", "-i", "sound.wav",
             *branding.video_args(classic=True, marks=marks),
-            "-af", "loudnorm=I=-16:LRA=8:TP=-1.8", "-ar", "48000", "-ac", "2",
+            "-af", "loudnorm=I=-16:LRA=8:TP=-1.8,aresample=48000,asetpts=N/SR/TB", "-ar", "48000", "-ac", "2",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(target)]
 
 
@@ -199,7 +199,7 @@ def check_output(path, duration):
 def documentary_args(target, marks=()):
     return ["ffmpeg", "-nostdin", "-v", "error", "-n", "-i", "picture.mp4", "-i", "sound.wav",
             *branding.video_args(marks=marks),
-            "-af", "loudnorm=I=-16:LRA=8:TP=-1.8", "-ar", "48000", "-ac", "2",
+            "-af", "loudnorm=I=-16:LRA=8:TP=-1.8,aresample=48000,asetpts=N/SR/TB", "-ar", "48000", "-ac", "2",
             "-c:a", "aac", "-b:a", "224k", "-metadata:s:a:0", "language=hin",
             "-movflags", "+faststart", str(target)]
 
